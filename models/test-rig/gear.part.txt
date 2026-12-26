@@ -1,0 +1,33 @@
+partdown 3
+part "Gear" {
+  material "PETG"
+  color "#c98d3a"
+  made by print(walls: 4, infill: 50, layer: 0.16 mm)
+  or made by print(process: "SLS"), material "PA12"
+
+  param crank = 4.5 mm in 4.4..5.2 mm "Crank radius"
+  param backlash = 0.2 mm in 0.1..0.4 mm "Backlash"
+
+  // Fifty straight teeth. All ten gears are the same part.
+  sketch teeth_plan on xy(3.5 mm) { teeth = gear(50, module: 1 mm, backlash: backlash) }
+  disc = extrude(teeth_plan, 4.5 mm)
+
+  // The back is hollow, to clear the collar that the gear turns on.
+  sketch hollow_plan on xy(3.5 mm) { ring_gap = circle(d: 20.8 mm) }
+  hollow = cut(hollow_plan, from: -2.05 mm, depth: 4.1 mm)
+  sketch hub_plan on xy(1.75 mm) { hub = circle(d: 14 mm) }
+  hub = extrude(hub_plan, 5 mm)
+
+  // Seven stud holes. With 50 teeth they give phase steps of about 1 deg.
+  stud_holes = hole(disc.top, at: ring(center: [0, 0], d: 2 * crank, count: 7), thread: "M3")
+  keeper_pilot = hole(hub.start, at: [0, 0], d: 2.6 mm, depth: 5.2 mm)
+
+  // A magnet here marks the home position on the driven gear.
+  sketch magnet_plan on xy(5.6 mm) { magnet = circle(d: 4.1 mm, center: [0, -18 mm]) }
+  magnet_hole = cut(magnet_plan, depth: 4 mm)
+
+  frame print_bed = place(disc.top, at: [0, 0])
+  frame bore = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame studs = spin(place(origin: [crank, 0, 8 mm], z: [0, 0, 1], x: [1, 0, 0]), count: 7, about: z)
+  frame magnet_seat = place(origin: [0, -18 mm, 5.6 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,11 @@
+<!doctype html><title>Museum light prerender</title><body><script type="module">
+// Prerenders room light. ?rooms=4,5 picks rooms (default all), ?spp= samples (400). Each room is kept in museum/room-N.bin, then all are packed into museum/light.bin. Run: tools/shoot.py tools/bake.html 600
+import { Museum, packLight } from '../src/museum-render.js'; import { ROOMS, T } from '../src/museum.js';
+const log = m => fetch('/log', { method: 'POST', body: m }), post = (n, b) => fetch('/museum?name='+n, { method: 'POST', body: b }), Q = new URLSearchParams(location.search), spp = +(Q.get('spp') || 400), N3 = T*T*3;
+try { const M = new Museum(document.createElement('canvas')); await M.ready(); await log('gl '+M.gl.getError());
+  for (const r of Q.get('rooms')?.split(',').map(Number) || ROOMS.map((_, i) => i)) { const t = performance.now(), o = await M.bakeRoom(r, spp, () => new Promise(r => setTimeout(r))); let s = 0, bad = 0; for (const v of o.light) { if (!(v < 1e5)) bad++; s += v; } const a = new Float32Array(N3+o.amb.length*19); a.set(o.light); a.set(o.amb.flat(), N3); await post('room-'+r, a);
+    await log(`room ${r} ${ROOMS[r].name}: ${((performance.now()-t)/1000).toFixed(1)} s mean ${(s/o.light.length).toFixed(3)} bad ${bad} err ${M.gl.getError()} amb ${o.amb[0].slice(1, 13).map(x => x.toFixed(2))}`); }
+  const R = []; for (let r = 0; r < ROOMS.length; r++) { const q = await fetch('/museum/room-'+r+'.bin'); if (!q.ok) { R.push(null); await log('no light yet for room '+r); continue; } const a = new Float32Array(await q.arrayBuffer()), amb = []; for (let k = N3; k < a.length; k += 19) amb.push([...a.subarray(k, k+19)]); R.push({ light: a.subarray(0, N3), amb }); }
+  await post('light', packLight(R)); await log('packed');
+} catch (e) { await log('Error '+e.stack); } await log('BATCH DONE');
+</script></body>

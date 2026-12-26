@@ -1,0 +1,106 @@
+partdown 3
+part "Back board" {
+  material "Aluminum composite panel" (density: 1270 kg/m3)
+  color "#2b2d31"
+  made by cnc_router
+  or made by laser, material "Birch plywood" (density: 680 kg/m3)
+  param thick = 3 mm in 3..3.2 mm "Thickness"
+  param bore = 18.3 mm in 18.2..18.6 mm "Gear bearing holes"
+  // One module: 37 honeycomb cells, 87 mm across the flats. Copies of it tile the wall.
+  sketch plan on xy {
+    cells = polygon([[-174 mm, -200.918 mm], [-174 mm, -251.147 mm], [-130.5 mm, -276.262 mm], [-87 mm, -251.147 mm], [-43.5 mm, -276.262 mm], [0, -251.147 mm], [43.5 mm, -276.262 mm], [87 mm, -251.147 mm], [130.5 mm, -276.262 mm], [174 mm, -251.147 mm], [174 mm, -200.918 mm], [217.5 mm, -175.803 mm], [217.5 mm, -125.574 mm], [261 mm, -100.459 mm], [261 mm, -50.229 mm], [304.5 mm, -25.115 mm], [304.5 mm, 25.115 mm], [261 mm, 50.229 mm], [261 mm, 100.459 mm], [217.5 mm, 125.574 mm], [217.5 mm, 175.803 mm], [174 mm, 200.918 mm], [174 mm, 251.147 mm], [130.5 mm, 276.262 mm], [87 mm, 251.147 mm], [43.5 mm, 276.262 mm], [0, 251.147 mm], [-43.5 mm, 276.262 mm], [-87 mm, 251.147 mm], [-130.5 mm, 276.262 mm], [-174 mm, 251.147 mm], [-174 mm, 200.918 mm], [-217.5 mm, 175.803 mm], [-217.5 mm, 125.574 mm], [-261 mm, 100.459 mm], [-261 mm, 50.229 mm], [-304.5 mm, 25.115 mm], [-304.5 mm, -25.115 mm], [-261 mm, -50.229 mm], [-261 mm, -100.459 mm], [-217.5 mm, -125.574 mm], [-217.5 mm, -175.803 mm]])
+    outline = offset(cells, -0.3 mm)
+  }
+  sheet = extrude(plan, thick)
+  // Every gear turns in one of these holes: 37 under mirrors, 18 idlers between them.
+  sketch bearing_plan on xy { bearings = repeat(circle(d: bore), at: [[-130.5 mm, -226.0326 mm], [-43.5 mm, -226.0326 mm], [43.5 mm, -226.0326 mm], [130.5 mm, -226.0326 mm], [-174 mm, -150.6884 mm], [-87 mm, -150.6884 mm], [0, -150.6884 mm], [87 mm, -150.6884 mm], [174 mm, -150.6884 mm], [-217.5 mm, -75.3442 mm], [-130.5 mm, -75.3442 mm], [-43.5 mm, -75.3442 mm], [43.5 mm, -75.3442 mm], [130.5 mm, -75.3442 mm], [217.5 mm, -75.3442 mm], [-261 mm, 0], [-174 mm, 0], [-87 mm, 0], [0, 0], [87 mm, 0], [174 mm, 0], [261 mm, 0], [-217.5 mm, 75.3442 mm], [-130.5 mm, 75.3442 mm], [-43.5 mm, 75.3442 mm], [43.5 mm, 75.3442 mm], [130.5 mm, 75.3442 mm], [217.5 mm, 75.3442 mm], [-174 mm, 150.6884 mm], [-87 mm, 150.6884 mm], [0, 150.6884 mm], [87 mm, 150.6884 mm], [174 mm, 150.6884 mm], [-130.5 mm, 226.0326 mm], [-43.5 mm, 226.0326 mm], [43.5 mm, 226.0326 mm], [130.5 mm, 226.0326 mm], [-87 mm, -200.9179 mm], [87 mm, -200.9179 mm], [-130.5 mm, -125.5737 mm], [-43.5 mm, -125.5737 mm], [130.5 mm, -125.5737 mm], [-174 mm, -50.2295 mm], [87 mm, -50.2295 mm], [174 mm, -50.2295 mm], [-217.5 mm, 25.1147 mm], [-130.5 mm, 25.1147 mm], [-43.5 mm, 25.1147 mm], [43.5 mm, 25.1147 mm], [217.5 mm, 25.1147 mm], [87 mm, 100.4589 mm], [-130.5 mm, 175.8032 mm], [-43.5 mm, 175.8032 mm], [43.5 mm, 175.8032 mm], [130.5 mm, 175.8032 mm]]) }
+  bearings = cut(bearing_plan)
+  // Countersunk from the back, three for each bridge.
+  bridge_screws = hole(sheet.bottom, at: [[-130.5 mm, -194.0326 mm, 0], [-158.2128 mm, -242.0326 mm, 0], [-102.7872 mm, -242.0326 mm, 0], [-43.5 mm, -194.0326 mm, 0], [-71.2128 mm, -242.0326 mm, 0], [-15.7872 mm, -242.0326 mm, 0], [43.5 mm, -194.0326 mm, 0], [15.7872 mm, -242.0326 mm, 0], [71.2128 mm, -242.0326 mm, 0], [130.5 mm, -194.0326 mm, 0], [102.7872 mm, -242.0326 mm, 0], [158.2128 mm, -242.0326 mm, 0], [-174 mm, -118.6884 mm, 0], [-201.7128 mm, -166.6884 mm, 0], [-146.2872 mm, -166.6884 mm, 0], [-87 mm, -118.6884 mm, 0], [-114.7128 mm, -166.6884 mm, 0], [-59.2872 mm, -166.6884 mm, 0], [0, -118.6884 mm, 0], [-27.7128 mm, -166.6884 mm, 0], [27.7128 mm, -166.6884 mm, 0], [87 mm, -118.6884 mm, 0], [59.2872 mm, -166.6884 mm, 0], [114.7128 mm, -166.6884 mm, 0], [174 mm, -118.6884 mm, 0], [146.2872 mm, -166.6884 mm, 0], [201.7128 mm, -166.6884 mm, 0], [-217.5 mm, -43.3442 mm, 0], [-245.2128 mm, -91.3442 mm, 0], [-189.7872 mm, -91.3442 mm, 0], [-130.5 mm, -43.3442 mm, 0], [-158.2128 mm, -91.3442 mm, 0], [-102.7872 mm, -91.3442 mm, 0], [-43.5 mm, -43.3442 mm, 0], [-71.2128 mm, -91.3442 mm, 0], [-15.7872 mm, -91.3442 mm, 0], [43.5 mm, -43.3442 mm, 0], [15.7872 mm, -91.3442 mm, 0], [71.2128 mm, -91.3442 mm, 0], [130.5 mm, -43.3442 mm, 0], [102.7872 mm, -91.3442 mm, 0], [158.2128 mm, -91.3442 mm, 0], [217.5 mm, -43.3442 mm, 0], [189.7872 mm, -91.3442 mm, 0], [245.2128 mm, -91.3442 mm, 0], [-261 mm, 32 mm, 0], [-288.7128 mm, -16 mm, 0], [-233.2872 mm, -16 mm, 0], [-174 mm, 32 mm, 0], [-201.7128 mm, -16 mm, 0], [-146.2872 mm, -16 mm, 0], [-87 mm, 32 mm, 0], [-114.7128 mm, -16 mm, 0], [-59.2872 mm, -16 mm, 0], [0, 32 mm, 0], [-27.7128 mm, -16 mm, 0], [27.7128 mm, -16 mm, 0], [87 mm, 32 mm, 0], [59.2872 mm, -16 mm, 0], [114.7128 mm, -16 mm, 0], [174 mm, 32 mm, 0], [146.2872 mm, -16 mm, 0], [201.7128 mm, -16 mm, 0], [261 mm, 32 mm, 0], [233.2872 mm, -16 mm, 0], [288.7128 mm, -16 mm, 0], [-217.5 mm, 107.3442 mm, 0], [-245.2128 mm, 59.3442 mm, 0], [-189.7872 mm, 59.3442 mm, 0], [-130.5 mm, 107.3442 mm, 0], [-158.2128 mm, 59.3442 mm, 0], [-102.7872 mm, 59.3442 mm, 0], [-43.5 mm, 107.3442 mm, 0], [-71.2128 mm, 59.3442 mm, 0], [-15.7872 mm, 59.3442 mm, 0], [43.5 mm, 107.3442 mm, 0], [15.7872 mm, 59.3442 mm, 0], [71.2128 mm, 59.3442 mm, 0], [130.5 mm, 107.3442 mm, 0], [102.7872 mm, 59.3442 mm, 0], [158.2128 mm, 59.3442 mm, 0], [217.5 mm, 107.3442 mm, 0], [189.7872 mm, 59.3442 mm, 0], [245.2128 mm, 59.3442 mm, 0], [-174 mm, 182.6884 mm, 0], [-201.7128 mm, 134.6884 mm, 0], [-146.2872 mm, 134.6884 mm, 0], [-87 mm, 182.6884 mm, 0], [-114.7128 mm, 134.6884 mm, 0], [-59.2872 mm, 134.6884 mm, 0], [0, 182.6884 mm, 0], [-27.7128 mm, 134.6884 mm, 0], [27.7128 mm, 134.6884 mm, 0], [87 mm, 182.6884 mm, 0], [59.2872 mm, 134.6884 mm, 0], [114.7128 mm, 134.6884 mm, 0], [174 mm, 182.6884 mm, 0], [146.2872 mm, 134.6884 mm, 0], [201.7128 mm, 134.6884 mm, 0], [-130.5 mm, 258.0326 mm, 0], [-158.2128 mm, 210.0326 mm, 0], [-102.7872 mm, 210.0326 mm, 0], [-43.5 mm, 258.0326 mm, 0], [-71.2128 mm, 210.0326 mm, 0], [-15.7872 mm, 210.0326 mm, 0], [43.5 mm, 258.0326 mm, 0], [15.7872 mm, 210.0326 mm, 0], [71.2128 mm, 210.0326 mm, 0], [130.5 mm, 258.0326 mm, 0], [102.7872 mm, 210.0326 mm, 0], [158.2128 mm, 210.0326 mm, 0]], d: 3.4 mm, countersink_d: 6.3 mm)
+  // The motor mount drops into this window from the front.
+  sketch window_plan on xy { window = rect(59.8 mm, 18.3 mm, center: [-16.5 mm, -29.35 mm], corner: 2 mm) }
+  window = cut(window_plan)
+  mount_screws = hole(sheet.bottom, at: [[19 mm, -31 mm, 0], [-23 mm, -45 mm, 0]], d: 3.4 mm, countersink_d: 6.3 mm)
+  // Home sensor, under the center gear's magnet.
+  sketch sensor_plan on xy { slot_a = rect(16.4 mm, 4.4 mm, center: [23.3 mm, 0], corner: 1 mm) }
+  sensor_slot = cut(sensor_plan)
+  // Two keyholes hang the panel.
+  sketch key_plan on xy {
+    ring_0 = circle(d: 9 mm, center: [-130.5 mm, 119.5737 mm])
+    slot_0 = slot(from: [-130.5 mm, 119.5737 mm], to: [-130.5 mm, 129.5737 mm], width: 4.5 mm)
+    ring_1 = circle(d: 9 mm, center: [130.5 mm, 119.5737 mm])
+    slot_1 = slot(from: [130.5 mm, 119.5737 mm], to: [130.5 mm, 129.5737 mm], width: 4.5 mm)
+   
+    outline = ring_0 + slot_0 + ring_1 + slot_1
+  }
+  keyholes = cut(key_plan)
+  frame back = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_seats = axis(bridge_screws, at: sheet.bottom)
+  frame mount_seats = axis(mount_screws, at: sheet.bottom)
+  frame mount = place(origin: [0, 0, 0], z: [0, 0, 1], x: [-1, 0, 0])
+  frame sensor = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame m1 = place(origin: [-130.5 mm, -226.0326 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame m2 = place(origin: [-43.5 mm, -226.0326 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame m3 = place(origin: [43.5 mm, -226.0326 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame m4 = place(origin: [130.5 mm, -226.0326 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame m5 = place(origin: [-174 mm, -150.6884 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame m6 = place(origin: [-87 mm, -150.6884 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame m7 = place(origin: [0, -150.6884 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame m8 = place(origin: [87 mm, -150.6884 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame m9 = place(origin: [174 mm, -150.6884 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame m10 = place(origin: [-217.5 mm, -75.3442 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame m11 = place(origin: [-130.5 mm, -75.3442 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame m12 = place(origin: [-43.5 mm, -75.3442 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame m13 = place(origin: [43.5 mm, -75.3442 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame m14 = place(origin: [130.5 mm, -75.3442 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame m15 = place(origin: [217.5 mm, -75.3442 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame m16 = place(origin: [-261 mm, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame m17 = place(origin: [-174 mm, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame m18 = place(origin: [-87 mm, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame m19 = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame m20 = place(origin: [87 mm, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame m21 = place(origin: [174 mm, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame m22 = place(origin: [261 mm, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame m23 = place(origin: [-217.5 mm, 75.3442 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame m24 = place(origin: [-130.5 mm, 75.3442 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame m25 = place(origin: [-43.5 mm, 75.3442 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame m26 = place(origin: [43.5 mm, 75.3442 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame m27 = place(origin: [130.5 mm, 75.3442 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame m28 = place(origin: [217.5 mm, 75.3442 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame m29 = place(origin: [-174 mm, 150.6884 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame m30 = place(origin: [-87 mm, 150.6884 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame m31 = place(origin: [0, 150.6884 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame m32 = place(origin: [87 mm, 150.6884 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame m33 = place(origin: [174 mm, 150.6884 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame m34 = place(origin: [-130.5 mm, 226.0326 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame m35 = place(origin: [-43.5 mm, 226.0326 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame m36 = place(origin: [43.5 mm, 226.0326 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame m37 = place(origin: [130.5 mm, 226.0326 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame i1 = place(origin: [-87 mm, -200.9179 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame i2 = place(origin: [87 mm, -200.9179 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame i3 = place(origin: [-130.5 mm, -125.5737 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame i4 = place(origin: [-43.5 mm, -125.5737 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame i5 = place(origin: [130.5 mm, -125.5737 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame i6 = place(origin: [-174 mm, -50.2295 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame i7 = place(origin: [87 mm, -50.2295 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame i8 = place(origin: [174 mm, -50.2295 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame i9 = place(origin: [-217.5 mm, 25.1147 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame i10 = place(origin: [-130.5 mm, 25.1147 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame i11 = place(origin: [-43.5 mm, 25.1147 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame i12 = place(origin: [43.5 mm, 25.1147 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame i13 = place(origin: [217.5 mm, 25.1147 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame i14 = place(origin: [87 mm, 100.4589 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame i15 = place(origin: [-130.5 mm, 175.8032 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame i16 = place(origin: [-43.5 mm, 175.8032 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame i17 = place(origin: [43.5 mm, 175.8032 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame i18 = place(origin: [130.5 mm, 175.8032 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame key_0 = place(origin: [-130.5 mm, 129.5737 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame key_1 = place(origin: [130.5 mm, 129.5737 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame pad_0 = place(origin: [-87 mm, 200.9179 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame pad_1 = place(origin: [87 mm, 200.9179 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame pad_2 = place(origin: [-217.5 mm, -25.1147 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame pad_3 = place(origin: [217.5 mm, -25.1147 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame pad_4 = place(origin: [-130.5 mm, -175.8032 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame pad_5 = place(origin: [130.5 mm, -175.8032 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame pad_6 = place(origin: [0, 50.2295 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

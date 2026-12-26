@@ -1,0 +1,14 @@
+partdown 3
+part "Hinge, door leaf" {
+  material "Brass" (density: 8500 kg/m3)
+  color "#c8a24a"
+  bought
+  designation ""
+  sketch barrel_plan on xy { barrel = circle(r: 2.4 mm) }
+  barrel = extrude(barrel_plan, 20 mm)
+  sketch leaf_plan on xy { leaf = rect(26 mm, 0.8 mm, center: [-13 mm, -1.95 mm]) }
+  leaf = extrude(leaf_plan, 20 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame forward = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

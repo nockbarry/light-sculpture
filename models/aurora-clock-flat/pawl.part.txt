@@ -1,0 +1,15 @@
+partdown 3
+part "Pawl" {
+  material "PETG"
+  color "#26272a"
+  made by print(walls: 4, infill: 100)
+  or made by print(process: "SLS"), material "PA12"
+  param hand: count = 1 in -1..1 "1 or -1, the way it drives"
+  // Pivots at the origin. The ratchet has two, held out by springs. The catch has two, held in by small springs.
+  sketch plan on xy { arm = polygon([[-3.4 mm, hand * -2.4 mm], [0, hand * -4 mm], [3.4 mm, hand * -2.4 mm], [4.4 mm, hand * 3 mm], [6.4 mm, hand * 13.5 mm], [5.36 mm, hand * 18.69 mm], [2.94 mm, hand * 17 mm], [-0.2 mm, hand * 12.5 mm], [-3.6 mm, hand * 3 mm]], corner: 0.2 mm) }
+  arm = extrude(plan, 3.6 mm)
+  pivot = hole(arm.top, at: [0, 0], d: 3.2 mm, countersink_d: 6.2 mm)
+  frame print_bed = place(arm.bottom, at: [0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

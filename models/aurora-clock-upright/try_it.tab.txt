@@ -1,0 +1,798 @@
+{
+ "title": "Try it",
+ "show": "world",
+ "format": "4.159",
+ "physics": 8,
+ "result": "illustrated",
+ "place": {
+  "like": "living_room",
+  "wall": "all.ymax"
+ },
+ "design": {
+  "fixed": true,
+  "finish": {
+   "mirror_1": "mirror",
+   "mirror_2": "mirror",
+   "mirror_3": "mirror",
+   "mirror_4": "mirror",
+   "mirror_5": "mirror",
+   "mirror_6": "mirror",
+   "mirror_7": "mirror",
+   "mirror_8": "mirror",
+   "mirror_9": "mirror",
+   "mirror_10": "mirror",
+   "mirror_11": "mirror",
+   "mirror_12": "mirror",
+   "mirror_13": "mirror",
+   "mirror_14": "mirror",
+   "mirror_15": "mirror",
+   "mirror_16": "mirror",
+   "mirror_17": "mirror",
+   "mirror_18": "mirror",
+   "mirror_19": "mirror",
+   "mirror_20": "mirror",
+   "mirror_21": "mirror",
+   "mirror_22": "mirror",
+   "mirror_23": "mirror",
+   "mirror_24": "mirror",
+   "mirror_25": "mirror",
+   "mirror_26": "mirror"
+  },
+  "flexible": [
+   "ball_1",
+   "ball_2",
+   "ball_3",
+   "ball_4",
+   "ball_5",
+   "ball_6",
+   "ball_7",
+   "ball_8",
+   "ball_9",
+   "ball_10",
+   "ball_11",
+   "ball_12",
+   "ball_13",
+   "ball_14",
+   "ball_15",
+   "ball_16",
+   "ball_17",
+   "ball_18",
+   "ball_19",
+   "ball_20",
+   "ball_21",
+   "ball_22",
+   "ball_23",
+   "ball_24",
+   "ball_25",
+   "ball_26",
+   "weight",
+   "cord",
+   "leader",
+   "shackle",
+   "camnut_10a",
+   "camnut_11a",
+   "camnut_12a",
+   "camnut_13a",
+   "camnut_14a",
+   "camnut_15a",
+   "camnut_16a",
+   "camnut_17a",
+   "camnut_18a",
+   "camnut_19a",
+   "camnut_1a",
+   "camnut_20a",
+   "camnut_21a",
+   "camnut_22a",
+   "camnut_23a",
+   "camnut_24a",
+   "camnut_25a",
+   "camnut_26a",
+   "camnut_2a",
+   "camnut_3a",
+   "camnut_4a",
+   "camnut_5a",
+   "camnut_6a",
+   "camnut_7a",
+   "camnut_8a",
+   "camnut_9a",
+   "catch_bob_1",
+   "catch_bob_2",
+   "catch_bolt_1",
+   "catch_bolt_2",
+   "catch_bush_1",
+   "catch_bush_2",
+   "catch_nut_1",
+   "catch_nut_2",
+   "catch_pawl_1",
+   "catch_pawl_2",
+   "catch_spring_1",
+   "catch_spring_2",
+   "drum",
+   "drum_lid",
+   "great_wheel",
+   "post_lock_2",
+   "ratchet_bolt_1",
+   "ratchet_bolt_2",
+   "ratchet_bush_1",
+   "ratchet_bush_2",
+   "ratchet_nut_1",
+   "ratchet_nut_2",
+   "ratchet_pawl_1",
+   "ratchet_pawl_2",
+   "ratchet_spring_1",
+   "ratchet_spring_2"
+  ]
+ },
+ "joints": {
+  "catch_1": {
+   "spring": "0.0002 N·m/deg",
+   "rest": "17 deg",
+   "damping": "0.000001 N·m·s/deg"
+  },
+  "catch_2": {
+   "spring": "0.0002 N·m/deg",
+   "rest": "17 deg",
+   "damping": "0.000001 N·m·s/deg"
+  },
+  "ratchet_1": {
+   "spring": "0.0002 N·m/deg",
+   "rest": "0 deg",
+   "damping": "0.000001 N·m·s/deg"
+  },
+  "ratchet_2": {
+   "spring": "0.0002 N·m/deg",
+   "rest": "0 deg",
+   "damping": "0.000001 N·m·s/deg"
+  }
+ },
+ "camera": {
+  "from": [
+   "18 deg",
+   "4 deg"
+  ],
+  "at": [
+   0,
+   0,
+   "1250 mm"
+  ],
+  "span": "2700 mm"
+ },
+ "scenes": [
+  {
+   "title": "Slats tipped by motors, drive not simulated",
+   "duration": "12.4 s",
+   "expect": [],
+   "steps": [
+    {
+     "t": 0,
+     "button": "Show the slats moving",
+     "restarts": true
+    },
+    {
+     "t": "0.500 s",
+     "for": "1.211 s",
+     "drive": "tilt1",
+     "to": "24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "1.711 s",
+     "for": "6.000 s",
+     "drive": "tilt1",
+     "to": "-24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "7.711 s",
+     "for": "6.000 s",
+     "drive": "tilt1",
+     "to": "24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "0.500 s",
+     "for": "0.545 s",
+     "drive": "tilt2",
+     "to": "24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "1.045 s",
+     "for": "6.000 s",
+     "drive": "tilt2",
+     "to": "-24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "7.045 s",
+     "for": "6.000 s",
+     "drive": "tilt2",
+     "to": "24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "0.500 s",
+     "for": "5.878 s",
+     "drive": "tilt3",
+     "to": "-24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "6.378 s",
+     "for": "6.000 s",
+     "drive": "tilt3",
+     "to": "24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "12.378 s",
+     "for": "6.000 s",
+     "drive": "tilt3",
+     "to": "-24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "0.500 s",
+     "for": "5.211 s",
+     "drive": "tilt4",
+     "to": "-24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "5.711 s",
+     "for": "6.000 s",
+     "drive": "tilt4",
+     "to": "24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "11.711 s",
+     "for": "6.000 s",
+     "drive": "tilt4",
+     "to": "-24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "0.500 s",
+     "for": "4.545 s",
+     "drive": "tilt5",
+     "to": "-24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "5.045 s",
+     "for": "6.000 s",
+     "drive": "tilt5",
+     "to": "24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "11.045 s",
+     "for": "6.000 s",
+     "drive": "tilt5",
+     "to": "-24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "0.500 s",
+     "for": "3.878 s",
+     "drive": "tilt6",
+     "to": "-24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "4.378 s",
+     "for": "6.000 s",
+     "drive": "tilt6",
+     "to": "24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "10.378 s",
+     "for": "6.000 s",
+     "drive": "tilt6",
+     "to": "-24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "0.500 s",
+     "for": "3.211 s",
+     "drive": "tilt7",
+     "to": "-24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "3.711 s",
+     "for": "6.000 s",
+     "drive": "tilt7",
+     "to": "24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "9.711 s",
+     "for": "6.000 s",
+     "drive": "tilt7",
+     "to": "-24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "0.500 s",
+     "for": "2.545 s",
+     "drive": "tilt8",
+     "to": "-24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "3.045 s",
+     "for": "6.000 s",
+     "drive": "tilt8",
+     "to": "24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "9.045 s",
+     "for": "6.000 s",
+     "drive": "tilt8",
+     "to": "-24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "0.500 s",
+     "for": "1.878 s",
+     "drive": "tilt9",
+     "to": "-24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "2.378 s",
+     "for": "6.000 s",
+     "drive": "tilt9",
+     "to": "24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "8.378 s",
+     "for": "6.000 s",
+     "drive": "tilt9",
+     "to": "-24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "0.500 s",
+     "for": "1.211 s",
+     "drive": "tilt10",
+     "to": "-24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "1.711 s",
+     "for": "6.000 s",
+     "drive": "tilt10",
+     "to": "24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "7.711 s",
+     "for": "6.000 s",
+     "drive": "tilt10",
+     "to": "-24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "0.500 s",
+     "for": "0.545 s",
+     "drive": "tilt11",
+     "to": "-24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "1.045 s",
+     "for": "6.000 s",
+     "drive": "tilt11",
+     "to": "24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "7.045 s",
+     "for": "6.000 s",
+     "drive": "tilt11",
+     "to": "-24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "0.500 s",
+     "for": "5.878 s",
+     "drive": "tilt12",
+     "to": "24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "6.378 s",
+     "for": "6.000 s",
+     "drive": "tilt12",
+     "to": "-24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "12.378 s",
+     "for": "6.000 s",
+     "drive": "tilt12",
+     "to": "24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "0.500 s",
+     "for": "5.211 s",
+     "drive": "tilt13",
+     "to": "24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "5.711 s",
+     "for": "6.000 s",
+     "drive": "tilt13",
+     "to": "-24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "11.711 s",
+     "for": "6.000 s",
+     "drive": "tilt13",
+     "to": "24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "0.500 s",
+     "for": "4.545 s",
+     "drive": "tilt14",
+     "to": "24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "5.045 s",
+     "for": "6.000 s",
+     "drive": "tilt14",
+     "to": "-24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "11.045 s",
+     "for": "6.000 s",
+     "drive": "tilt14",
+     "to": "24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "0.500 s",
+     "for": "3.878 s",
+     "drive": "tilt15",
+     "to": "24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "4.378 s",
+     "for": "6.000 s",
+     "drive": "tilt15",
+     "to": "-24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "10.378 s",
+     "for": "6.000 s",
+     "drive": "tilt15",
+     "to": "24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "0.500 s",
+     "for": "3.211 s",
+     "drive": "tilt16",
+     "to": "24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "3.711 s",
+     "for": "6.000 s",
+     "drive": "tilt16",
+     "to": "-24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "9.711 s",
+     "for": "6.000 s",
+     "drive": "tilt16",
+     "to": "24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "0.500 s",
+     "for": "2.545 s",
+     "drive": "tilt17",
+     "to": "24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "3.045 s",
+     "for": "6.000 s",
+     "drive": "tilt17",
+     "to": "-24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "9.045 s",
+     "for": "6.000 s",
+     "drive": "tilt17",
+     "to": "24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "0.500 s",
+     "for": "1.878 s",
+     "drive": "tilt18",
+     "to": "24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "2.378 s",
+     "for": "6.000 s",
+     "drive": "tilt18",
+     "to": "-24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "8.378 s",
+     "for": "6.000 s",
+     "drive": "tilt18",
+     "to": "24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "0.500 s",
+     "for": "1.211 s",
+     "drive": "tilt19",
+     "to": "24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "1.711 s",
+     "for": "6.000 s",
+     "drive": "tilt19",
+     "to": "-24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "7.711 s",
+     "for": "6.000 s",
+     "drive": "tilt19",
+     "to": "24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "0.500 s",
+     "for": "0.545 s",
+     "drive": "tilt20",
+     "to": "24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "1.045 s",
+     "for": "6.000 s",
+     "drive": "tilt20",
+     "to": "-24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "7.045 s",
+     "for": "6.000 s",
+     "drive": "tilt20",
+     "to": "24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "0.500 s",
+     "for": "5.878 s",
+     "drive": "tilt21",
+     "to": "-24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "6.378 s",
+     "for": "6.000 s",
+     "drive": "tilt21",
+     "to": "24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "12.378 s",
+     "for": "6.000 s",
+     "drive": "tilt21",
+     "to": "-24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "0.500 s",
+     "for": "5.211 s",
+     "drive": "tilt22",
+     "to": "-24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "5.711 s",
+     "for": "6.000 s",
+     "drive": "tilt22",
+     "to": "24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "11.711 s",
+     "for": "6.000 s",
+     "drive": "tilt22",
+     "to": "-24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "0.500 s",
+     "for": "4.545 s",
+     "drive": "tilt23",
+     "to": "-24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "5.045 s",
+     "for": "6.000 s",
+     "drive": "tilt23",
+     "to": "24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "11.045 s",
+     "for": "6.000 s",
+     "drive": "tilt23",
+     "to": "-24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "0.500 s",
+     "for": "3.878 s",
+     "drive": "tilt24",
+     "to": "-24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "4.378 s",
+     "for": "6.000 s",
+     "drive": "tilt24",
+     "to": "24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "10.378 s",
+     "for": "6.000 s",
+     "drive": "tilt24",
+     "to": "-24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "0.500 s",
+     "for": "3.211 s",
+     "drive": "tilt25",
+     "to": "-24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "3.711 s",
+     "for": "6.000 s",
+     "drive": "tilt25",
+     "to": "24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "9.711 s",
+     "for": "6.000 s",
+     "drive": "tilt25",
+     "to": "-24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "0.500 s",
+     "for": "2.545 s",
+     "drive": "tilt26",
+     "to": "-24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "3.045 s",
+     "for": "6.000 s",
+     "drive": "tilt26",
+     "to": "24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "9.045 s",
+     "for": "6.000 s",
+     "drive": "tilt26",
+     "to": "-24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    }
+   ]
+  }
+ ]
+}

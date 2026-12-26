@@ -1,0 +1,17 @@
+partdown 3
+part "Case side, lock side" {
+  material "Birch plywood" (density: 680 kg/m3)
+  color "#d9bd8b"
+  made by saw
+  param tall = 900 mm in 700..930 mm "Height"
+  // x is depth from the wall, y is up, the outer face is at the top.
+  sketch plan on xy { board = rect(110 mm, tall, center: [55 mm, tall / 2]) }
+  board = extrude(plan, 12 mm)
+  screw_holes = hole(board.top, at: [[9 mm, 102 mm], [9 mm, 138 mm], [9 mm, 782 mm], [9 mm, 818 mm]], d: 4.3 mm)
+  // Slot for the lock's tongue.
+  frame inner = place(origin: [98 mm, 560 mm, 0], z: [0, 0, -1], x: [1, 0, 0])
+  sketch slot_plan on inner { slot = rect(5 mm, 24 mm) }
+  tongue_slot = cut(slot_plan, depth: 9 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

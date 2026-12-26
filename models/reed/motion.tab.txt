@@ -1,0 +1,103 @@
+{
+ "title": "Motion",
+ "about": "Turn the gears and watch the wave",
+ "show": "model",
+ "format": "4.156",
+ "suggested": true,
+ "headline": "{atan(main.crank / main.h) as angle} each way",
+ "look": [
+  -0.55,
+  -1,
+  0.35
+ ],
+ "let": {
+  "turn_low4": "-162 deg - turn",
+  "turn_up7": "-39.6 deg - turn",
+  "swing_joint_low4": "-atan(main.crank * cos(-59.1429 deg - turn) / main.h)",
+  "swing_joint_low1": "-atan(main.crank * cos(0.0000 deg + turn) / main.h)",
+  "swing_joint_low2": "-atan(main.crank * cos(339.9429 deg - turn) / main.h)",
+  "swing_joint_low3": "-atan(main.crank * cos(39.0857 deg + turn) / main.h)",
+  "swing_joint_low5": "-atan(main.crank * cos(79.2000 deg + turn) / main.h)",
+  "swing_joint_low6": "-atan(main.crank * cos(260.7429 deg - turn) / main.h)",
+  "swing_joint_low7": "-atan(main.crank * cos(118.2857 deg + turn) / main.h)",
+  "swing_joint_low8": "-atan(main.crank * cos(221.6571 deg - turn) / main.h)",
+  "swing_joint_low9": "-atan(main.crank * cos(158.4000 deg + turn) / main.h)",
+  "swing_joint_low10": "-atan(main.crank * cos(181.5429 deg - turn) / main.h)",
+  "swing_joint_up7": "-atan(main.crank * cos(114.6857 deg - turn) / main.h)",
+  "swing_joint_up1": "-atan(main.crank * cos(179.4857 deg - turn) / main.h)",
+  "swing_joint_up2": "-atan(main.crank * cos(190.2857 deg + turn) / main.h)",
+  "swing_joint_up3": "-atan(main.crank * cos(157.8857 deg - turn) / main.h)",
+  "swing_joint_up4": "-atan(main.crank * cos(211.8857 deg + turn) / main.h)",
+  "swing_joint_up5": "-atan(main.crank * cos(136.2857 deg - turn) / main.h)",
+  "swing_joint_up6": "-atan(main.crank * cos(233.4857 deg + turn) / main.h)",
+  "swing_joint_up8": "-atan(main.crank * cos(255.0857 deg + turn) / main.h)",
+  "swing_joint_up9": "-atan(main.crank * cos(93.0857 deg - turn) / main.h)",
+  "swing_joint_up10": "-atan(main.crank * cos(276.6857 deg + turn) / main.h)"
+ },
+ "rows": [
+  {
+   "name": "Gear turn",
+   "slider": "turn",
+   "range": [
+    0,
+    "360 deg"
+   ],
+   "start": 0,
+   "shownAs": "angle",
+   "loop": true,
+   "play": true
+  },
+  {
+   "name": "Gears",
+   "parts": [
+    "gear_low1",
+    "gear_low2",
+    "gear_low3",
+    "gear_low4",
+    "gear_low5",
+    "gear_low6",
+    "gear_low7",
+    "gear_low8",
+    "gear_low9",
+    "gear_low10",
+    "gear_up1",
+    "gear_up2",
+    "gear_up3",
+    "gear_up4",
+    "gear_up5",
+    "gear_up6",
+    "gear_up7",
+    "gear_up8",
+    "gear_up9",
+    "gear_up10"
+   ],
+   "color": "orange",
+   "value": "20, all alike",
+   "zoom": true,
+   "look": [
+    -0.4,
+    -1,
+    0.5
+   ],
+   "hide": [
+    "strip_1",
+    "strip_2",
+    "strip_3",
+    "strip_4",
+    "strip_5",
+    "strip_6",
+    "strip_7",
+    "strip_8",
+    "strip_9",
+    "strip_10"
+   ],
+   "note": "Neighbors turn opposite ways. Each ball pushes the fork behind its strip."
+  },
+  {
+   "name": "Depth at rest",
+   "value": "{all.ysize as length}",
+   "note": "Wall to the frontmost mirror edge."
+  }
+ ],
+ "note": "Both rows are shown in step. To see a twist, change Upper row turn in Parts."
+}

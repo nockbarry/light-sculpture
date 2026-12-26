@@ -1,0 +1,12 @@
+partdown 3
+part "End balance block" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#3a3c40"
+  made by saw then drill
+  // The first and last slat use this short block in place of nuts, so nothing swings past the mirrors.
+  sketch plan on xy { block = rect(12 mm, 28 mm, center: [0, 7 mm]) }
+  block = extrude(plan, 6 mm)
+  m8 = hole(block.top, at: [0, 0], thread: "M8")
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

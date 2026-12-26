@@ -1,0 +1,12 @@
+partdown 3
+part "Take-up spring" {
+  material "301 spring steel" (density: 7900 kg/m3)
+  color "#6d7278"
+  bought
+  // rough: drawn as a ring. The real one is a coiled strip.
+  designation "Flat spiral spring from a heavy-duty retractable badge reel, strip about 6 mm wide"
+  sketch plan on xy(27.5 mm) { coil = circle(r: 12.4 mm) - circle(r: 8.6 mm) }
+  coil = extrude(plan, 6 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

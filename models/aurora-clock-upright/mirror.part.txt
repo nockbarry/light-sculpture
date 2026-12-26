@@ -1,0 +1,16 @@
+partdown 3
+part "Mirror strip" {
+  material "Polystyrene mirror sheet" (density: 1050 kg/m3)
+  color "#dfe6ea"
+  made by cut
+  param lo_a = -130 mm in -500..0 mm "Low end, near edge"
+  param lo_b = -130 mm in -500..0 mm "Low end, far edge"
+  param hi_a = 130 mm in 0..500 mm "Top end, near edge"
+  param hi_b = 130 mm in 0..500 mm "Top end, far edge"
+  param wide = 35 mm in 30..36 mm "Width"
+  // One unbroken strip per slat. Score it with a knife along the glued-up backing, then snap it.
+  sketch plan on xy(7.0 mm) { sheet = polygon([[-wide / 2, lo_a], [wide / 2, lo_b], [wide / 2, hi_b], [-wide / 2, hi_a]]) }
+  sheet = extrude(plan, 1 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

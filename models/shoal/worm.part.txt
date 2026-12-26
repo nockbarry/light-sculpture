@@ -1,0 +1,21 @@
+partdown 3
+part "Worm" {
+  material "PETG"
+  color "#b5532d"
+  made by print(walls: 5, infill: 100, layer: 0.12 mm)
+  or made by print(process: "SLA"), material "Tough resin" (density: 1150 kg/m3)
+  // Axial pitch that matches module 1 teeth crossed at the lead angle.
+  let pitch = 3.161 mm
+  let thread_half = 0.71 mm
+  sketch core_plan on xy(-7.8 mm) { core = circle(d: 6.6 mm) }
+  core = extrude(core_plan, 17.5 mm)
+  sketch tail_plan on xy(-10.8 mm) { tail = circle(d: 5 mm) }
+  tail = extrude(tail_plan, 3.5 mm)
+  // One start, left-handed, so the motor leans away from the wall.
+  sketch flight on xz { tooth = polygon([[3 mm, -6 mm - 1.25 mm], [5.5 mm, -6 mm - 0.35 mm], [5.5 mm, -6 mm + 0.35 mm], [3 mm, -6 mm + 1.25 mm]]) }
+  thread_ridge = sweep(flight, along: helix(pitch: pitch, turns: 3.8, hand: left))
+  sketch bore_plan on core.end { d_bore = circle(d: 3.15 mm) & rect(4 mm, 4 mm, center: [0, 0.93 mm]) }
+  shaft_bore = cut(bore_plan, depth: 9 mm)
+  frame print_bed = place(core.end, at: [0, 0])
+  frame shaft = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

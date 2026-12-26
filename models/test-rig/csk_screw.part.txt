@@ -1,0 +1,12 @@
+partdown 3
+part "Countersunk screw" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#8e9298"
+  bought
+  param length = 6 mm in 4..20 mm "Length"
+  param rod_d = 2.6 mm in 2.5..3 mm "Drawn thread diameter"
+  designation "M3 × {length:mm} mm countersunk screw (ISO 10642)"
+  sketch half on xz { half = polygon([[0, 0], [2.75 mm, 0], [rod_d / 2, 1.5 mm], [rod_d / 2, length], [0, length]]) }
+  body = revolve(half, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

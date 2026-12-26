@@ -1,0 +1,20 @@
+partdown 3
+part "Arbor bevel" {
+  material "PA12"
+  color "#26272a"
+  made by print(process: "SLS")
+  or made by print(walls: 6, infill: 100), material "PETG"
+  // 45 degree bevel, 14 teeth. Its cone's tip is at the origin.
+  sketch small on xy(4.9 mm) { teeth = gear(14, module: 0.7 mm, cone: 45 deg, backlash: 0.28 mm) }
+  sketch large on xy(7 mm) { teeth = gear(14, module: 1 mm, cone: 45 deg, backlash: 0.4 mm) }
+  teeth = loft([small, large])
+  sketch hub_plan on xy(7 mm) { hub = circle(r: 5.2 mm) }
+  hub = extrude(hub_plan, 7.3 mm)
+  sketch bore_plan on xy(14.3 mm) { bore = circle(d: 4.05 mm) }
+  bore = cut(bore_plan)
+  frame side = place(origin: [0, 5.2 mm, 11 mm], z: [0, 1, 0], x: [1, 0, 0])
+  grub_hole = hole(side, at: [0, 0], d: 2.5 mm, depth: 5.2 mm)
+  frame grub = place(origin: [0, 2 mm, 11 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

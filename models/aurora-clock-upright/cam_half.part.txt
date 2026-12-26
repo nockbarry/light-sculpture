@@ -1,0 +1,28 @@
+partdown 3
+part "Cam half" {
+  material "PETG"
+  color "#1b1c1f"
+  made by print(walls: 4, infill: 40)
+  // All 52 are the same. Two face each other, and the slanted slot between them carries one slat's ball, pushing it both ways.
+  // The flat-sided pocket takes a spacer, which can only go in one way. That sets the 20 degree steps.
+  sketch plan on xy(-10.6 mm) { disc = circle(r: 14.0 mm) - circle(d: 6.1 mm) }
+  disc = extrude(plan, 18.1283 mm)
+  sketch slope_plan on xz(20 mm) { above = polygon([[-20 mm, -12.6032 mm], [20 mm, 6.0491 mm], [20 mm, 30 mm], [-20 mm, 30 mm]]) }
+  slope = cut(slope_plan, depth: 40 mm)
+  sketch hub_plan on xy(-10.6 mm) { hub = circle(r: 5.6 mm) - circle(d: 6.1 mm) }
+  hub = extrude(hub_plan, 13.3978 mm)
+  sketch mid_plan on xz(20 mm) { above = polygon([[-20 mm, -9.3262 mm], [20 mm, 9.3262 mm], [20 mm, 30 mm], [-20 mm, 30 mm]]) }
+  mid = cut(mid_plan, depth: 40 mm)
+  sketch key_plan on xy(-8 mm) { key = (circle(r: 6.1 mm) - rect(10 mm, 20 mm, center: [9.75 mm, 0])) }
+  key = cut(key_plan, depth: 2.6 mm)
+  frame side = place(origin: [14.0 mm, 0, -5.4 mm], z: [1, 0, 0], x: [0, 1, 0])
+  screw_hole = hole(side, at: [0, 0], d: 3.3 mm, depth: 11.0 mm)
+  sketch nut_plan on xy(-2 mm) { slot = rect(2.6 mm, 5.7 mm, center: [9.3 mm, 0]) }
+  nut_slot = cut(nut_plan, depth: 8.6 mm)
+  frame lock = place(origin: [3.05 mm, 0, -5.4 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame nut_seat = place(origin: [8.1 mm, 0, -5.4 mm], z: [1, 0, 0], x: [0, 0, 1])
+  frame turned = place(origin: [0, 0, 0], z: [0, 0, -1], x: [-1, 0, 0])
+  frame print_bed = place(origin: [0, 0, -10.6 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

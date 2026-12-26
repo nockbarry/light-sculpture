@@ -1,0 +1,13 @@
+partdown 3
+part "Strip axle" {
+  material "304 stainless"
+  color "#aeb4ba"
+  made by saw
+  or made by saw, material "Silver steel" (density: 7800 kg/m3)
+  param length = 568 mm in 300..900 mm "Length"
+  // Plain 5 mm rod. Every strip and the drive use the same one.
+  sketch plan on xy(-length / 2) { rod = circle(d: 5 mm) }
+  rod = extrude(plan, length)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

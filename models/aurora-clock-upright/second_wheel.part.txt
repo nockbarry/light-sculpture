@@ -1,0 +1,23 @@
+partdown 3
+part "Second wheel and pinion" {
+  material "PETG"
+  color "#26272a"
+  made by print(walls: 5, infill: 60)
+  // One print: 84 teeth below, 14 above, so nothing between them can slip.
+  sketch wheel_plan on xy(0.6 mm) { teeth = gear(84, module: 1 mm, backlash: 0.2 mm) - spin(circle(d: 15 mm, center: [26 mm, 0]), count: 6) }
+  wheel = extrude(wheel_plan, 3.8 mm)
+  sketch pinion_plan on xy(4.4 mm) { teeth = gear(14, module: 1 mm, backlash: 0.2 mm) }
+  pinion = extrude(pinion_plan, 9.6 mm)
+  sketch neck_plan on xy(14 mm) { neck = circle(r: 5.2 mm) }
+  neck = extrude(neck_plan, 29 mm)
+  sketch top_plan on xy(43 mm) { nose = circle(r: 2.9 mm) }
+  top_nose = extrude(top_plan, 0.75 mm)
+  sketch bore_plan on top_nose.top { bore = circle(d: 4 mm) }
+  bore = cut(bore_plan)
+  // Clears the bearing's outer ring.
+  sketch relief_plan on xy(1.1 mm) { relief = circle(r: 4.7 mm) - circle(r: 2.9 mm) }
+  relief = cut(relief_plan, depth: 0.6 mm)
+  frame print_bed = place(wheel.bottom, at: [0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

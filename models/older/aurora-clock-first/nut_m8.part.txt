@@ -1,0 +1,11 @@
+partdown 3
+part "Ballast nut" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#9ba0a6"
+  bought
+  designation "M8 hex nut"
+  sketch plan on xy { nut = ngon(6, across: 13 mm) - circle(d: 6.8 mm) }
+  nut = extrude(plan, 6.5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

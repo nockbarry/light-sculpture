@@ -1,0 +1,17 @@
+partdown 3
+part "Brake hub, lower" {
+  material "PETG"
+  color "#26272a"
+  made by print(walls: 5, infill: 60)
+  // Glued to the disc's underside. z = 0 is the base's front.
+  sketch flange_plan on xy(6.75 mm) { flange = circle(r: 12 mm) }
+  flange = extrude(flange_plan, 2.5 mm)
+  sketch boss_plan on xy(0.6 mm) { boss = circle(r: 4.5 mm) }
+  boss = extrude(boss_plan, 6.3 mm)
+  sketch nose_plan on xy(0.15 mm) { nose = circle(r: 2.9 mm) }
+  nose = extrude(nose_plan, 0.6 mm)
+  bore = hole(nose.bottom, at: [0, 0], d: 4 mm, depth: 8.35 mm)
+  frame print_bed = place(flange.top, at: [0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

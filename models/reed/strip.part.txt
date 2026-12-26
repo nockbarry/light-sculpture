@@ -1,0 +1,28 @@
+partdown 3
+part "Mirror strip" {
+  material "PETG mirror" (density: 1270 kg/m3)
+  color "#d5dce1"
+  made by cut
+  or made by laser, material "Acrylic mirror" (density: 1190 kg/m3)
+  param below = 200 mm in 40..450 mm "Reach below the lower row"
+  param above = 200 mm in 40..400 mm "Reach above the upper row"
+  param width = 46.5 mm in 40..47 mm "Width"
+  param thick = 1.5 mm in 1..1.6 mm "Thickness"
+  param twist = 0 deg in -60..60 deg "Twist from lower to upper row"
+  param span = 855 mm "Row spacing"
+  let a = below + 15 mm
+  let b = below + span - 15 mm
+  let section = formula(q, is: turn(rect(width, thick, center: [0, -3.5 mm - thick / 2]), q))
+  // The sheet stays flat at the carriers and twists evenly between them.
+  sketch s0 on xy { outline = section(0 deg) }
+  lower_end = extrude(s0, a)
+  sketch s1 on xy(a) { outline = section(0 deg) }
+  sketch s2 on xy(a + (b - a) / 4) { outline = section(twist / 4) }
+  sketch s3 on xy(a + (b - a) / 2) { outline = section(twist / 2) }
+  sketch s4 on xy(a + (b - a) * 0.75) { outline = section(twist * 0.75) }
+  sketch s5 on xy(b) { outline = section(twist) }
+  middle = loft([s1, s2, s3, s4, s5])
+  sketch s6 on xy(b) { outline = section(twist) }
+  upper_end = extrude(s6, 15 mm + above)
+  frame pivot = place(origin: [0, 0, below], z: [0, 0, 1], x: [1, 0, 0])
+}

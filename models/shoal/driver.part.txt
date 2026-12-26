@@ -1,0 +1,15 @@
+partdown 3
+part "Motor driver board" {
+  material "FR4" (density: 1850 kg/m3)
+  color "#7a2d2a"
+  bought
+  designation "TB6612FNG motor driver board, about 21 × 21 mm"
+  // rough: outline only. Stuck down with foam tape.
+  sketch pad_plan on xy(3 mm) { pad = rect(14 mm, 14 mm) }
+  pad = extrude(pad_plan, 1.2 mm)
+  sketch board_plan on xy(4.2 mm) { board = rect(21 mm, 21 mm) }
+  board = extrude(board_plan, 1.6 mm)
+  sketch chip_plan on board.top { chip = rect(8 mm, 8 mm) }
+  chip = extrude(chip_plan, 1.5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

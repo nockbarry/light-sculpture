@@ -1,0 +1,15 @@
+partdown 3
+part "Spacer sleeve" {
+  material "PETG"
+  color "#1b1c1f"
+  made by print(walls: 4, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+  param bore = 4.1 mm in 3..6.4 mm "Bore"
+  param outside = 6.5 mm in 5..11 mm "Outside"
+  param length = 10 mm in 0.5..40 mm "Length"
+  sketch plan on xy { ring = circle(d: outside) - circle(d: bore) }
+  ring = extrude(plan, length)
+  frame print_bed = place(ring.bottom, at: [0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

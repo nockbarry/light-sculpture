@@ -1,0 +1,10 @@
+partdown 3
+part "Plinth post" {
+  material "6061-T6"
+  color "#a9aeb4"
+  made by saw then drill
+  sketch plan on xy { post = rect(24 mm, 24 mm) }
+  post = extrude(plan, 50 mm)
+  bolt = hole(post.top, at: [0, 0], d: 8.6 mm)
+  frame foot = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

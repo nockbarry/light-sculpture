@@ -1,0 +1,24 @@
+partdown 3
+part "Cord drum" {
+  material "PETG"
+  color "#1b1c1f"
+  made by print(walls: 4, infill: 100)
+  or made by print(process: "SLS"), material "PA12"
+  // Barrel for one layer of 0.8 mm cord, with the take-up spring inside. z = 0 is the panel's front.
+  sketch floor_plan on xy(22 mm) { flange = circle(r: 26 mm) }
+  flange = extrude(floor_plan, 2.5 mm)
+  sketch barrel_plan on xy(24 mm) { barrel = circle(r: 16 mm) }
+  barrel = extrude(barrel_plan, 11 mm)
+  sketch room_plan on barrel.top { room = circle(r: 12 mm) }
+  spring_room = cut(room_plan, depth: 9.3 mm)
+  sketch seat_plan on xy(25 mm) { seat = circle(d: 10.03 mm) }
+  bearing_seat = cut(seat_plan, depth: 3 mm)
+  sketch bore_plan on xy(27 mm) { bore = circle(d: 7 mm) }
+  bore = cut(bore_plan, depth: 5 mm)
+  lid_pilots = hole(barrel.top, at: ring(center: [0, 0], d: 28 mm, count: 3, start: 30 deg), d: 1.7 mm, depth: 8 mm)
+  frame under = place(origin: [0, 0, 22 mm], z: [0, 0, -1], x: [1, 0, 0])
+  pawl_pilots = hole(under, at: [[19 mm, 0], [-19 mm, 0]], d: 2.6 mm)
+  frame print_bed = place(flange.bottom, at: [0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

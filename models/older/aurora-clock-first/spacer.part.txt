@@ -1,0 +1,13 @@
+partdown 3
+part "Shaft spacer" {
+  material "PETG"
+  color "#8b9096"
+  made by print(walls: 4, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+  param length = 5.3 mm in 2..20 mm "Length"
+  param outside = 11 mm in 10..16 mm "Outside"
+  sketch plan on xy { ring = circle(d: outside) - circle(d: 8.2 mm) }
+  ring = extrude(plan, length)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

@@ -1,0 +1,10 @@
+partdown 3
+part "Home sensor" {
+  material "Epoxy" (density: 1800 kg/m3)
+  color "#3a3d42"
+  bought
+  designation "Hall switch in a flat three-lead case (A3144 or similar)"
+  sketch plan on xy(1.2 mm) { body = rect(4.1 mm, 3 mm, center: [0, -18 mm]) }
+  body = extrude(plan, 1.6 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

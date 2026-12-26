@@ -1,0 +1,15 @@
+partdown 3
+part "Corner bracket" {
+  material "Aluminium, die cast" (density: 2700 kg/m3)
+  color "#c3c8cc"
+  bought
+  designation "2020 corner bracket, 20 × 20 × 17 mm"
+  // One leg lies on the rail (x), the other on the side plate (y).
+  sketch plan on xy(-8.5 mm) { legs = polygon([[0, 0], [20 mm, 0], [20 mm, 3 mm], [3 mm, 3 mm], [3 mm, 20 mm], [0, 20 mm]]) }
+  legs = extrude(plan, 17 mm)
+  frame on_rail = place(origin: [11 mm, 3 mm, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame on_plate = place(origin: [3 mm, 10.1 mm, 0], z: [1, 0, 0], x: [0, 1, 0])
+  rail_hole = hole(on_rail, at: [0, 0], d: 5.4 mm)
+  plate_hole = hole(on_plate, at: [0, 0], d: 5.4 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

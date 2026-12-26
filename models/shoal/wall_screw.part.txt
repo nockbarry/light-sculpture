@@ -1,0 +1,11 @@
+partdown 3
+part "Wall screw" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#a9adb3"
+  bought
+  designation "4 × 40 mm pan head wood screw, head 8 mm, with wall plug"
+  // Drawn only as far as the wall.
+  sketch half on xz { half = polygon([[0, -2 mm], [2 mm, -2 mm], [2 mm, 3.3 mm], [4 mm, 3.3 mm], [4 mm, 5.5 mm], [0, 5.5 mm]]) }
+  body = revolve(half, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

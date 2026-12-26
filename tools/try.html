@@ -1,0 +1,9 @@
+<!doctype html><script type="module">
+import { MACHINES } from '../src/machines.js'; import { Mesh } from '../src/mesh.js'; import * as K from '../src/parts.js';
+const log = m => fetch('/log', { method: 'POST', body: m });
+for (const s of MACHINES) { try { const p = Object.fromEntries(s.params.map(d => [d.key, d.value])); let t0 = performance.now(); const m = new Mesh(), v = { mirrors: 'Shown', explode: 0, flaw: 1, lod: .6 }; s.build(m, p, 4, { view: v }); const t1 = performance.now(); const m2 = new Mesh(); s.build(m2, p, 5, { view: v }); const t2 = performance.now(), a = s.analyse(p);
+  let nan = 0, z0 = 9; for (let i = 0; i < m.n*18; i++) { if (!(Math.abs(m.d[i]) < 50)) nan++; if (i%18 < 9 && i%3 === 2) z0 = Math.min(z0, m.d[i]); }
+  await log(`${s.id}: tris ${m.n} build ${(t1-t0).toFixed(0)}/${(t2-t1).toFixed(0)}ms analyse ${(performance.now()-t2).toFixed(0)}ms nan=${nan} zmin=${z0.toFixed(3)} ok=${a.ok} ${JSON.stringify(a.rows.map(r => r.join(': ')))} ${a.cr !== undefined ? 'cranks '+a.cr+' standoffs '+a.st+' sock '+a.sock.toFixed(4) : ''}`);
+  for (const [n, name, , f] of s.bom(p).print) { if (!f) continue; const c = K.closed(f()); await log(`   ${n} x ${name}: open edges ${c.open}, ${c.cm3.toFixed(1)} cm3`); } } catch (e) { await log(s.id+' EXC '+e.stack.slice(0, 700)); } }
+await log('BATCH DONE');
+</script>

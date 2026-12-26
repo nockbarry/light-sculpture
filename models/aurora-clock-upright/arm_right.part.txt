@@ -1,0 +1,21 @@
+partdown 3
+part "Camshaft arm, right" {
+  material "PETG"
+  color "#1b1c1f"
+  made by print(walls: 4, infill: 60)
+  // Carries one camshaft bearing. y = 0 is the rail's middle, z = 0 the rail's front, x runs along the camshaft.
+  sketch foot_plan on yz(-8.4 mm) { foot = rect(18 mm, 5 mm, center: [0, 2.5 mm]) }
+  foot = extrude(foot_plan, 16.8 mm)
+  sketch ring_plan on yz(1.4 mm) { ring = circle(r: 11.4 mm, center: [-25.4 mm, 6.2 mm]) + polygon([[-25.4 mm, 17.4 mm], [-12.4 mm, 15.2 mm], [-6 mm, 5 mm], [-6 mm, 0], [-10.3 mm, 0], [-10.3 mm, -4 mm], [-21.4 mm, -3.8 mm]]) }
+  ring = extrude(ring_plan, 7 mm)
+  sketch seat_plan on yz(6.9 mm) { seat = circle(d: 18.05 mm, center: [-25.4 mm, 6.2 mm]) }
+  seat_bore = cut(seat_plan, depth: 5.6 mm)
+  frame bore_end = place(origin: [1.4 mm, -25.4 mm, 6.2 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  through = hole(bore_end, at: [0, 0], d: 14.6 mm)
+  frame foot_top = place(origin: [0, 0, 5 mm], z: [0, 0, 1], x: [1, 0, 0])
+  foot_hole = hole(foot_top, at: [[-3.4 mm, 0]], d: 4.4 mm)
+  frame ring_seat = place(origin: [6.9 mm, -25.4 mm, 6.2 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  frame print_bed = place(origin: [8.4 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

@@ -1,0 +1,21 @@
+partdown 3
+part "Governor wheel and pinion" {
+  material "PETG"
+  color "#26272a"
+  made by print(walls: 5, infill: 60)
+  param rise = 21 mm in 15..36 mm "Height of its wheel"
+  // One print, wheel side down on the bed: 78 teeth above, 12 below.
+  sketch nose_plan on xy(0.15 mm) { nose = circle(r: 2.9 mm) }
+  nose = extrude(nose_plan, 0.6 mm)
+  sketch pinion_plan on xy(0.6 mm) { teeth = gear(12, module: 1 mm, backlash: 0.2 mm) }
+  pinion = extrude(pinion_plan, 3.8 mm)
+  sketch neck_plan on xy(4.4 mm) { neck = circle(r: 4 mm) }
+  neck = extrude(neck_plan, rise - 4.4 mm)
+  sketch wheel_plan on xy(rise) { teeth = gear(78, module: 1 mm, backlash: 0.2 mm) - spin(circle(d: 16 mm, center: [23.5 mm, 0]), count: 6) }
+  wheel = extrude(wheel_plan, 4 mm)
+  sketch bore_plan on wheel.top { bore = circle(d: 4 mm) }
+  bore = cut(bore_plan)
+  frame print_bed = place(wheel.top, at: [0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

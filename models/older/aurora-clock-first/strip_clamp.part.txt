@@ -1,0 +1,21 @@
+partdown 3
+part "Strip clamp" {
+  material "PETG"
+  color "#33363b"
+  made by print(walls: 4, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+  param thick = 9 mm in 7..12 mm "Thickness"
+  // Holds both mirrors and grips the axle with a screw from each edge, so it stays balanced.
+  sketch plan on xy(-8 mm) { block = rect(44 mm, thick, corner: 1.5 mm) - circle(d: 5.2 mm) }
+  block = extrude(plan, 16 mm)
+  frame edge_a = place(origin: [22 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame edge_b = place(origin: [-22 mm, 0, 0], z: [-1, 0, 0], x: [0, 1, 0])
+  pilot_a = hole(edge_a, at: [0, 0], d: 2.6 mm, depth: 21 mm)
+  pilot_b = hole(edge_b, at: [0, 0], d: 2.6 mm, depth: 21 mm)
+  head_a = hole(edge_a, at: [0, 0], d: 6.4 mm, depth: 3.5 mm)
+  head_b = hole(edge_b, at: [0, 0], d: 6.4 mm, depth: 3.5 mm)
+  frame screw_a = place(origin: [18.5 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame screw_b = place(origin: [-18.5 mm, 0, 0], z: [-1, 0, 0], x: [0, 1, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

@@ -1,0 +1,20 @@
+partdown 3
+part "Mirror slat" {
+  material "Aluminium composite mirror sheet" (density: 1270 kg/m3)
+  color "#dfe6ea"
+  made by saw
+  or made by cnc_router
+  param lo_a = -130 mm in -500..0 mm "One end, near edge"
+  param lo_b = -130 mm in -500..0 mm "One end, far edge"
+  param hi_a = 130 mm in 0..500 mm "Other end, near edge"
+  param hi_b = 130 mm in 0..500 mm "Other end, far edge"
+  param wide = 35.5 mm in 30..36 mm "Width"
+  // The back sits 4.8 mm in front of the axle. Mirror outward, gold film on the back.
+  sketch plan on xy(4.8 mm) { sheet = polygon([[-wide / 2, lo_a], [wide / 2, lo_b], [wide / 2, hi_b], [-wide / 2, hi_a]], corner: 1 mm) }
+  sheet = extrude(plan, 3 mm)
+  color sheet.bottom "#c99a3a"
+  // The axle runs along y. Turning about -y tips the lever toward +x.
+  frame pivot = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

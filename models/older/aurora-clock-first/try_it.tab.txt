@@ -1,0 +1,95 @@
+{
+ "title": "Try it",
+ "show": "world",
+ "format": "4.159",
+ "physics": 8,
+ "result": "simulated",
+ "place": {
+  "like": "living_room",
+  "wall": "all.ymax"
+ },
+ "design": {
+  "fixed": true,
+  "flexible": [
+   "chain"
+  ],
+  "finish": {
+   "silver_s1": "mirror",
+   "silver_s2": "mirror",
+   "silver_s3": "mirror",
+   "silver_s4": "mirror",
+   "silver_s5": "mirror",
+   "silver_s6": "mirror",
+   "silver_s7": "mirror",
+   "silver_s8": "mirror",
+   "silver_s9": "mirror",
+   "silver_s10": "mirror",
+   "silver_s11": "mirror",
+   "silver_s12": "mirror",
+   "silver_s13": "mirror",
+   "silver_s14": "mirror",
+   "gold_s1": "mirror",
+   "gold_s2": "mirror",
+   "gold_s3": "mirror",
+   "gold_s4": "mirror",
+   "gold_s5": "mirror",
+   "gold_s6": "mirror",
+   "gold_s7": "mirror",
+   "gold_s8": "mirror",
+   "gold_s9": "mirror",
+   "gold_s10": "mirror",
+   "gold_s11": "mirror",
+   "gold_s12": "mirror",
+   "gold_s13": "mirror",
+   "gold_s14": "mirror"
+  }
+ },
+ "joints": {
+  "drive": {
+   "damping": "0.07 N·m·s/rad"
+  }
+ },
+ "camera": {
+  "from": [
+   "-28 deg",
+   "6 deg"
+  ],
+  "at": [
+   0,
+   0,
+   "1080 mm"
+  ],
+  "span": "3300 mm"
+ },
+ "scenes": [
+  {
+   "title": "Let it run",
+   "duration": "16 s",
+   "expect": [
+    "rise of weight under -15 mm"
+   ],
+   "steps": [
+    {
+     "t": 0,
+     "button": "Run it, 30 times real speed",
+     "restarts": true
+    }
+   ]
+  },
+  {
+   "title": "Open the case",
+   "duration": "5 s",
+   "expect": [],
+   "steps": [
+    {
+     "t": "0.5 s",
+     "for": "2 s",
+     "drive": "door",
+     "to": "95 deg",
+     "most": "2 N·m",
+     "button": "Open the door"
+    }
+   ]
+  }
+ ]
+}

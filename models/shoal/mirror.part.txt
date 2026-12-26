@@ -1,0 +1,10 @@
+partdown 3
+part "Round mirror" {
+  material "Acrylic mirror" (density: 1190 kg/m3)
+  color "#dfe6ea"
+  bought
+  designation "Round acrylic mirror, 80 mm × 2 mm"
+  sketch plan on xy(8.7 mm) { disc = circle(d: 80 mm) }
+  disc = extrude(plan, 2 mm)
+  frame ball = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,12 @@
+partdown 3
+part "Brake disc" {
+  material "6061 aluminium" (density: 2700 kg/m3)
+  color "#b9bec3"
+  bought
+  designation "Aluminium disc blank, 80 mm across, 3 mm thick"
+  // Plain, no holes. Magnets drag on it without touching. z = 0 is its underside.
+  sketch plan on xy { disc = circle(d: 80 mm) }
+  disc = extrude(plan, 3 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

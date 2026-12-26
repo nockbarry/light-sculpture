@@ -1,0 +1,16 @@
+partdown 3
+part "Bolt" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#8f959b"
+  bought
+  param d = 5 mm in 3..6 mm "Thread"
+  param length = 50 mm in 10..70 mm "Length"
+  designation "M{d:mm} × {length:mm} mm hex head bolt, 8.8, fully threaded"
+  // z = 0 is under the head.
+  sketch rod_plan on xy { rod = circle(d: d) }
+  rod = extrude(rod_plan, length)
+  sketch head_plan on xy { head = ngon(6, across: 8 mm) }
+  head = extrude(head_plan, 3.5 mm, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

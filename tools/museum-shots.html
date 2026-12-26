@@ -1,0 +1,12 @@
+<!doctype html><title>Museum stills</title><body><script type="module">
+// Museum stills into renders/museum-*.png; also logs GPU time of a live frame. ?only=hall,gyre picks by name, ?t= sets the moment.
+const log = m => fetch('/log', { method: 'POST', body: m }), wait = ms => new Promise(r => setTimeout(r, ms));
+const Q = new URLSearchParams(location.search), only = Q.get('only')?.split(',');
+const V = { hall: [[0, 7.4], [0, 3.6, 0]], hall2: [[-6.6, 6.8], [2, 2.6, -2]], north: [[9, -10], [-4, 1.7, -18]], night: [[-9.6, 6.6], [-17, 1.5, -2]], south: [[-1.5, -5.5], [0.4, 1.9, 9]], white: [[9.4, 6.8], [18, 1.6, -4]], red: [[-6.5, 9.6], [2, 4.2, 20]], star: [[-10.4, 19.4], [-16, 3.4, 13]], passage: [[12.6, 12.5], [22, 1.75, 12.5]], deep: [[33.2, 18.4], [41, 3.6, 11]], void: [[-7.6, 27.8], [2, 2.8, 35]] };
+try { const f = document.createElement('iframe'); f.style.cssText = 'width:1280px;height:760px;border:0'; f.src = '/museum.html?still&log'; document.body.append(f); let w; for (let i = 0; i < 400 && !(w = f.contentWindow).__museum; i++) await wait(100); const { M, S, pieces, camera, roomAt, look } = w.__museum; M.resize(1280, 760);
+  w.__museum.ROOMS = (await import('../src/museum.js')).ROOMS; const jobs = [...Object.entries(V).map(([n, [p, a]]) => [n, p, a]), ...pieces.map(p => [p.id, [p.view.eye[0], p.view.eye[2]], p.view.at])].filter(j => !only || only.includes(j[0]));
+  for (const [n, p, at] of jobs) { S.p = p; [S.yaw, S.pitch] = look([p[0], 1.62, p[1]], at); S.fov = V[n] ? 64 : 46; const room = roomAt(p); S.t = +(Q.get('t') || 9); M.see(w.__museum.inSight?.[room] || null); for (const q of pieces) if (q.room === room) M.put(q.i+1, M.A.run(q.i, S.t)); M.n = 0; let ms = [];
+    for (let i = 0; i < 44; i++) { const t = performance.now(); M.throwLight(room); M.render(camera(), { scale: i < 20 ? .7 : .9, exposure: w.__museum.ROOMS[room].exposure }); M.sync(); if (i > 5 && i < 20) ms.push(performance.now()-t); if (i%8 === 0) await wait(0); }
+    const c = await new Promise(r => M.canvas.toBlob(r)); await fetch('/save?name=museum-'+n, { method: 'POST', body: c }); ms.sort((a, b) => a-b); await log(`${n}: ${ms[7].toFixed(0)} ms (70% size), err ${M.gl.getError()}`); }
+} catch (e) { await log('Error '+e.stack); } await log('BATCH DONE');
+</script></body>

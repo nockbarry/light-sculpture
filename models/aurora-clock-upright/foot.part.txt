@@ -1,0 +1,20 @@
+partdown 3
+part "Wall foot" {
+  material "PETG"
+  color "#1b1c1f"
+  made by print(walls: 4, infill: 50)
+  // Sits behind a rail end. Origin: the rail's middle line, z = 0 at the wall. The keyhole hangs on a wall screw.
+  sketch plan on xy { block = rect(24 mm, 54 mm, center: [0, -18 mm], corner: 3 mm) }
+  block = extrude(plan, 9 mm)
+  sketch slot_plan on xy(4.2 mm) { key = circle(d: 10.6 mm, center: [0, -22 mm]) + slot(from: [0, -31 mm], to: [0, -13 mm], width: 5.6 mm) }
+  key = cut(slot_plan, depth: 4.2 mm)
+  sketch head_plan on xy(8 mm) { key = slot(from: [0, -31 mm], to: [0, -13 mm], width: 10.6 mm) }
+  head_room = cut(head_plan, depth: 4 mm)
+  sketch screw_plan on xy(4 mm) { round = circle(d: 8.4 mm) }
+  head_pocket = cut(screw_plan, depth: 4 mm)
+  sketch shank_plan on xy(9.5 mm) { round = circle(d: 4.4 mm) }
+  shank_hole = cut(shank_plan, depth: 6 mm)
+  frame print_bed = place(block.bottom, at: [0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

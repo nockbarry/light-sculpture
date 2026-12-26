@@ -1,0 +1,19 @@
+partdown 3
+part "Drum lid" {
+  material "PETG"
+  color "#1b1c1f"
+  made by print(walls: 6, infill: 60)
+  // Prints flat, pegs up. The pegs take the catch springs; the second pair is there to set how easily the catch lets go.
+  sketch plan on xy(36.5 mm) { flange = circle(r: 22.5 mm) }
+  flange = extrude(plan, 3 mm)
+  sketch peg_plan on xy(39 mm) { pegs = circle(r: 1.1 mm, center: [-10.6 mm, 1.5 mm]) + circle(r: 1.1 mm, center: [-8.2 mm, -2.5 mm]) + circle(r: 1.1 mm, center: [10.6 mm, -1.5 mm]) + circle(r: 1.1 mm, center: [8.2 mm, 2.5 mm]) }
+  pegs = extrude(peg_plan, 4 mm)
+  frame top_face = place(origin: [0, 0, 39.5 mm], z: [0, 0, 1], x: [1, 0, 0])
+  bearing_bore = hole(top_face, at: [0, 0], d: 10.04 mm)
+  bolt_holes = hole(top_face, at: [[15.5 mm, 0], [-15.5 mm, 0], [0, 15.5 mm], [0, -15.5 mm]], d: 3.3 mm)
+  sketch nuts_plan on xy(40.1 mm) { nuts = ngon(6, across: 5.7 mm, center: [15.5 mm, 0]) + ngon(6, across: 5.7 mm, center: [-15.5 mm, 0]) }
+  nut_pockets = cut(nuts_plan, depth: 3 mm)
+  frame print_bed = place(flange.bottom, at: [0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

@@ -1,0 +1,87 @@
+{
+ "title": "Check runtime",
+ "about": "Estimate hours for your friction",
+ "show": "model",
+ "format": "4.159",
+ "look": "front",
+ "suggested": true,
+ "headline": "About {T_run as time} a winding",
+ "let": {
+  "at_shaft": "(kg * gravity * 16.4 mm - 12 N·mm) * 0.87 / 36",
+  "spare": "at_shaft - drag",
+  "T_turn": "if(spare > 0, 360 deg * 31.041 * pairs * brake / spare)",
+  "T_run": "T_turn * 263.4"
+ },
+ "rows": [
+  {
+   "name": "Weight",
+   "slider": "kg",
+   "range": [
+    "3 kg",
+    "6 kg"
+   ],
+   "start": "5 kg",
+   "step": "0.25 kg",
+   "shownAs": "mass"
+  },
+  {
+   "name": "Friction, all slats",
+   "slider": "drag",
+   "range": [
+    "2 N·mm",
+    "20 N·mm"
+   ],
+   "start": "6.9 N·mm",
+   "step": "0.5 N·mm",
+   "shownAs": "torque",
+   "note": "At the camshaft, as measured on the bench. Estimates: 3 good, 7 expected, 15 poor. Bearings left greased would take over 30, and it would not run."
+  },
+  {
+   "name": "Magnet pairs in",
+   "slider": "pairs",
+   "range": [
+    1,
+    4
+   ],
+   "start": 4,
+   "step": 0.25
+  },
+  {
+   "name": "One pair's drag",
+   "slider": "brake",
+   "range": [
+    "0.002 N·m·s/rad",
+    "0.005 N·m·s/rad"
+   ],
+   "start": "0.0035 N·m·s/rad",
+   "step": "0.00025 N·m·s/rad",
+   "shownAs": "turnDamping",
+   "note": "The least certain number here. Time one wave to find yours."
+  },
+  {
+   "name": "Drive at the camshaft",
+   "parts": [
+    "hex_bar"
+   ],
+   "color": "orange",
+   "value": "{at_shaft as torque}"
+  },
+  {
+   "name": "Drive over friction",
+   "value": "{at_shaft / drag}",
+   "color": "green",
+   "warn": "2 - at_shaft / drag",
+   "note": "Keep this above 2, so it starts by itself anywhere in a wave."
+  },
+  {
+   "name": "One wave takes",
+   "parts": [
+    "disc_1",
+    "disc_2"
+   ],
+   "color": "purple",
+   "value": "{T_turn as time}"
+  }
+ ],
+ "note": "Estimate from hand formulas. Nothing here has been built or measured."
+}

@@ -1,0 +1,29 @@
+<!doctype html><title>Motion benchmark</title><body><script type="module">
+// Plays each piece at a fixed step, then compares the last moving frame with a finished render of the same instant.
+// Logs time per frame (split into geometry and GPU) and grain as PSNR in dB: higher is cleaner, about 35 looks clean.
+const log = m => fetch('/log', { method: 'POST', body: m }), wait = ms => new Promise(r => setTimeout(r, ms)), Q = new URLSearchParams(location.search).get('only');
+const JOBS = [['aurora', 'Horizon', 'Front'], ['aurora', 'Nocturne', 'Room'], ['apparition', 'Nocturne', 'Room'], ['mercury', 'Horizon', 'Angle'], ['reed', 'Gallery', 'Angle']];
+try {
+  const f = document.createElement('iframe'); f.style.cssText = 'width:1360px;height:820px;border:0'; f.src = '/'; document.body.append(f);
+  let w; for (let i = 0; i < 300 && !(w = f.contentWindow).__app; i++) await wait(100); const A = w.__app, R = A.R, S = A.state; A.stop(); await wait(100); R.resize(1040, 760);
+  const grab = () => { const g = R.gl, b = new Uint8Array(1040*760*4); g.bindFramebuffer(g.FRAMEBUFFER, null); g.readPixels(0, 0, 1040, 760, g.RGBA, g.UNSIGNED_BYTE, b); return b; };
+  const psnr = (a, b) => { let s = 0; for (let i = 0; i < a.length; i++) if (i%4 < 3) s += (a[i]-b[i])**2; return 10*Math.log10(65025/(s/(a.length*.75))); };
+  const keep = async (name) => { const c = await new Promise(r => R.canvas.toBlob(r)); await fetch('/save?name=bench-'+name, { method: 'POST', body: c }); };
+  const gl = R.gl, use0 = R.use, draw0 = gl.drawArrays; let T = null, cur; // time per pass, measured on extra frames
+  R.use = function (p, ...a) { cur = Object.keys(R.p).find(k => R.p[k] === p); return use0.call(this, p, ...a); };
+  gl.drawArrays = (...a) => { if (!T) return draw0.apply(gl, a); const t = performance.now(); draw0.apply(gl, a); gl.readBuffer(gl.getParameter(gl.FRAMEBUFFER_BINDING) ? gl.COLOR_ATTACHMENT0 : gl.BACK); gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.getParameter(gl.FRAMEBUFFER_BINDING) ? gl.FLOAT : gl.UNSIGNED_BYTE, gl.getParameter(gl.FRAMEBUFFER_BINDING) ? new Float32Array(4) : new Uint8Array(4)); T[cur] = (T[cur] || 0)+performance.now()-t; };
+  for (const [id, sc, cam] of JOBS.filter(j => !Q || Q === j[0])) {
+    const scale = .5, out = {}; let live;
+    for (const legacy of [true, false]) { // old and new path back to back, so other load on the computer affects both alike
+      S.scene = sc; S.play = true; S.t = 3; A.pick(id); S.cam = { ...A.cams()[cam] }; const g = [], u = [], opt = { live: true, moving: true, scale, exposure: A.scene().exposure, legacy };
+      for (let i = 0; i < 32; i++) { const t0 = performance.now(); S.t += 1/30; A.updateGeometry(false); const t1 = performance.now(); R.render(A.camera(), opt); R.sync(); if (i > 11) { g.push(t1-t0); u.push(performance.now()-t1); } if (i%10 === 0) await wait(0); }
+      const med = a => a.sort((x, y) => x-y)[a.length>>1]; live = grab(); out[legacy ? 'old' : 'new'] = { g: med(g), u: med(u), live, tris: R.bvh.n }; await keep(`${id}-${sc}-${legacy ? 'old' : 'live'}`.toLowerCase());
+    }
+    T = {}; for (let i = 0; i < 6; i++) { S.t += 1/30; A.updateGeometry(false); R.render(A.camera(), { live: true, moving: true, scale, exposure: 1 }); } S.t -= .2; const pass = Object.entries(T).map(([k, v]) => k+' '+(v/6).toFixed(1)).join(', '); T = null;
+    S.play = false; A.updateGeometry(false); for (let i = 0; i < 110; i++) { R.render(A.camera(), { scale: 1, exposure: A.scene().exposure }); if (i%6 === 0) { R.sync(); await wait(0); } }
+    const ref = grab(); await keep(`${id}-${sc}-ref`.toLowerCase());
+    await log(`${id} ${sc}: ` + ['old', 'new'].map(k => `${k} geometry ${out[k].g.toFixed(1)} + GPU ${out[k].u.toFixed(1)} ms, ${psnr(out[k].live, ref).toFixed(1)} dB, ${out[k].tris} tris`).join(' | ')+' | passes: '+pass);
+  }
+} catch (e) { await log('Error '+e.stack); }
+await log('BATCH DONE');
+</script></body>

@@ -1,0 +1,12 @@
+partdown 3
+part "Camshaft bar" {
+  material "304 stainless"
+  color "#3a3c40"
+  made by saw
+  param length = 1022 mm in 200..1100 mm "Length"
+  // Bright 6 mm hex bar. The cams can only sit at the right angles on it.
+  sketch plan on xy(-length / 2) { bar = ngon(6, across: 6 mm) }
+  bar = extrude(plan, length)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

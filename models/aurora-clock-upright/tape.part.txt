@@ -1,0 +1,16 @@
+partdown 3
+part "Mirror tape" {
+  material "Acrylic tape" (density: 1000 kg/m3)
+  color "#c9ced3"
+  bought
+  designation ""
+  param lo_a = -130 mm in -500..0 mm "Low end, near edge"
+  param lo_b = -130 mm in -500..0 mm "Low end, far edge"
+  param hi_a = 130 mm in 0..500 mm "Top end, near edge"
+  param hi_b = 130 mm in 0..500 mm "Top end, far edge"
+  param wide = 30 mm in 20..36 mm "Width"
+  sketch plan on xy(6.8 mm) { film = polygon([[-wide / 2, lo_a], [wide / 2, lo_b], [wide / 2, hi_b], [-wide / 2, hi_a]]) }
+  film = extrude(plan, 0.2 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

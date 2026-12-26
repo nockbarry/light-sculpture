@@ -1,0 +1,16 @@
+partdown 3
+part "Stiffener" {
+  material "Carbon fiber" (density: 1550 kg/m3)
+  color "#26282b"
+  made by saw
+  or made by saw, material "6061-T6"
+  param reach = 300 mm in 40..450 mm "Reach past the row"
+  // Square 4 mm carbon tube behind the free end of a strip, beside the carrier's pad.
+  // Three short foam pads hold it, so the sheet can grow and shrink with heat without bending.
+  sketch plan on xz(-12 mm) { tube = rect(4 mm, 4 mm, center: [17.6 mm, 1 mm]) - circle(d: 2.5 mm, center: [17.6 mm, 1 mm]) }
+  tube = extrude(plan, reach + 12 mm)
+  frame pad_a = place(origin: [17.6 mm, 0, 3 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame pad_b = place(origin: [17.6 mm, -reach / 2, 3 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame pad_c = place(origin: [17.6 mm, 8 mm - reach, 3 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame pivot = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

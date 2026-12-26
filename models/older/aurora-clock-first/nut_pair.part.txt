@@ -1,0 +1,11 @@
+partdown 3
+part "Balance nuts" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#9ba0a6"
+  bought
+  designation "M6 hex nut, plain steel, 2 for each pocket"
+  sketch plan on xy { nut = ngon(6, across: 10 mm) - circle(d: 5.2 mm) }
+  nut = extrude(plan, 10 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

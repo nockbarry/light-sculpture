@@ -1,0 +1,22 @@
+partdown 3
+part "Great wheel and ratchet" {
+  material "PETG"
+  color "#26272a"
+  made by print(walls: 4, infill: 100)
+  or made by print(process: "SLS"), material "PA12"
+  param hand: count = 1 in -1..1 "1 or -1, the way it drives"
+  // Turns freely on two bearings. The drum's pawls push the ring of teeth on top.
+  sketch wheel_plan on xy(8.5 mm) { teeth = gear(84, module: 1 mm, backlash: 0.2 mm) }
+  wheel = extrude(wheel_plan, 8 mm)
+  sketch ring_plan on xy(16.5 mm) { ring = circle(r: 35 mm) - polygon([[28 mm, hand * 0], [29.4828 mm, hand * 9.5795 mm], [26.6296 mm, hand * 8.6525 mm], [25.0795 mm, hand * 18.2213 mm], [22.6525 mm, hand * 16.458 mm], [18.2213 mm, hand * 25.0795 mm], [16.458 mm, hand * 22.6525 mm], [9.5795 mm, hand * 29.4828 mm], [8.6525 mm, hand * 26.6296 mm], [0, hand * 31 mm], [0, hand * 28 mm], [-9.5795 mm, hand * 29.4828 mm], [-8.6525 mm, hand * 26.6296 mm], [-18.2213 mm, hand * 25.0795 mm], [-16.458 mm, hand * 22.6525 mm], [-25.0795 mm, hand * 18.2213 mm], [-22.6525 mm, hand * 16.458 mm], [-29.4828 mm, hand * 9.5795 mm], [-26.6296 mm, hand * 8.6525 mm], [-31 mm, hand * 0], [-28 mm, hand * 0], [-29.4828 mm, hand * -9.5795 mm], [-26.6296 mm, hand * -8.6525 mm], [-25.0795 mm, hand * -18.2213 mm], [-22.6525 mm, hand * -16.458 mm], [-18.2213 mm, hand * -25.0795 mm], [-16.458 mm, hand * -22.6525 mm], [-9.5795 mm, hand * -29.4828 mm], [-8.6525 mm, hand * -26.6296 mm], [0, hand * -31 mm], [0, hand * -28 mm], [9.5795 mm, hand * -29.4828 mm], [8.6525 mm, hand * -26.6296 mm], [18.2213 mm, hand * -25.0795 mm], [16.458 mm, hand * -22.6525 mm], [25.0795 mm, hand * -18.2213 mm], [22.6525 mm, hand * -16.458 mm], [29.4828 mm, hand * -9.5795 mm], [26.6296 mm, hand * -8.6525 mm], [31 mm, hand * 0]]) }
+  ring = extrude(ring_plan, 5 mm)
+  sketch low_plan on xy(11.5 mm) { seat = circle(d: 10.03 mm) }
+  low_seat = cut(low_plan, depth: 3 mm)
+  sketch high_plan on xy(16.5 mm) { seat = circle(d: 10.03 mm) }
+  high_seat = cut(high_plan, depth: 3 mm)
+  sketch bore_plan on xy(17 mm) { bore = circle(d: 8.5 mm) }
+  bore = cut(bore_plan, depth: 9 mm)
+  frame print_bed = place(wheel.bottom, at: [0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

@@ -1,0 +1,13 @@
+partdown 3
+part "Electronics tray" {
+  material "PETG"
+  color "#e8e4da"
+  made by print(walls: 3, infill: 40)
+  or made by laser, material "Acrylic"
+  // Ties the two bars together and carries the boards.
+  sketch plan on xy(3 mm) { tray = rect(172 mm, 64 mm, corner: 6 mm) - repeat(slot(from: [0, -14 mm], to: [0, 14 mm], width: 4 mm), at: [[-46 mm, 0], [-36 mm, 0], [46 mm, 0], [56 mm, 0]]) }
+  tray = extrude(plan, 2 mm)
+  screws = hole(tray.top, at: [[-75 mm, 25 mm], [-75 mm, -25 mm], [75 mm, 25 mm], [75 mm, -25 mm]], d: 3.4 mm)
+  frame print_bed = place(tray.bottom, at: [0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,25 @@
+{
+ "v": 1,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-25T21:30:00Z"
+ },
+ "title": "Trefoil kinetic mirror knot",
+ "units": "metric",
+ "couldInjure": true,
+ "risks": [],
+ "suggest": [
+  {
+   "title": "Try it",
+   "about": "Run the motor and watch the twist"
+  },
+  {
+   "title": "Build it",
+   "about": "Bend, print, cut and assemble"
+  },
+  {
+   "title": "Check sag",
+   "about": "How far does the spine droop?"
+  }
+ ]
+}

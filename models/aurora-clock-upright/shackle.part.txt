@@ -1,0 +1,12 @@
+partdown 3
+part "Bow shackle" {
+  material "304 stainless"
+  color "#c9ced3"
+  bought
+  designation "Stainless bow shackle, M4, about 20 mm long"
+  // rough: drawn as a closed ring. z = 0 is where the cord's loop bears.
+  sketch plan on yz(-1.6 mm) { ring = circle(r: 7.6 mm, center: [0, -6 mm]) - circle(r: 4.4 mm, center: [0, -6 mm]) }
+  ring = extrude(plan, 3.2 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

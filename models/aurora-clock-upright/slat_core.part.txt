@@ -1,0 +1,34 @@
+partdown 3
+part "Slat middle" {
+  material "PETG"
+  color "#1b1c1f"
+  made by print(walls: 3, infill: 25)
+  // The same for all 26 slats. Prints flat, mirror side down. The lever carries the ball that rides in the cam.
+  sketch plan on xy(4.8 mm) { sheet = rect(35 mm, 220 mm) }
+  sheet = extrude(plan, 2 mm)
+  sketch rib_plan on xy(0.5 mm) { ribs = rect(2.5 mm, 186 mm, center: [6.75 mm, 0]) + rect(2.5 mm, 186 mm, center: [-6.75 mm, 0]) }
+  ribs = extrude(rib_plan, 4.4 mm)
+  sketch boss_plan on xz(-100.9 mm) { boss = rect(8.6 mm, 8.9 mm, center: [0, 0.45 mm], corner: 1.5 mm) }
+  top_boss = extrude(boss_plan, 14 mm)
+  sketch low_plan on xz(101.3 mm) { boss = rect(8.6 mm, 8.9 mm, center: [0, 0.45 mm], corner: 1.5 mm) }
+  low_boss = extrude(low_plan, 14 mm, down: true)
+  // Small noses, so the slat stands on its lower bearing's inner ring and touches nothing else.
+  sketch nose_plan on xz(-101.3 mm) { nose = circle(r: 2.3 mm) }
+  top_nose = extrude(nose_plan, 1 mm)
+  sketch low_nose_plan on xz(101.7 mm) { nose = circle(r: 2.3 mm) }
+  low_nose = extrude(low_nose_plan, 1 mm, down: true)
+  sketch web_plan on xy(-1 mm) { webs = rect(12 mm, 13 mm, center: [0, 87 mm]) + rect(12 mm, 6 mm, center: [0, -90 mm]) }
+  webs = extrude(web_plan, 6 mm)
+  sketch lever_plan on xy(-10 mm) { lever = rect(9 mm, 12 mm, center: [0, 84.0 mm], corner: 1 mm) }
+  lever = extrude(lever_plan, 15 mm)
+  frame top_end = place(origin: [0, 101.3 mm, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame low_end = place(origin: [0, -101.7 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+  top_pin = hole(top_end, at: [0, 0], d: 3 mm, depth: 9.1 mm)
+  low_pin = hole(low_end, at: [0, 0], d: 3 mm, depth: 9.1 mm)
+  frame below = place(origin: [0, 84.0 mm, -10 mm], z: [0, 0, -1], x: [1, 0, 0])
+  stud_hole = hole(below, at: [0, 0], d: 2.6 mm, depth: 9 mm)
+  frame pivot = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame print_bed = place(sheet.top, at: [0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

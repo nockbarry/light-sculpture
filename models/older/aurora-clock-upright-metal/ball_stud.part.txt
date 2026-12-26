@@ -1,0 +1,11 @@
+partdown 3
+part "Ball stud" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#c9ced3"
+  bought
+  designation "Steel ball stud, 5.8 mm ball, M3 × 8 mm thread (RC car part)"
+  sketch half on xz { half = path([0, -17.90 mm], arc([1.4 mm, -12.4603 mm], through: [2.9 mm, -15.00 mm]), line([1.4 mm, -2.2 mm]), line([0, -2.2 mm])) }
+  stud = revolve(half, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

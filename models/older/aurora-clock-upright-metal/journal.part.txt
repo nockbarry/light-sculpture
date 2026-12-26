@@ -1,0 +1,15 @@
+partdown 3
+part "Camshaft journal" {
+  material "PETG"
+  color "#1b1c1f"
+  made by print(walls: 4, infill: 100)
+  or made by print(process: "SLS"), material "PA12"
+  // Turns the hex bar round for its bearing. The shoulder sets the bearing's place.
+  sketch plan on xy(-9.0 mm) { ring = circle(d: 9.97 mm) - ngon(6, across: 6.1 mm) }
+  ring = extrude(plan, 18 mm)
+  sketch collar_plan on xy(-9.0 mm) { collar = circle(d: 12 mm) - ngon(6, across: 6.1 mm) }
+  collar = extrude(collar_plan, 7 mm)
+  frame print_bed = place(ring.bottom, at: [0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

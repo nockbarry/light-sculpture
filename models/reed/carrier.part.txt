@@ -1,0 +1,25 @@
+partdown 3
+part "Strip carrier" {
+  material "PETG"
+  color "#303236"
+  made by print(walls: 4, infill: 60)
+  or made by print(process: "SLS"), material "PA12"
+  param h = 10 mm in 9..12 mm "Ball behind the strip axis"
+  param slot_w = 5 mm in 4.8..5.4 mm "Fork slot"
+
+  // Pad that the mirror strip is taped to.
+  sketch pad_plan on xy(1 mm) { pad = rect(30 mm, 43.5 mm, center: [0, -9.75 mm], corner: 3 mm) }
+  pad = extrude(pad_plan, 2 mm)
+  // Hub that the pivot screw threads into.
+  sketch hub_plan on xz(9 mm) { hub = polygon([[-6 mm, 1.5 mm], [-3.4 mm, -4 mm], [3.4 mm, -4 mm], [6 mm, 1.5 mm]], corner: [0, 1.5 mm, 1.5 mm, 0]) }
+  hub = extrude(hub_plan, 22.5 mm)
+  // Fork that the ball pushes from side to side.
+  sketch fork_plan on xy(1.5 mm) { fork = rect(slot_w + 3.6 mm, 18 mm, center: [0, -1 mm]) }
+  fork = extrude(fork_plan, h + 1.9 mm + 1.5 mm, down: true)
+  sketch slot_plan on xz { gap = rect(slot_w, 8 mm, center: [0, -h - 0.6 mm]) }
+  slot = cut(slot_plan, both: true, depth: 60 mm)
+  pivot_pilot = hole(hub.end, at: [0, 0], d: 2.6 mm, depth: 19 mm)
+
+  frame print_bed = place(pad.end, at: [0, -9.75 mm])
+  frame pivot = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

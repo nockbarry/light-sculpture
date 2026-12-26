@@ -1,0 +1,17 @@
+partdown 3
+part "Case wall cleat" {
+  material "Birch plywood" (density: 680 kg/m3)
+  color "#c9a970"
+  made by saw
+  // Screwed to the wall through its middle, and to both case sides through its ends.
+  sketch plan on xz { bar = rect(244 mm, 60 mm) }
+  bar = extrude(plan, 18 mm)
+  frame front = place(origin: [0, -18 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame end_a = place(origin: [122 mm, -9 mm, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame end_b = place(origin: [-122 mm, -9 mm, 0], z: [-1, 0, 0], x: [0, 1, 0])
+  pilots_a = hole(end_a, at: [[0, 18 mm], [0, -18 mm]], d: 3.3 mm, depth: 32 mm)
+  pilots_b = hole(end_b, at: [[0, 18 mm], [0, -18 mm]], d: 3.3 mm, depth: 32 mm)
+  wall_holes = hole(front, at: [[-80 mm, 0], [80 mm, 0]], d: 5.5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

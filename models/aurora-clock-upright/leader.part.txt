@@ -1,0 +1,12 @@
+partdown 3
+part "Elastic leader" {
+  material "Natural rubber" (density: 1000 kg/m3)
+  color "#26272a"
+  bought
+  // rough: drawn as a plain loop. It gives, so a jolt never reaches the cord or the gears as a sharp pull. The nylon cord runs on beside it with slack, and takes over if the rubber fails.
+  designation "Shock cord, 3 mm, black: one loop, 90 mm long before it is loaded"
+  sketch plan on yz(-1.5 mm) { loop = circle(r: 5.4 mm, center: [0, 0.2 mm]) + circle(r: 5.4 mm, center: [0, 125.7 mm]) + rect(6.2 mm, 117 mm, center: [0, 63 mm]) - circle(r: 2.8 mm, center: [0, 0.2 mm]) - circle(r: 2.8 mm, center: [0, 125.7 mm]) - rect(0.2 mm, 125.5 mm, center: [0, 63 mm]) }
+  loop = extrude(plan, 3 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

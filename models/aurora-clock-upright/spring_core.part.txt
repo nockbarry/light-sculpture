@@ -1,0 +1,18 @@
+partdown 3
+part "Spring core" {
+  material "PETG"
+  color "#1b1c1f"
+  made by print(walls: 4, infill: 100)
+  // Its hexagon sits over the locked nut on the post, so it can't turn. The spring's inner end hooks into the slit.
+  sketch plan on xy(10.95 mm) { ring = circle(r: 5.95 mm) - circle(d: 5.1 mm) }
+  ring = extrude(plan, 25.1 mm)
+  sketch nose_plan on xy(36 mm) { ring = circle(r: 3.6 mm) - circle(d: 5.1 mm) }
+  nose = extrude(nose_plan, 0.4 mm)
+  sketch hex_plan on xy(15 mm) { hex = ngon(6, across: 8.15 mm) }
+  hex = cut(hex_plan, depth: 4.1 mm)
+  sketch slit_plan on xy(36 mm) { slit = rect(4 mm, 0.7 mm, center: [5 mm, 0]) }
+  slit = cut(slit_plan, depth: 16 mm)
+  frame print_bed = place(ring.bottom, at: [0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

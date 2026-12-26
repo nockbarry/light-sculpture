@@ -1,0 +1,13 @@
+partdown 3
+part "Gear keeper" {
+  material "PETG"
+  color "#6d6f73"
+  made by print(walls: 3, infill: 100)
+  or made by laser, material "Acrylic"
+  // Turns with the gear behind the deck, and stops it from coming off forward.
+  sketch plan on xy(0.15 mm) { disc = circle(d: 18 mm) }
+  disc = extrude(plan, 1.6 mm)
+  screw_hole = hole(disc.bottom, at: [0, 0], d: 3.3 mm, countersink_d: 5.9 mm)
+  frame print_bed = place(disc.top, at: [0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,13 @@
+partdown 3
+part "Wall pad" {
+  material "PETG"
+  color "#1b1c1f"
+  made by print(walls: 4, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+  // Keeps the tray 6 mm off the wall, so it floats and the bolt heads clear.
+  sketch plan on xy { pad = circle(d: 26 mm) - slot(from: [0, 0], to: [-13 mm, 0], width: 11 mm) }
+  pad = extrude(plan, 6 mm)
+  frame print_bed = place(pad.bottom, at: [0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

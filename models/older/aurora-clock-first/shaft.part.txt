@@ -1,0 +1,12 @@
+partdown 3
+part "Movement shaft" {
+  material "304 stainless"
+  color "#aeb4ba"
+  made by saw
+  param d = 5 mm in 5..8 mm "Across"
+  param length = 117 mm in 80..160 mm "Length"
+  sketch plan on xy { rod = circle(d: d) }
+  rod = extrude(plan, length)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

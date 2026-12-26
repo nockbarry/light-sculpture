@@ -1,0 +1,11 @@
+partdown 3
+part "Slot nut" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#8e9298"
+  bought
+  designation "M5 T-slot nut for 2020 extrusion with a 6 mm slot"
+  sketch plan on xy { nut = rect(10 mm, 5.8 mm) - circle(d: 4.8 mm) }
+  nut = extrude(plan, 3 mm, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

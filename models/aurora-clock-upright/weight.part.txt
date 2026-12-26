@@ -1,0 +1,15 @@
+partdown 3
+part "Clock weight" {
+  material "360 brass"
+  color "#d0a548"
+  bought
+  designation "Grandfather clock weight: 60 × 245 mm brass shell with threaded rod, its 4.5 kg (9.9 lb) lead filler, and a closed eye to fit the rod"
+  mass 4.5 kg
+  // Bought as a shell, a lead filler and a closed eye. z = 0 is the top of the hook's eye.
+  sketch half on xz { half = path([0, -22 mm], line([4 mm, -22 mm]), line([4 mm, -26 mm]), line([27 mm, -26 mm]), arc([30 mm, -29 mm], through: [29.12 mm, -26.88 mm]), line([30 mm, -268 mm]), arc([27 mm, -271 mm], through: [29.12 mm, -270.12 mm]), line([0, -271 mm])) }
+  body = revolve(half, axis: y)
+  sketch eye_plan on xz(-1.5 mm) { eye = circle(r: 9 mm, center: [0, -14 mm]) - circle(r: 6 mm, center: [0, -14 mm]) }
+  eye = extrude(eye_plan, 3 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

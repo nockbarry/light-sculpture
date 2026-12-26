@@ -1,0 +1,14 @@
+partdown 3
+part "Nut" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#5a5e63"
+  bought
+  param d = 3 mm in 3..5 mm "Thread"
+  param across = 5.5 mm in 5..9 mm "Across flats"
+  param high = 2.4 mm in 2..5 mm "Height"
+  designation "M{d:mm} hex nut"
+  sketch plan on xy { nut = ngon(6, across: across) - circle(d: d) }
+  nut = extrude(plan, high)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

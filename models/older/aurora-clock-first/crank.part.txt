@@ -1,0 +1,30 @@
+partdown 3
+part "Crank" {
+  material "PETG"
+  color "#c98a3c"
+  made by print(walls: 4, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+  param throw = 12 mm in 8..14 mm "Pin to axle"
+  // Outer face is +z. The boss touches only the bearing's inner ring.
+  sketch boss_plan on xy { boss = circle(r: 3.4 mm) }
+  boss = extrude(boss_plan, 2 mm)
+  sketch disc_plan on xy(0.8 mm) { disc = circle(r: 20 mm) }
+  disc = extrude(disc_plan, 11 mm)
+  sketch bore_plan on xy(10 mm) { bore = circle(d: 5.1 mm) }
+  bore = cut(bore_plan, depth: 10 mm)
+  sketch pin_plan on xy(14.8 mm) { pilot = circle(d: 2.6 mm, center: [throw, 0]) }
+  pin_pilot = cut(pin_plan, depth: 12 mm)
+  // Two pockets of two M6 nuts each balance this crank's share of the coupling bar.
+  sketch nut_plan on xy(13.6 mm) { nuts = turn(ngon(6, across: 10.1 mm, center: [12 mm, 0]), 147.7 deg) + turn(ngon(6, across: 10.1 mm, center: [12 mm, 0]), 231.7 deg) }
+  nut_pockets = cut(nut_plan, depth: 12 mm)
+  frame side = place(origin: [0, 20 mm, 5 mm], z: [0, 1, 0], x: [1, 0, 0])
+  grip_pilot = hole(side, at: [0, 0], d: 2.6 mm, depth: 18 mm)
+  grip_head = hole(side, at: [0, 0], d: 6.4 mm, depth: 1.5 mm)
+  frame grip_seat = place(origin: [0, 18.5 mm, 5 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame pin = place(origin: [throw, 0, 11.8 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame pin_flip = place(origin: [throw, 0, 11.8 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame nuts_a = place(origin: [12 mm * cos(147.7 deg), 12 mm * sin(147.7 deg), 1.6 mm], z: [0, 0, 1], x: [cos(147.7 deg), sin(147.7 deg), 0])
+  frame nuts_b = place(origin: [12 mm * cos(231.7 deg), 12 mm * sin(231.7 deg), 1.6 mm], z: [0, 0, 1], x: [cos(231.7 deg), sin(231.7 deg), 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

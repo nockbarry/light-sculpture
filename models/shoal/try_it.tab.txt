@@ -1,0 +1,87 @@
+{
+ "title": "Try it",
+ "show": "world",
+ "format": "4.159",
+ "physics": 8,
+ "result": "simulated",
+ "place": {
+  "like": "living_room",
+  "wall": "all.ymax"
+ },
+ "design": {
+  "fixed": true,
+  "at": [
+   0,
+   0,
+   "1100 mm"
+  ],
+  "finish": {
+   "mirror_m1": "mirror",
+   "mirror_m2": "mirror",
+   "mirror_m3": "mirror",
+   "mirror_m4": "mirror",
+   "mirror_m5": "mirror",
+   "mirror_m6": "mirror",
+   "mirror_m7": "mirror",
+   "mirror_m8": "mirror",
+   "mirror_m9": "mirror",
+   "mirror_m10": "mirror",
+   "mirror_m11": "mirror",
+   "mirror_m12": "mirror",
+   "mirror_m13": "mirror",
+   "mirror_m14": "mirror",
+   "mirror_m15": "mirror",
+   "mirror_m16": "mirror",
+   "mirror_m17": "mirror",
+   "mirror_m18": "mirror",
+   "mirror_m19": "mirror",
+   "mirror_m20": "mirror",
+   "mirror_m21": "mirror",
+   "mirror_m22": "mirror",
+   "mirror_m23": "mirror",
+   "mirror_m24": "mirror",
+   "mirror_m25": "mirror",
+   "mirror_m26": "mirror",
+   "mirror_m27": "mirror",
+   "mirror_m28": "mirror",
+   "mirror_m29": "mirror",
+   "mirror_m30": "mirror",
+   "mirror_m31": "mirror",
+   "mirror_m32": "mirror",
+   "mirror_m33": "mirror",
+   "mirror_m34": "mirror",
+   "mirror_m35": "mirror",
+   "mirror_m36": "mirror",
+   "mirror_m37": "mirror"
+  }
+ },
+ "camera": {
+  "from": [
+   "-24 deg",
+   "6 deg"
+  ],
+  "at": [
+   0,
+   0,
+   "1400 mm"
+  ],
+  "span": "1050 mm"
+ },
+ "scenes": [
+  {
+   "title": "Run the wave",
+   "duration": "14 s",
+   "expect": [],
+   "steps": [
+    {
+     "t": "0.5 s",
+     "for": "13 s",
+     "drive": "turn_m19",
+     "to": "504 deg",
+     "most": "0.5 N·m",
+     "button": "Run the motor"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,9 @@
+partdown 3
+part "Drive shaft" {
+  material "304 stainless"
+  color "#b5babf"
+  made by saw
+  sketch plan on yz(-60 mm) { rod = circle(d: 8 mm) }
+  rod = extrude(plan, 138 mm)
+  frame mid = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

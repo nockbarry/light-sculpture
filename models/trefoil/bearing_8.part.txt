@@ -1,0 +1,10 @@
+partdown 3
+part "Ball bearing" {
+  material "52100 steel" (density: 7800 kg/m3)
+  color "#b9bec3"
+  bought
+  designation "608-2RS ball bearing, 8 × 22 × 7 mm"
+  sketch plan on xy { ring = circle(d: 22 mm) - circle(d: 8 mm) }
+  ring = extrude(plan, 7 mm)
+  frame face = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

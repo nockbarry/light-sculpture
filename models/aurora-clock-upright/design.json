@@ -1,0 +1,32 @@
+{
+ "v": 1,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-26T00:30:00Z"
+ },
+ "title": "Aurora, vertical slats",
+ "units": "metric",
+ "couldInjure": true,
+ "risks": [
+  "injury"
+ ],
+ "suggest": [
+  {
+   "title": "Try it",
+   "about": "See the slats move, sped up"
+  },
+  {
+   "title": "Show motion",
+   "about": "Follow the drive, part by part"
+  },
+  {
+   "title": "Build it",
+   "about": "Print, order, glue and hang it"
+  },
+  {
+   "title": "Check runtime",
+   "about": "Estimate hours for your friction"
+  }
+ ],
+ "safetyCheck": {"risks":["injury"],"outcome":"done","at":"2026-12-26T04:00:40.200Z"}
+}

@@ -1,0 +1,14 @@
+partdown 3
+part "Washer" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#8f959b"
+  bought
+  param d = 3 mm in 3..5 mm "For thread"
+  param outside = 7 mm in 5..20 mm "Outside"
+  param high = 0.5 mm in 0.4..1.5 mm "Thickness"
+  designation "M{d:mm} washer, {outside:mm} mm outside"
+  sketch plan on xy { ring = circle(d: outside) - circle(d: d + 0.2 mm) }
+  ring = extrude(plan, high)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

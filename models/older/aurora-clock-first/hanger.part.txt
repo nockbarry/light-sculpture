@@ -1,0 +1,14 @@
+partdown 3
+part "Weight hanger strap" {
+  material "1018 steel"
+  color "#2f3237"
+  made by saw then drill
+  param centres = 140 mm in 120..170 mm "Pulley to weight"
+  // z = 0 is its inner face. y points up from the weight's center.
+  sketch plan on xy { strap = slot(from: [0, 0], to: [0, centres], width: 20 mm) }
+  strap = extrude(plan, 3 mm)
+  bolts = hole(strap.top, at: [[0, 0], [0, centres]], d: 8.4 mm)
+  frame back = place(origin: [0, 0, 0], z: [0, 0, -1], x: [-1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

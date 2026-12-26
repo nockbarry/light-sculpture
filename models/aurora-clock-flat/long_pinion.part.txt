@@ -1,0 +1,25 @@
+partdown 3
+part "Governor pinion" {
+  material "PETG"
+  color "#26272a"
+  made by print(walls: 4, infill: 100)
+  or made by print(process: "SLS"), material "PA12"
+  param rise = 20 mm in 15..30 mm "Height of its wheel"
+  // The hexagon on top carries the governor wheel.
+  sketch boss_plan on xy(0.8 mm) { boss = circle(r: 3 mm) }
+  boss = extrude(boss_plan, 1 mm)
+  sketch plan on xy(1 mm) { teeth = gear(14, module: 1 mm, backlash: 0.2 mm) }
+  teeth = extrude(plan, 5.2 mm)
+  sketch neck_plan on xy(5 mm) { neck = circle(r: 4 mm) }
+  neck = extrude(neck_plan, rise - 5 mm)
+  sketch hex_plan on xy(rise - 1 mm) { hex = ngon(6, across: 8 mm) }
+  hex = extrude(hex_plan, 6 mm)
+  sketch bore_plan on hex.top { bore = circle(d: 4.05 mm) }
+  bore = cut(bore_plan)
+  frame side = place(origin: [0, 4 mm, 10 mm], z: [0, 1, 0], x: [1, 0, 0])
+  grub_hole = hole(side, at: [0, 0], d: 2.5 mm, depth: 4 mm)
+  frame grub = place(origin: [0, 2 mm, 10 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame print_bed = place(boss.bottom, at: [0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

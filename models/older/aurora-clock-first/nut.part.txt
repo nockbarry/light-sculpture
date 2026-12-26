@@ -1,0 +1,12 @@
+partdown 3
+part "Nut" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#8e9298"
+  bought
+  param d = 4 mm in 3..8 mm "Thread"
+  designation "M{d:mm} lock nut"
+  sketch plan on xy { nut = ngon(6, across: d * 1.7) - circle(d: d) }
+  nut = extrude(plan, d * 0.8)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

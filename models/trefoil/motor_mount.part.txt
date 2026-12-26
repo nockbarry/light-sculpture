@@ -1,0 +1,14 @@
+partdown 3
+part "Motor bracket" {
+  material "PETG"
+  color "#5a5f66"
+  made by print(walls: 4, infill: 40)
+  or made by machine, material "6061-T6"
+  sketch plan on yz { body = rect(34 mm, 44 mm, center: [0, 22 mm], corner: [0, 0, 8 mm, 8 mm]) }
+  body = extrude(plan, 20 mm)
+  sketch foot_plan on xy { foot = rect(20 mm, 60 mm, center: [10 mm, 0], corner: 2 mm) }
+  foot = extrude(foot_plan, 6 mm)
+  motor_bore = hole(body.end, at: [0, 25.5 mm], d: 25.3 mm)
+  screws = hole(foot.top, at: [[0, -24 mm], [0, 24 mm]], d: 4.5 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

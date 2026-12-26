@@ -1,0 +1,14 @@
+partdown 3
+part "T-nut" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#8f959b"
+  bought
+  designation "Roll-in T-nut for 2020 slot 6, M4"
+  // z = 0 is the rail's face. It sits inside the slot.
+  sketch plan on xy(-3.4 mm) { nut = rect(10 mm, 5.8 mm) - circle(d: 4 mm) }
+  nut = extrude(plan, 1.5 mm)
+  sketch wide_plan on xy(-1.9 mm) { nut = rect(10 mm, 5.8 mm) - circle(d: 4 mm) }
+  neck = extrude(wide_plan, 1.5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

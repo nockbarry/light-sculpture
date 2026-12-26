@@ -1,0 +1,12 @@
+partdown 3
+part "Shaft coupler" {
+  material "6061-T6"
+  color "#b9bec3"
+  bought
+  designation "Flexible shaft coupler, 4 mm to 8 mm, 19 mm across, 25 mm long"
+  sketch plan on xy { body = circle(d: 19 mm) }
+  body = extrude(plan, 25 mm)
+  bore_8 = hole(body.bottom, at: [0, 0], d: 8.02 mm, depth: 12.5 mm)
+  bore_4 = hole(body.top, at: [0, 0], d: 4.02 mm, depth: 12.5 mm)
+  frame face = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

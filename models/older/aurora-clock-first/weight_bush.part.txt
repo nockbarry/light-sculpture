@@ -1,0 +1,12 @@
+partdown 3
+part "Weight center bush" {
+  material "PETG"
+  color "#c98a3c"
+  made by print(walls: 4, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+  param outside = 27.6 mm in 24..30 mm "To suit your plate's hole"
+  sketch plan on xy(-15.1 mm) { ring = circle(d: outside) - circle(d: 8.4 mm) }
+  ring = extrude(plan, 30.2 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

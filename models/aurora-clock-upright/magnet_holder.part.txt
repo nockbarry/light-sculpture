@@ -1,0 +1,27 @@
+partdown 3
+part "Magnet holder" {
+  material "PETG"
+  color "#1b1c1f"
+  made by print(walls: 5, infill: 60)
+  // Origin on the disc's axis. Two magnets face each other across the disc. Slide it out for a faster wave; the slots keep most of the brake in.
+  // Prints standing on its outer end, so the jaws need no supports.
+  sketch base_plan on xy { base = rect(20.5 mm, 29 mm, center: [37.75 mm, 0]) + circle(r: 14.2 mm, center: [27.0 mm, 0]) + rect(10 mm, 46 mm, center: [43 mm, 0]) - slot(from: [41 mm, 19 mm], to: [45 mm, 19 mm], width: 3.4 mm) - slot(from: [41 mm, -19 mm], to: [45 mm, -19 mm], width: 3.4 mm) }
+  base = extrude(base_plan, 3 mm)
+  sketch lower_plan on xy(2.5 mm) { ring = rect(20.5 mm, 29 mm, center: [37.75 mm, 0]) + circle(r: 14.2 mm, center: [27.0 mm, 0]) }
+  lower = extrude(lower_plan, 4.5 mm)
+  sketch back_plan on xy(2.5 mm) { back = rect(6 mm, 29 mm, center: [45 mm, 0]) }
+  back = extrude(back_plan, 17.5 mm)
+  sketch upper_plan on xy(14.5 mm) { arm = rect(20.5 mm, 29 mm, center: [37.75 mm, 0]) + circle(r: 14.2 mm, center: [27.0 mm, 0]) }
+  upper = extrude(upper_plan, 5.5 mm)
+  sketch low_pocket_plan on xy(9.25 mm) { pocket = circle(d: 25.2 mm, center: [27.0 mm, 0]) }
+  low_pocket = cut(low_pocket_plan, depth: 6 mm)
+  sketch high_pocket_plan on xy(18.25 mm) { pocket = circle(d: 25.2 mm, center: [27.0 mm, 0]) }
+  high_pocket = cut(high_pocket_plan, depth: 5.75 mm)
+  frame low = place(origin: [27.0 mm, 0, 3.25 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame high = place(origin: [27.0 mm, 0, 13.25 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_a = place(origin: [43.0 mm, 19 mm, 3 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame screw_b = place(origin: [43.0 mm, -19 mm, 3 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame print_bed = place(origin: [48 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

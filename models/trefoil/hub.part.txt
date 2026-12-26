@@ -1,0 +1,25 @@
+partdown 3
+part "Drive pulley" {
+  material "PETG"
+  color "#d98e3f"
+  made by print(walls: 4, infill: 60)
+  or made by print(process: "SLS"), material "PA12"
+  param claw = -45 deg "Claw angle"
+  // 60 tooth GT2 pulley that starts the chain. z = 0 is the face beside the clamp block.
+  // rough: the 2 mm belt teeth are left out; print them from a GT2 60 tooth profile.
+  sketch rim_plan on xy { rim = circle(r: 21 mm) }
+  rim_low = extrude(rim_plan, 1.6 mm)
+  sketch drum_plan on xy { drum = circle(r: 18.7 mm) }
+  drum = extrude(drum_plan, 11 mm)
+  sketch rim_top_plan on xy(9.4 mm) { rim = circle(r: 21 mm) }
+  rim_top = extrude(rim_top_plan, 1.6 mm)
+  frame claw_a = place(origin: [9.3 mm * cos(claw), 9.3 mm * sin(claw), 15.9 mm], z: [cos(claw), sin(claw), 0], x: [0, 0, 1])
+  frame claw_b = place(origin: [-9.3 mm * cos(claw), -9.3 mm * sin(claw), 15.9 mm], z: [-cos(claw), -sin(claw), 0], x: [0, 0, 1])
+  sketch claw_a_plan on claw_a { shape = circle(d: 6 mm) + rect(8 mm, 4.6 mm, center: [-4 mm, 0]) }
+  claw_a_arm = extrude(claw_a_plan, 2.3 mm)
+  sketch claw_b_plan on claw_b { shape = circle(d: 6 mm) + rect(8 mm, 4.6 mm, center: [-4 mm, 0]) }
+  claw_b_arm = extrude(claw_b_plan, 2.3 mm)
+  bearing_seat = hole(rim_low.bottom, at: [0, 0], d: 18.1 mm, depth: 8 mm)
+  shaft_clear = hole(rim_low.bottom, at: [0, 0], d: 15 mm)
+  frame face = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

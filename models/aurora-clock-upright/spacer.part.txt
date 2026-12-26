@@ -1,0 +1,16 @@
+partdown 3
+part "Index spacer" {
+  material "PETG"
+  color "#1b1c1f"
+  made by print(walls: 4, infill: 100)
+  // Fits a cam at each end. Its two flats are 160 degrees apart, which turns the next cam 20 degrees on.
+  sketch low_plan on xy(-11.4 mm) { low = (circle(r: 5.95 mm) - rect(10 mm, 20 mm, center: [9.66 mm, 0])) - circle(d: 6.1 mm) }
+  low = extrude(low_plan, 11.4 mm)
+  sketch high_plan on xy(0 mm) { high = turn((circle(r: 5.95 mm) - rect(10 mm, 20 mm, center: [9.66 mm, 0])), -160 deg) - circle(d: 6.1 mm) }
+  high = extrude(high_plan, 11.4 mm)
+  sketch collar_plan on xy(-2.7 mm) { collar = circle(r: 7 mm) - circle(d: 6.1 mm) }
+  collar = extrude(collar_plan, 5.4 mm)
+  frame print_bed = place(low.bottom, at: [0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

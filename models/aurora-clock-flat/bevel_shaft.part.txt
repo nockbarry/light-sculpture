@@ -1,0 +1,17 @@
+partdown 3
+part "Camshaft bevel" {
+  material "PA12"
+  color "#26272a"
+  made by print(process: "SLS")
+  or made by print(walls: 6, infill: 100), material "PETG"
+  // 45 degree bevel, 14 teeth. Its cone's tip is at the origin.
+  sketch small on xy(4.9 mm) { teeth = gear(14, module: 0.7 mm, cone: 45 deg, backlash: 0.28 mm) }
+  sketch large on xy(7 mm) { teeth = gear(14, module: 1 mm, cone: 45 deg, backlash: 0.4 mm) }
+  teeth = loft([small, large])
+  sketch hub_plan on xy(7 mm) { hub = circle(r: 5.2 mm) }
+  hub = extrude(hub_plan, 1.9 mm)
+  sketch bore_plan on xy(8.9 mm) { hex = ngon(6, across: 6.1 mm) }
+  bore = cut(bore_plan)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

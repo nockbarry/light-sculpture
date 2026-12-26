@@ -1,0 +1,16 @@
+partdown 3
+part "Drive weight" {
+  material "Cast iron" (density: 7200 kg/m3)
+  color "#3a3d42"
+  bought
+  designation "7.5 kg cast iron weight plate, about 212 mm across, up to 30 mm thick, 25 to 30 mm hole"
+  param d = 212 mm in 180..230 mm "Across"
+  param thick = 30 mm in 20..30 mm "Thickness"
+  sketch plan on xy(-thick / 2) { disc = circle(d: d) - circle(d: 28 mm) }
+  disc = extrude(plan, thick)
+  // rough: a plain raised ring look.
+  sketch dish_plan on disc.top { dish = circle(d: d - 26 mm) - circle(d: 62 mm) }
+  dish = cut(dish_plan, depth: 3 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

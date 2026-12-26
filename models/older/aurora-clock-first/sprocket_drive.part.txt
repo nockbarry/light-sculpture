@@ -1,0 +1,18 @@
+partdown 3
+part "Drive sprocket" {
+  material "PETG"
+  color "#33363b"
+  made by print(walls: 4, infill: 60)
+  or made by print(process: "SLS"), material "PA12"
+  sketch rim_plan on xy { rim = circle(r: 18.1775 mm) }
+  rim = extrude(rim_plan, 8 mm)
+  // A groove for the links and sixteen pockets for the 4.5 mm balls.
+  sketch groove_plan on xz { groove = rect(12 mm, 3.2 mm, center: [20.0775 mm, 4 mm]) }
+  link_groove = cut(groove_plan, axis: y)
+  sketch pocket_plan on xy(6.6 mm) { pockets = spin(slot(from: [15.3775 mm, 0], to: [23.3775 mm, 0], width: 5.2 mm), count: 16) }
+  ball_pockets = cut(pocket_plan, depth: 5.2 mm)
+  bore_hole = hole(rim.top, at: [0, 0], d: 8.2 mm)
+  screws = hole(rim.top, at: [[0, -8 mm], [6.928 mm, 4 mm], [-6.928 mm, 4 mm]], d: 3.3 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

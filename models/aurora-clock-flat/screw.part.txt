@@ -1,0 +1,15 @@
+partdown 3
+part "Screw" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#5a5e63"
+  bought
+  param d = 3 mm in 2..5 mm "Thread"
+  param length = 6 mm in 3..40 mm "Length"
+  designation "M{d:mm} × {length:mm} mm low button head screw"
+  sketch rod_plan on xy { rod = circle(d: d) }
+  rod = extrude(rod_plan, length, down: true)
+  sketch head_plan on xy { head = circle(d: d * 1.85) }
+  head = extrude(head_plan, d * 0.45)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

@@ -1,0 +1,2573 @@
+{
+ "title": "Build it",
+ "about": "Test three strips, then make the rest",
+ "show": "build",
+ "format": "4.159",
+ "buy": [
+  {
+   "name": "{material} filament",
+   "parts": [
+    "crank.part"
+   ],
+   "note": "Cranks, clamps, gears, pulleys and holders",
+   "count": 1
+  },
+  {
+   "name": "{material}, 2 m of 60 × 3 mm flat bar and 2 m of 15 × 2 mm",
+   "parts": [
+    "upright.part"
+   ],
+   "count": 1
+  },
+  {
+   "name": "Rod, 5 mm ground stainless, 1 m",
+   "parts": [
+    "axle.part"
+   ],
+   "note": "Fifteen at 568 mm and two short ones. Ask for them cut",
+   "count": 15
+  },
+  {
+   "name": "Rod, 8 mm ground stainless, 120 mm",
+   "parts": [
+    "shaft.part"
+   ],
+   "count": 1
+  },
+  {
+   "name": "Steel strip, 20 × 3 mm, 400 mm",
+   "parts": [
+    "hanger.part"
+   ],
+   "count": 1
+  },
+  {
+   "name": "Silver and gold acrylic mirror sheet, 1.5 mm, 600 × 400 mm",
+   "parts": [
+    "mirror_silver.part"
+   ],
+   "note": "Two of each color",
+   "count": 4
+  },
+  {
+   "name": "Brake cleaner"
+  },
+  {
+   "name": "Thin clock oil"
+  },
+  {
+   "name": "Superglue for the magnets"
+  },
+  {
+   "name": "5.5 mm and 11 mm drills. A step drill is best for 11 mm"
+  }
+ ],
+ "tools": [
+  "Drill press, or a drill and patience",
+  "Hacksaw and file",
+  "M5 tap",
+  "Hex keys 2, 2.5 and 3 mm",
+  "Luggage scale",
+  "Level"
+ ],
+ "inputs": [
+  "strip_clamp.thick = 9 mm"
+ ],
+ "before": [
+  {
+   "title": "Bench test three strips first",
+   "note": "Make strips 5, 6 and 7, three drive rods' worth of bearings, and both bars cut to three holes. Trim them, then couple them.\nTape a thread round a 50 mm drum on the middle rod and hang coins on it. A 5 g coin there pulls 1.2 N·mm.\nFind the least that turns it from rest, at twelve places round the turn, both ways.\nPass: 3 N·mm (12 g) or less everywhere. That scales to 15 N·mm for all fifteen rods. Over 6 N·mm (24 g), stop and find out why."
+  },
+  {
+   "title": "Then test the brake",
+   "note": "Build the movement in its plates and hang the weight on it.\nTime the bottom shaft with both holders in, and no strips. Pass: steady, silent and slower than one turn in 90 seconds.\nThen hang 30 N·mm against it, 120 g on the same drum. It must still start by itself."
+  }
+ ],
+ "making": [
+  {
+   "parts": [
+    "upright.part",
+    "coupling_bar.part"
+   ],
+   "inputs": [
+    "method = Saw"
+   ],
+   "steps": [
+    {
+     "title": "Cut the bars",
+     "do": {
+      "tool": "hacksaw",
+      "on": "upright.part",
+      "in": "clamps"
+     }
+    },
+    {
+     "title": "Drill both uprights and both bars in one stack",
+     "note": "Line up all four on the column's center line. Clamp and tape them tight.\nDrill 3 mm through everything at every row. Then open the holes out one part at a time: 11 mm in the uprights, 7.4 mm in the bars.\nIf a hole is off, it's off by the same amount in all four, so nothing binds.",
+     "do": {
+      "tool": "drill",
+      "on": "upright.part",
+      "in": "clamps"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "title": "Make fourteen strips",
+   "note": "Slide two clamps on a rod. Each goes about a quarter of the mirror's length in from its end.\nLight screws in both edges. Tape on both faces, then silver one side, gold the other.\nRest the rod on two level knife edges, such as steel rulers. If one edge sinks, stick thin steel or tape behind the other edge. Stop when it stays at any angle.",
+   "moves": [
+    {
+     "on": "axle_s1"
+    },
+    {
+     "add": "clamp_s1a",
+     "on": "axle_s1",
+     "from": "-x"
+    },
+    {
+     "add": "clamp_s1b",
+     "on": "axle_s1",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "clamp_screws_s1a[0]",
+      "clamp_screws_s1b[0]"
+     ],
+     "on": "clamp_s1a",
+     "from": [
+      0,
+      -0.0,
+      1.0
+     ],
+     "by": "screw"
+    },
+    {
+     "add": [
+      "clamp_screws_s1a[1]",
+      "clamp_screws_s1b[1]"
+     ],
+     "on": "clamp_s1a",
+     "from": [
+      0,
+      0.0,
+      -1.0
+     ],
+     "by": "screw"
+    },
+    {
+     "add": [
+      "tape_s1ap",
+      "tape_s1bp"
+     ],
+     "on": "clamp_s1a",
+     "from": [
+      0,
+      1.0,
+      0.0
+     ],
+     "glue": true
+    },
+    {
+     "add": "silver_s1",
+     "on": "tape_s1ap",
+     "from": [
+      0,
+      1.0,
+      0.0
+     ],
+     "glue": true
+    },
+    {
+     "add": [
+      "tape_s1aq",
+      "tape_s1bq"
+     ],
+     "on": "clamp_s1a",
+     "from": [
+      0,
+      -1.0,
+      -0.0
+     ],
+     "glue": true
+    },
+    {
+     "add": "gold_s1",
+     "on": "tape_s1aq",
+     "from": [
+      0,
+      -1.0,
+      -0.0
+     ],
+     "glue": true
+    },
+    {
+     "on": "axle_s2"
+    },
+    {
+     "add": "clamp_s2a",
+     "on": "axle_s2",
+     "from": "-x"
+    },
+    {
+     "add": "clamp_s2b",
+     "on": "axle_s2",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "clamp_screws_s2a[0]",
+      "clamp_screws_s2b[0]"
+     ],
+     "on": "clamp_s2a",
+     "from": [
+      0,
+      0.4337,
+      0.9011
+     ],
+     "by": "screw"
+    },
+    {
+     "add": [
+      "clamp_screws_s2a[1]",
+      "clamp_screws_s2b[1]"
+     ],
+     "on": "clamp_s2a",
+     "from": [
+      0,
+      -0.4337,
+      -0.9011
+     ],
+     "by": "screw"
+    },
+    {
+     "add": [
+      "tape_s2ap",
+      "tape_s2bp"
+     ],
+     "on": "clamp_s2a",
+     "from": [
+      0,
+      0.9011,
+      -0.4337
+     ],
+     "glue": true
+    },
+    {
+     "add": "silver_s2",
+     "on": "tape_s2ap",
+     "from": [
+      0,
+      0.9011,
+      -0.4337
+     ],
+     "glue": true
+    },
+    {
+     "add": [
+      "tape_s2aq",
+      "tape_s2bq"
+     ],
+     "on": "clamp_s2a",
+     "from": [
+      0,
+      -0.9011,
+      0.4337
+     ],
+     "glue": true
+    },
+    {
+     "add": "gold_s2",
+     "on": "tape_s2aq",
+     "from": [
+      0,
+      -0.9011,
+      0.4337
+     ],
+     "glue": true
+    },
+    {
+     "on": "axle_s3"
+    },
+    {
+     "add": "clamp_s3a",
+     "on": "axle_s3",
+     "from": "-x"
+    },
+    {
+     "add": "clamp_s3b",
+     "on": "axle_s3",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "clamp_screws_s3a[0]",
+      "clamp_screws_s3b[0]"
+     ],
+     "on": "clamp_s3a",
+     "from": [
+      0,
+      0.7815,
+      0.6239
+     ],
+     "by": "screw"
+    },
+    {
+     "add": [
+      "clamp_screws_s3a[1]",
+      "clamp_screws_s3b[1]"
+     ],
+     "on": "clamp_s3a",
+     "from": [
+      0,
+      -0.7815,
+      -0.6239
+     ],
+     "by": "screw"
+    },
+    {
+     "add": [
+      "tape_s3ap",
+      "tape_s3bp"
+     ],
+     "on": "clamp_s3a",
+     "from": [
+      0,
+      0.6239,
+      -0.7815
+     ],
+     "glue": true
+    },
+    {
+     "add": "silver_s3",
+     "on": "tape_s3ap",
+     "from": [
+      0,
+      0.6239,
+      -0.7815
+     ],
+     "glue": true
+    },
+    {
+     "add": [
+      "tape_s3aq",
+      "tape_s3bq"
+     ],
+     "on": "clamp_s3a",
+     "from": [
+      0,
+      -0.6239,
+      0.7815
+     ],
+     "glue": true
+    },
+    {
+     "add": "gold_s3",
+     "on": "tape_s3aq",
+     "from": [
+      0,
+      -0.6239,
+      0.7815
+     ],
+     "glue": true
+    },
+    {
+     "on": "axle_s4"
+    },
+    {
+     "add": "clamp_s4a",
+     "on": "axle_s4",
+     "from": "-x"
+    },
+    {
+     "add": "clamp_s4b",
+     "on": "axle_s4",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "clamp_screws_s4a[0]",
+      "clamp_screws_s4b[0]"
+     ],
+     "on": "clamp_s4a",
+     "from": [
+      0,
+      0.9748,
+      0.2233
+     ],
+     "by": "screw"
+    },
+    {
+     "add": [
+      "clamp_screws_s4a[1]",
+      "clamp_screws_s4b[1]"
+     ],
+     "on": "clamp_s4a",
+     "from": [
+      0,
+      -0.9748,
+      -0.2233
+     ],
+     "by": "screw"
+    },
+    {
+     "add": [
+      "tape_s4ap",
+      "tape_s4bp"
+     ],
+     "on": "clamp_s4a",
+     "from": [
+      0,
+      0.2233,
+      -0.9748
+     ],
+     "glue": true
+    },
+    {
+     "add": "silver_s4",
+     "on": "tape_s4ap",
+     "from": [
+      0,
+      0.2233,
+      -0.9748
+     ],
+     "glue": true
+    },
+    {
+     "add": [
+      "tape_s4aq",
+      "tape_s4bq"
+     ],
+     "on": "clamp_s4a",
+     "from": [
+      0,
+      -0.2233,
+      0.9748
+     ],
+     "glue": true
+    },
+    {
+     "add": "gold_s4",
+     "on": "tape_s4aq",
+     "from": [
+      0,
+      -0.2233,
+      0.9748
+     ],
+     "glue": true
+    },
+    {
+     "on": "axle_s5"
+    },
+    {
+     "add": "clamp_s5a",
+     "on": "axle_s5",
+     "from": "-x"
+    },
+    {
+     "add": "clamp_s5b",
+     "on": "axle_s5",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "clamp_screws_s5a[0]",
+      "clamp_screws_s5b[0]"
+     ],
+     "on": "clamp_s5a",
+     "from": [
+      0,
+      0.9748,
+      -0.2233
+     ],
+     "by": "screw"
+    },
+    {
+     "add": [
+      "clamp_screws_s5a[1]",
+      "clamp_screws_s5b[1]"
+     ],
+     "on": "clamp_s5a",
+     "from": [
+      0,
+      -0.9748,
+      0.2233
+     ],
+     "by": "screw"
+    },
+    {
+     "add": [
+      "tape_s5ap",
+      "tape_s5bp"
+     ],
+     "on": "clamp_s5a",
+     "from": [
+      0,
+      -0.2233,
+      -0.9748
+     ],
+     "glue": true
+    },
+    {
+     "add": "silver_s5",
+     "on": "tape_s5ap",
+     "from": [
+      0,
+      -0.2233,
+      -0.9748
+     ],
+     "glue": true
+    },
+    {
+     "add": [
+      "tape_s5aq",
+      "tape_s5bq"
+     ],
+     "on": "clamp_s5a",
+     "from": [
+      0,
+      0.2233,
+      0.9748
+     ],
+     "glue": true
+    },
+    {
+     "add": "gold_s5",
+     "on": "tape_s5aq",
+     "from": [
+      0,
+      0.2233,
+      0.9748
+     ],
+     "glue": true
+    },
+    {
+     "on": "axle_s6"
+    },
+    {
+     "add": "clamp_s6a",
+     "on": "axle_s6",
+     "from": "-x"
+    },
+    {
+     "add": "clamp_s6b",
+     "on": "axle_s6",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "clamp_screws_s6a[0]",
+      "clamp_screws_s6b[0]"
+     ],
+     "on": "clamp_s6a",
+     "from": [
+      0,
+      0.7815,
+      -0.6239
+     ],
+     "by": "screw"
+    },
+    {
+     "add": [
+      "clamp_screws_s6a[1]",
+      "clamp_screws_s6b[1]"
+     ],
+     "on": "clamp_s6a",
+     "from": [
+      0,
+      -0.7815,
+      0.6239
+     ],
+     "by": "screw"
+    },
+    {
+     "add": [
+      "tape_s6ap",
+      "tape_s6bp"
+     ],
+     "on": "clamp_s6a",
+     "from": [
+      0,
+      -0.6239,
+      -0.7815
+     ],
+     "glue": true
+    },
+    {
+     "add": "silver_s6",
+     "on": "tape_s6ap",
+     "from": [
+      0,
+      -0.6239,
+      -0.7815
+     ],
+     "glue": true
+    },
+    {
+     "add": [
+      "tape_s6aq",
+      "tape_s6bq"
+     ],
+     "on": "clamp_s6a",
+     "from": [
+      0,
+      0.6239,
+      0.7815
+     ],
+     "glue": true
+    },
+    {
+     "add": "gold_s6",
+     "on": "tape_s6aq",
+     "from": [
+      0,
+      0.6239,
+      0.7815
+     ],
+     "glue": true
+    },
+    {
+     "on": "axle_s7"
+    },
+    {
+     "add": "clamp_s7a",
+     "on": "axle_s7",
+     "from": "-x"
+    },
+    {
+     "add": "clamp_s7b",
+     "on": "axle_s7",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "clamp_screws_s7a[0]",
+      "clamp_screws_s7b[0]"
+     ],
+     "on": "clamp_s7a",
+     "from": [
+      0,
+      0.4337,
+      -0.9011
+     ],
+     "by": "screw"
+    },
+    {
+     "add": [
+      "clamp_screws_s7a[1]",
+      "clamp_screws_s7b[1]"
+     ],
+     "on": "clamp_s7a",
+     "from": [
+      0,
+      -0.4337,
+      0.9011
+     ],
+     "by": "screw"
+    },
+    {
+     "add": [
+      "tape_s7ap",
+      "tape_s7bp"
+     ],
+     "on": "clamp_s7a",
+     "from": [
+      0,
+      -0.9011,
+      -0.4337
+     ],
+     "glue": true
+    },
+    {
+     "add": "silver_s7",
+     "on": "tape_s7ap",
+     "from": [
+      0,
+      -0.9011,
+      -0.4337
+     ],
+     "glue": true
+    },
+    {
+     "add": [
+      "tape_s7aq",
+      "tape_s7bq"
+     ],
+     "on": "clamp_s7a",
+     "from": [
+      0,
+      0.9011,
+      0.4337
+     ],
+     "glue": true
+    },
+    {
+     "add": "gold_s7",
+     "on": "tape_s7aq",
+     "from": [
+      0,
+      0.9011,
+      0.4337
+     ],
+     "glue": true
+    },
+    {
+     "on": "axle_s8"
+    },
+    {
+     "add": "clamp_s8a",
+     "on": "axle_s8",
+     "from": "-x"
+    },
+    {
+     "add": "clamp_s8b",
+     "on": "axle_s8",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "clamp_screws_s8a[0]",
+      "clamp_screws_s8b[0]"
+     ],
+     "on": "clamp_s8a",
+     "from": [
+      0,
+      0.0,
+      -1.0
+     ],
+     "by": "screw"
+    },
+    {
+     "add": [
+      "clamp_screws_s8a[1]",
+      "clamp_screws_s8b[1]"
+     ],
+     "on": "clamp_s8a",
+     "from": [
+      0,
+      -0.0,
+      1.0
+     ],
+     "by": "screw"
+    },
+    {
+     "add": [
+      "tape_s8ap",
+      "tape_s8bp"
+     ],
+     "on": "clamp_s8a",
+     "from": [
+      0,
+      -1.0,
+      -0.0
+     ],
+     "glue": true
+    },
+    {
+     "add": "silver_s8",
+     "on": "tape_s8ap",
+     "from": [
+      0,
+      -1.0,
+      -0.0
+     ],
+     "glue": true
+    },
+    {
+     "add": [
+      "tape_s8aq",
+      "tape_s8bq"
+     ],
+     "on": "clamp_s8a",
+     "from": [
+      0,
+      1.0,
+      0.0
+     ],
+     "glue": true
+    },
+    {
+     "add": "gold_s8",
+     "on": "tape_s8aq",
+     "from": [
+      0,
+      1.0,
+      0.0
+     ],
+     "glue": true
+    },
+    {
+     "on": "axle_s9"
+    },
+    {
+     "add": "clamp_s9a",
+     "on": "axle_s9",
+     "from": "-x"
+    },
+    {
+     "add": "clamp_s9b",
+     "on": "axle_s9",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "clamp_screws_s9a[0]",
+      "clamp_screws_s9b[0]"
+     ],
+     "on": "clamp_s9a",
+     "from": [
+      0,
+      -0.4337,
+      -0.9011
+     ],
+     "by": "screw"
+    },
+    {
+     "add": [
+      "clamp_screws_s9a[1]",
+      "clamp_screws_s9b[1]"
+     ],
+     "on": "clamp_s9a",
+     "from": [
+      0,
+      0.4337,
+      0.9011
+     ],
+     "by": "screw"
+    },
+    {
+     "add": [
+      "tape_s9ap",
+      "tape_s9bp"
+     ],
+     "on": "clamp_s9a",
+     "from": [
+      0,
+      -0.9011,
+      0.4337
+     ],
+     "glue": true
+    },
+    {
+     "add": "silver_s9",
+     "on": "tape_s9ap",
+     "from": [
+      0,
+      -0.9011,
+      0.4337
+     ],
+     "glue": true
+    },
+    {
+     "add": [
+      "tape_s9aq",
+      "tape_s9bq"
+     ],
+     "on": "clamp_s9a",
+     "from": [
+      0,
+      0.9011,
+      -0.4337
+     ],
+     "glue": true
+    },
+    {
+     "add": "gold_s9",
+     "on": "tape_s9aq",
+     "from": [
+      0,
+      0.9011,
+      -0.4337
+     ],
+     "glue": true
+    },
+    {
+     "on": "axle_s10"
+    },
+    {
+     "add": "clamp_s10a",
+     "on": "axle_s10",
+     "from": "-x"
+    },
+    {
+     "add": "clamp_s10b",
+     "on": "axle_s10",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "clamp_screws_s10a[0]",
+      "clamp_screws_s10b[0]"
+     ],
+     "on": "clamp_s10a",
+     "from": [
+      0,
+      -0.7815,
+      -0.6239
+     ],
+     "by": "screw"
+    },
+    {
+     "add": [
+      "clamp_screws_s10a[1]",
+      "clamp_screws_s10b[1]"
+     ],
+     "on": "clamp_s10a",
+     "from": [
+      0,
+      0.7815,
+      0.6239
+     ],
+     "by": "screw"
+    },
+    {
+     "add": [
+      "tape_s10ap",
+      "tape_s10bp"
+     ],
+     "on": "clamp_s10a",
+     "from": [
+      0,
+      -0.6239,
+      0.7815
+     ],
+     "glue": true
+    },
+    {
+     "add": "silver_s10",
+     "on": "tape_s10ap",
+     "from": [
+      0,
+      -0.6239,
+      0.7815
+     ],
+     "glue": true
+    },
+    {
+     "add": [
+      "tape_s10aq",
+      "tape_s10bq"
+     ],
+     "on": "clamp_s10a",
+     "from": [
+      0,
+      0.6239,
+      -0.7815
+     ],
+     "glue": true
+    },
+    {
+     "add": "gold_s10",
+     "on": "tape_s10aq",
+     "from": [
+      0,
+      0.6239,
+      -0.7815
+     ],
+     "glue": true
+    },
+    {
+     "on": "axle_s11"
+    },
+    {
+     "add": "clamp_s11a",
+     "on": "axle_s11",
+     "from": "-x"
+    },
+    {
+     "add": "clamp_s11b",
+     "on": "axle_s11",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "clamp_screws_s11a[0]",
+      "clamp_screws_s11b[0]"
+     ],
+     "on": "clamp_s11a",
+     "from": [
+      0,
+      -0.9748,
+      -0.2233
+     ],
+     "by": "screw"
+    },
+    {
+     "add": [
+      "clamp_screws_s11a[1]",
+      "clamp_screws_s11b[1]"
+     ],
+     "on": "clamp_s11a",
+     "from": [
+      0,
+      0.9748,
+      0.2233
+     ],
+     "by": "screw"
+    },
+    {
+     "add": [
+      "tape_s11ap",
+      "tape_s11bp"
+     ],
+     "on": "clamp_s11a",
+     "from": [
+      0,
+      -0.2233,
+      0.9748
+     ],
+     "glue": true
+    },
+    {
+     "add": "silver_s11",
+     "on": "tape_s11ap",
+     "from": [
+      0,
+      -0.2233,
+      0.9748
+     ],
+     "glue": true
+    },
+    {
+     "add": [
+      "tape_s11aq",
+      "tape_s11bq"
+     ],
+     "on": "clamp_s11a",
+     "from": [
+      0,
+      0.2233,
+      -0.9748
+     ],
+     "glue": true
+    },
+    {
+     "add": "gold_s11",
+     "on": "tape_s11aq",
+     "from": [
+      0,
+      0.2233,
+      -0.9748
+     ],
+     "glue": true
+    },
+    {
+     "on": "axle_s12"
+    },
+    {
+     "add": "clamp_s12a",
+     "on": "axle_s12",
+     "from": "-x"
+    },
+    {
+     "add": "clamp_s12b",
+     "on": "axle_s12",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "clamp_screws_s12a[0]",
+      "clamp_screws_s12b[0]"
+     ],
+     "on": "clamp_s12a",
+     "from": [
+      0,
+      -0.9748,
+      0.2233
+     ],
+     "by": "screw"
+    },
+    {
+     "add": [
+      "clamp_screws_s12a[1]",
+      "clamp_screws_s12b[1]"
+     ],
+     "on": "clamp_s12a",
+     "from": [
+      0,
+      0.9748,
+      -0.2233
+     ],
+     "by": "screw"
+    },
+    {
+     "add": [
+      "tape_s12ap",
+      "tape_s12bp"
+     ],
+     "on": "clamp_s12a",
+     "from": [
+      0,
+      0.2233,
+      0.9748
+     ],
+     "glue": true
+    },
+    {
+     "add": "silver_s12",
+     "on": "tape_s12ap",
+     "from": [
+      0,
+      0.2233,
+      0.9748
+     ],
+     "glue": true
+    },
+    {
+     "add": [
+      "tape_s12aq",
+      "tape_s12bq"
+     ],
+     "on": "clamp_s12a",
+     "from": [
+      0,
+      -0.2233,
+      -0.9748
+     ],
+     "glue": true
+    },
+    {
+     "add": "gold_s12",
+     "on": "tape_s12aq",
+     "from": [
+      0,
+      -0.2233,
+      -0.9748
+     ],
+     "glue": true
+    },
+    {
+     "on": "axle_s13"
+    },
+    {
+     "add": "clamp_s13a",
+     "on": "axle_s13",
+     "from": "-x"
+    },
+    {
+     "add": "clamp_s13b",
+     "on": "axle_s13",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "clamp_screws_s13a[0]",
+      "clamp_screws_s13b[0]"
+     ],
+     "on": "clamp_s13a",
+     "from": [
+      0,
+      -0.7815,
+      0.6239
+     ],
+     "by": "screw"
+    },
+    {
+     "add": [
+      "clamp_screws_s13a[1]",
+      "clamp_screws_s13b[1]"
+     ],
+     "on": "clamp_s13a",
+     "from": [
+      0,
+      0.7815,
+      -0.6239
+     ],
+     "by": "screw"
+    },
+    {
+     "add": [
+      "tape_s13ap",
+      "tape_s13bp"
+     ],
+     "on": "clamp_s13a",
+     "from": [
+      0,
+      0.6239,
+      0.7815
+     ],
+     "glue": true
+    },
+    {
+     "add": "silver_s13",
+     "on": "tape_s13ap",
+     "from": [
+      0,
+      0.6239,
+      0.7815
+     ],
+     "glue": true
+    },
+    {
+     "add": [
+      "tape_s13aq",
+      "tape_s13bq"
+     ],
+     "on": "clamp_s13a",
+     "from": [
+      0,
+      -0.6239,
+      -0.7815
+     ],
+     "glue": true
+    },
+    {
+     "add": "gold_s13",
+     "on": "tape_s13aq",
+     "from": [
+      0,
+      -0.6239,
+      -0.7815
+     ],
+     "glue": true
+    },
+    {
+     "on": "axle_s14"
+    },
+    {
+     "add": "clamp_s14a",
+     "on": "axle_s14",
+     "from": "-x"
+    },
+    {
+     "add": "clamp_s14b",
+     "on": "axle_s14",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "clamp_screws_s14a[0]",
+      "clamp_screws_s14b[0]"
+     ],
+     "on": "clamp_s14a",
+     "from": [
+      0,
+      -0.4337,
+      0.9011
+     ],
+     "by": "screw"
+    },
+    {
+     "add": [
+      "clamp_screws_s14a[1]",
+      "clamp_screws_s14b[1]"
+     ],
+     "on": "clamp_s14a",
+     "from": [
+      0,
+      0.4337,
+      -0.9011
+     ],
+     "by": "screw"
+    },
+    {
+     "add": [
+      "tape_s14ap",
+      "tape_s14bp"
+     ],
+     "on": "clamp_s14a",
+     "from": [
+      0,
+      0.9011,
+      0.4337
+     ],
+     "glue": true
+    },
+    {
+     "add": "silver_s14",
+     "on": "tape_s14ap",
+     "from": [
+      0,
+      0.9011,
+      0.4337
+     ],
+     "glue": true
+    },
+    {
+     "add": [
+      "tape_s14aq",
+      "tape_s14bq"
+     ],
+     "on": "clamp_s14a",
+     "from": [
+      0,
+      -0.9011,
+      -0.4337
+     ],
+     "glue": true
+    },
+    {
+     "add": "gold_s14",
+     "on": "tape_s14aq",
+     "from": [
+      0,
+      -0.9011,
+      -0.4337
+     ],
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Start the ladder",
+   "note": "Three rails onto the left upright, M5 × 16 mm into the tapped ends.\nThe right upright waits until the strips are in.",
+   "moves": [
+    {
+     "on": "upright_left",
+     "up": "-x"
+    },
+    {
+     "add": "rail_bottom",
+     "on": "upright_left",
+     "from": "+x"
+    },
+    {
+     "add": "rail_middle",
+     "on": "upright_left",
+     "from": "+x"
+    },
+    {
+     "add": "rail_top",
+     "on": "upright_left",
+     "from": "+x"
+    },
+    {
+     "add": "rail_screws_left",
+     "on": "upright_left",
+     "from": "-x",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Drop the bearings in",
+   "note": "Wash them in brake cleaner first and give each one drop of thin oil. Grease costs most of your spare drive.\nFlange inside, in both uprights. They should push in by hand.",
+   "moves": [
+    {
+     "on": "upright_right"
+    },
+    {
+     "add": [
+      "bearing_dr",
+      "bearing_s1r",
+      "bearing_s2r",
+      "bearing_s3r",
+      "bearing_s4r",
+      "bearing_s5r",
+      "bearing_s6r",
+      "bearing_s7r",
+      "bearing_s8r",
+      "bearing_s9r",
+      "bearing_s10r",
+      "bearing_s11r",
+      "bearing_s12r",
+      "bearing_s13r",
+      "bearing_s14r"
+     ],
+     "on": "upright_right",
+     "from": "-x"
+    },
+    {
+     "on": "upright_left"
+    },
+    {
+     "add": [
+      "bearing_dl",
+      "bearing_s1l",
+      "bearing_s2l",
+      "bearing_s3l",
+      "bearing_s4l",
+      "bearing_s5l",
+      "bearing_s6l",
+      "bearing_s7l",
+      "bearing_s8l",
+      "bearing_s9l",
+      "bearing_s10l",
+      "bearing_s11l",
+      "bearing_s12l",
+      "bearing_s13l",
+      "bearing_s14l"
+     ],
+     "on": "upright_left",
+     "from": "+x"
+    }
+   ]
+  },
+  {
+   "title": "Fit the strips",
+   "note": "Lay the ladder on trestles. Strip 1 goes at the bottom. See the lengths in Parts.\nPush all fourteen rods into the left upright's bearings, then bring the right upright on, one rod at a time from the bottom.\nMeasure both diagonals. Make them equal within 1 mm, then tighten the rails.\nTo change one strip later, loosen its four edge screws and its cranks, and slide only its rod out sideways. You need 60 cm free on one side.",
+   "moves": [
+    {
+     "add": "axle_s1",
+     "on": "upright_left",
+     "from": "+x"
+    },
+    {
+     "add": "axle_s2",
+     "on": "upright_left",
+     "from": "+x"
+    },
+    {
+     "add": "axle_s3",
+     "on": "upright_left",
+     "from": "+x"
+    },
+    {
+     "add": "axle_s4",
+     "on": "upright_left",
+     "from": "+x"
+    },
+    {
+     "add": "axle_s5",
+     "on": "upright_left",
+     "from": "+x"
+    },
+    {
+     "add": "axle_s6",
+     "on": "upright_left",
+     "from": "+x"
+    },
+    {
+     "add": "axle_s7",
+     "on": "upright_left",
+     "from": "+x"
+    },
+    {
+     "add": "axle_s8",
+     "on": "upright_left",
+     "from": "+x"
+    },
+    {
+     "add": "axle_s9",
+     "on": "upright_left",
+     "from": "+x"
+    },
+    {
+     "add": "axle_s10",
+     "on": "upright_left",
+     "from": "+x"
+    },
+    {
+     "add": "axle_s11",
+     "on": "upright_left",
+     "from": "+x"
+    },
+    {
+     "add": "axle_s12",
+     "on": "upright_left",
+     "from": "+x"
+    },
+    {
+     "add": "axle_s13",
+     "on": "upright_left",
+     "from": "+x"
+    },
+    {
+     "add": "axle_s14",
+     "on": "upright_left",
+     "from": "+x"
+    },
+    {
+     "add": "upright_right",
+     "on": "rail_middle",
+     "from": "+x"
+    },
+    {
+     "add": "rail_screws_right",
+     "on": "upright_right",
+     "from": "+x",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Build the winding shaft",
+   "note": "Screw the drive sprocket to a large gear, three M3 × 16 mm.\nPress a 608 bearing into the other sprocket. It must spin freely on the shaft.",
+   "moves": [
+    {
+     "on": "shaft_u"
+    },
+    {
+     "add": "wheel_u",
+     "on": "shaft_u",
+     "from": "-x"
+    },
+    {
+     "add": "grip_wheel_u",
+     "on": "wheel_u",
+     "from": [
+      0,
+      -0.8841,
+      0.4673
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "sprocket_drive",
+     "on": "wheel_u",
+     "from": "+x"
+    },
+    {
+     "add": "sprocket_screws",
+     "on": "sprocket_drive",
+     "from": "+x",
+     "by": "screw"
+    },
+    {
+     "add": "collar_ur",
+     "on": "shaft_u",
+     "from": "+x"
+    },
+    {
+     "add": "grip_collar_ur",
+     "on": "collar_ur",
+     "from": [
+      0,
+      0.8841,
+      -0.4673
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "bearing_wind",
+     "on": "sprocket_wind",
+     "from": "+x",
+     "by": "press"
+    },
+    {
+     "add": "sprocket_wind",
+     "on": "shaft_u",
+     "from": "+x"
+    },
+    {
+     "add": "spacer_u",
+     "on": "shaft_u",
+     "from": "+x"
+    },
+    {
+     "add": "collar_ul",
+     "on": "shaft_u",
+     "from": "-x"
+    },
+    {
+     "add": "grip_collar_ul",
+     "on": "collar_ul",
+     "from": [
+      0,
+      0.8841,
+      -0.4673
+     ],
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Fit the plates and shafts",
+   "note": "Bearings into both plates, flange inside. Lay the left plate flat.\nPawls go on the right plate with M4 × 30 mm bolts and lock nuts. They must drop by their own weight.\nThe second large gear slips in from the front, between them. Then a small gear, loose. The bottom rod will go through them.\nHold both pawls back as you close the right plate on.",
+   "moves": [
+    {
+     "on": "plate_left",
+     "up": "+x"
+    },
+    {
+     "add": "bearing_ul",
+     "on": "plate_left",
+     "from": "+x"
+    },
+    {
+     "add": "bearing_dml",
+     "on": "plate_left",
+     "from": "+x"
+    },
+    {
+     "add": "bearing_ml",
+     "on": "plate_left",
+     "from": "+x"
+    },
+    {
+     "add": "bearing_bl",
+     "on": "plate_left",
+     "from": "+x"
+    },
+    {
+     "on": "shaft_m"
+    },
+    {
+     "add": "middle_gear",
+     "on": "shaft_m",
+     "from": "-x"
+    },
+    {
+     "add": "grip_middle_gear",
+     "on": "middle_gear",
+     "from": [
+      0,
+      -0.9518,
+      -0.3066
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "collar_m",
+     "on": "shaft_m",
+     "from": "+x"
+    },
+    {
+     "add": "grip_collar_m",
+     "on": "collar_m",
+     "from": [
+      0,
+      0.9518,
+      0.3066
+     ],
+     "by": "screw"
+    },
+    {
+     "on": "wheel_d"
+    },
+    {
+     "add": "grip_wheel_d",
+     "on": "wheel_d",
+     "from": [
+      0,
+      1.0,
+      -0.0
+     ],
+     "by": "screw"
+    },
+    {
+     "on": "plate_left"
+    },
+    {
+     "add": "shaft_m",
+     "on": "plate_left",
+     "from": "+x"
+    },
+    {
+     "add": "shaft_u",
+     "on": "plate_left",
+     "from": "+x"
+    },
+    {
+     "add": "wheel_d",
+     "on": "plate_left",
+     "from": "-y",
+     "slide": [
+      0,
+      "-2.6 mm",
+      "-1.2 mm"
+     ]
+    },
+    {
+     "add": "pinion_b",
+     "on": "shaft_b",
+     "from": "+x"
+    },
+    {
+     "add": "grip_pinion_b",
+     "on": "pinion_b",
+     "from": [
+      0,
+      -0.8599,
+      0.5105
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "shaft_b",
+     "on": "plate_left",
+     "from": "+x"
+    },
+    {
+     "add": "bearing_ur",
+     "on": "plate_right",
+     "from": "-x"
+    },
+    {
+     "add": "bearing_dmr",
+     "on": "plate_right",
+     "from": "-x"
+    },
+    {
+     "add": "bearing_mr",
+     "on": "plate_right",
+     "from": "-x"
+    },
+    {
+     "add": "bearing_br",
+     "on": "plate_right",
+     "from": "-x"
+    },
+    {
+     "add": "pawl_1",
+     "on": "plate_right",
+     "from": "-x"
+    },
+    {
+     "add": "pawl_1_bolt",
+     "on": "pawl_1",
+     "from": "-x"
+    },
+    {
+     "add": "pawl_1_nut",
+     "on": "plate_right",
+     "from": "+x",
+     "by": "screw"
+    },
+    {
+     "add": "pawl_2",
+     "on": "plate_right",
+     "from": "-x"
+    },
+    {
+     "add": "pawl_2_bolt",
+     "on": "pawl_2",
+     "from": "-x"
+    },
+    {
+     "add": "pawl_2_nut",
+     "on": "plate_right",
+     "from": "+x",
+     "by": "screw"
+    },
+    {
+     "on": "plate_left"
+    },
+    {
+     "add": "pinion_d",
+     "on": "plate_left",
+     "from": "+x"
+    },
+    {
+     "add": "grip_pinion_d",
+     "on": "pinion_d",
+     "from": [
+      0,
+      -1.0,
+      0.0
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "plate_right",
+     "on": "shaft_u",
+     "from": "+x"
+    }
+   ]
+  },
+  {
+   "title": "Add the brake",
+   "note": "Magnets repel or snap hard, so keep fingers clear. In each holder they must face each other pulling together. Glue them in.\nDisc on its hub, hub on the brake shaft, outside the left plate.\nSlide the holders over the disc. It must never touch. Start with both pushed fully in.",
+   "moves": [
+    {
+     "add": "disc_hub",
+     "on": "shaft_b",
+     "from": "-x"
+    },
+    {
+     "add": "brake_disc",
+     "on": "disc_hub",
+     "from": "-x"
+    },
+    {
+     "add": "disc_screws",
+     "on": "brake_disc",
+     "from": "-x",
+     "by": "screw"
+    },
+    {
+     "add": "grip_disc_hub",
+     "on": "disc_hub",
+     "from": [
+      0,
+      -0.8599,
+      0.5105
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "magnet_1near",
+     "on": "holder_1",
+     "from": [
+      0,
+      0.7071,
+      -0.7071
+     ],
+     "glue": true,
+     "slide": [
+      "-5.5 mm",
+      0,
+      0
+     ]
+    },
+    {
+     "add": "magnet_1far",
+     "on": "holder_1",
+     "from": [
+      0,
+      0.7071,
+      -0.7071
+     ],
+     "glue": true,
+     "slide": [
+      "5.5 mm",
+      0,
+      0
+     ]
+    },
+    {
+     "add": "magnet_2near",
+     "on": "holder_2",
+     "from": [
+      0,
+      0.7071,
+      0.7071
+     ],
+     "glue": true,
+     "slide": [
+      "-5.5 mm",
+      0,
+      0
+     ]
+    },
+    {
+     "add": "magnet_2far",
+     "on": "holder_2",
+     "from": [
+      0,
+      0.7071,
+      0.7071
+     ],
+     "glue": true,
+     "slide": [
+      "5.5 mm",
+      0,
+      0
+     ]
+    },
+    {
+     "add": "holder_1",
+     "on": "plate_left",
+     "from": [
+      0,
+      -0.7071,
+      0.7071
+     ]
+    },
+    {
+     "add": "holder_2",
+     "on": "plate_left",
+     "from": [
+      0,
+      -0.7071,
+      -0.7071
+     ]
+    },
+    {
+     "add": "holder_1_bolt_a",
+     "on": "holder_1",
+     "from": "-x"
+    },
+    {
+     "add": "holder_1_nut_a",
+     "on": "plate_left",
+     "from": "+x",
+     "by": "screw"
+    },
+    {
+     "add": "holder_1_bolt_b",
+     "on": "holder_1",
+     "from": "-x"
+    },
+    {
+     "add": "holder_1_nut_b",
+     "on": "plate_left",
+     "from": "+x",
+     "by": "screw"
+    },
+    {
+     "add": "holder_2_bolt_a",
+     "on": "holder_2",
+     "from": "-x"
+    },
+    {
+     "add": "holder_2_nut_a",
+     "on": "plate_left",
+     "from": "+x",
+     "by": "screw"
+    },
+    {
+     "add": "holder_2_bolt_b",
+     "on": "holder_2",
+     "from": "-x"
+    },
+    {
+     "add": "holder_2_nut_b",
+     "on": "plate_left",
+     "from": "+x",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Hang the movement in the ladder",
+   "note": "Brackets on the bottom and middle rails with slot nuts. Plates between them, M5 × 16 mm and lock nuts.\nSlide the last rod in from the right, through the small gear and the second large gear, and out to the left bearing. Tighten both gears with 1 mm of end play.",
+   "moves": [
+    {
+     "add": "angle_left_bottom_tnut",
+     "on": "rail_bottom",
+     "from": "-y"
+    },
+    {
+     "add": "angle_left_bottom",
+     "on": "rail_bottom",
+     "from": "-y"
+    },
+    {
+     "add": "angle_left_bottom_screw",
+     "on": "angle_left_bottom",
+     "from": "-y",
+     "by": "screw"
+    },
+    {
+     "add": "angle_left_middle_tnut",
+     "on": "rail_middle",
+     "from": "-y"
+    },
+    {
+     "add": "angle_left_middle",
+     "on": "rail_middle",
+     "from": "-y"
+    },
+    {
+     "add": "angle_left_middle_screw",
+     "on": "angle_left_middle",
+     "from": "-y",
+     "by": "screw"
+    },
+    {
+     "add": "angle_right_bottom_tnut",
+     "on": "rail_bottom",
+     "from": "-y"
+    },
+    {
+     "add": "angle_right_bottom",
+     "on": "rail_bottom",
+     "from": "-y"
+    },
+    {
+     "add": "angle_right_bottom_screw",
+     "on": "angle_right_bottom",
+     "from": "-y",
+     "by": "screw"
+    },
+    {
+     "add": "angle_right_middle_tnut",
+     "on": "rail_middle",
+     "from": "-y"
+    },
+    {
+     "add": "angle_right_middle",
+     "on": "rail_middle",
+     "from": "-y"
+    },
+    {
+     "add": "angle_right_middle_screw",
+     "on": "angle_right_middle",
+     "from": "-y",
+     "by": "screw"
+    },
+    {
+     "add": "plate_left",
+     "on": "angle_left_bottom",
+     "from": "-y"
+    },
+    {
+     "add": "plate_screws_l",
+     "on": "plate_left",
+     "from": "-x"
+    },
+    {
+     "add": "plate_screws_r",
+     "on": "plate_right",
+     "from": "+x"
+    },
+    {
+     "add": "plate_nuts",
+     "on": "plate_screws_l",
+     "from": "+x",
+     "by": "screw"
+    },
+    {
+     "add": "axle_d",
+     "on": "upright_right",
+     "from": "+x"
+    }
+   ]
+  },
+  {
+   "title": "Fit the cranks and right bar",
+   "note": "Two M6 nuts in each of a crank's two pockets. They balance the bar.\nSlide a crank on every right-hand rod end with the screw loose, spacer on its pin hole, then the bar, washer and M3 × 12 mm screw. Snug, not tight.\nNow tighten the crank screws, one at a time, turning the bar round between each.",
+   "moves": [
+    {
+     "add": [
+      "crank_dr",
+      "crank_s1r",
+      "crank_s2r",
+      "crank_s3r",
+      "crank_s4r",
+      "crank_s5r",
+      "crank_s6r",
+      "crank_s7r",
+      "crank_s8r",
+      "crank_s9r",
+      "crank_s10r",
+      "crank_s11r",
+      "crank_s12r",
+      "crank_s13r",
+      "crank_s14r"
+     ],
+     "on": "axle_d",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "nuts_dra",
+      "nuts_s1ra",
+      "nuts_s2ra",
+      "nuts_s3ra",
+      "nuts_s4ra",
+      "nuts_s5ra",
+      "nuts_s6ra",
+      "nuts_s7ra",
+      "nuts_s8ra",
+      "nuts_s9ra",
+      "nuts_s10ra",
+      "nuts_s11ra",
+      "nuts_s12ra",
+      "nuts_s13ra",
+      "nuts_s14ra",
+      "nuts_drb",
+      "nuts_s1rb",
+      "nuts_s2rb",
+      "nuts_s3rb",
+      "nuts_s4rb",
+      "nuts_s5rb",
+      "nuts_s6rb",
+      "nuts_s7rb",
+      "nuts_s8rb",
+      "nuts_s9rb",
+      "nuts_s10rb",
+      "nuts_s11rb",
+      "nuts_s12rb",
+      "nuts_s13rb",
+      "nuts_s14rb"
+     ],
+     "on": "crank_dr",
+     "from": "+x",
+     "by": "press"
+    },
+    {
+     "add": [
+      "grip_dr",
+      "grip_s1r",
+      "grip_s2r",
+      "grip_s3r",
+      "grip_s4r",
+      "grip_s5r",
+      "grip_s6r",
+      "grip_s7r",
+      "grip_s8r",
+      "grip_s9r",
+      "grip_s10r",
+      "grip_s11r",
+      "grip_s12r",
+      "grip_s13r",
+      "grip_s14r"
+     ],
+     "on": "crank_dr",
+     "from": [
+      0,
+      -1.0,
+      0.0
+     ],
+     "by": "screw"
+    },
+    {
+     "add": [
+      "spacer_dr",
+      "spacer_s1r",
+      "spacer_s2r",
+      "spacer_s3r",
+      "spacer_s4r",
+      "spacer_s5r",
+      "spacer_s6r",
+      "spacer_s7r",
+      "spacer_s8r",
+      "spacer_s9r",
+      "spacer_s10r",
+      "spacer_s11r",
+      "spacer_s12r",
+      "spacer_s13r",
+      "spacer_s14r"
+     ],
+     "on": "crank_dr",
+     "from": "+x"
+    },
+    {
+     "add": "bar_r",
+     "on": "crank_dr",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "washer_dr",
+      "washer_s1r",
+      "washer_s2r",
+      "washer_s3r",
+      "washer_s4r",
+      "washer_s5r",
+      "washer_s6r",
+      "washer_s7r",
+      "washer_s8r",
+      "washer_s9r",
+      "washer_s10r",
+      "washer_s11r",
+      "washer_s12r",
+      "washer_s13r",
+      "washer_s14r"
+     ],
+     "on": "bar_r",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "pin_dr",
+      "pin_s1r",
+      "pin_s2r",
+      "pin_s3r",
+      "pin_s4r",
+      "pin_s5r",
+      "pin_s6r",
+      "pin_s7r",
+      "pin_s8r",
+      "pin_s9r",
+      "pin_s10r",
+      "pin_s11r",
+      "pin_s12r",
+      "pin_s13r",
+      "pin_s14r"
+     ],
+     "on": "crank_dr",
+     "from": "+x",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Fit the left bar a quarter turn on",
+   "note": "The same again on the left, but set the bottom crank a quarter turn ahead of the right one. The others follow the bar.\nTurn the bottom rod by hand through ten turns. It should feel the same all the way round. If it goes tight once a turn, loosen the crank screws, let them settle and tighten again.",
+   "moves": [
+    {
+     "add": [
+      "crank_dl",
+      "crank_s1l",
+      "crank_s2l",
+      "crank_s3l",
+      "crank_s4l",
+      "crank_s5l",
+      "crank_s6l",
+      "crank_s7l",
+      "crank_s8l",
+      "crank_s9l",
+      "crank_s10l",
+      "crank_s11l",
+      "crank_s12l",
+      "crank_s13l",
+      "crank_s14l"
+     ],
+     "on": "axle_d",
+     "from": "-x"
+    },
+    {
+     "add": [
+      "nuts_dla",
+      "nuts_s1la",
+      "nuts_s2la",
+      "nuts_s3la",
+      "nuts_s4la",
+      "nuts_s5la",
+      "nuts_s6la",
+      "nuts_s7la",
+      "nuts_s8la",
+      "nuts_s9la",
+      "nuts_s10la",
+      "nuts_s11la",
+      "nuts_s12la",
+      "nuts_s13la",
+      "nuts_s14la",
+      "nuts_dlb",
+      "nuts_s1lb",
+      "nuts_s2lb",
+      "nuts_s3lb",
+      "nuts_s4lb",
+      "nuts_s5lb",
+      "nuts_s6lb",
+      "nuts_s7lb",
+      "nuts_s8lb",
+      "nuts_s9lb",
+      "nuts_s10lb",
+      "nuts_s11lb",
+      "nuts_s12lb",
+      "nuts_s13lb",
+      "nuts_s14lb"
+     ],
+     "on": "crank_dl",
+     "from": "-x",
+     "by": "press"
+    },
+    {
+     "add": [
+      "grip_dl",
+      "grip_s1l",
+      "grip_s2l",
+      "grip_s3l",
+      "grip_s4l",
+      "grip_s5l",
+      "grip_s6l",
+      "grip_s7l",
+      "grip_s8l",
+      "grip_s9l",
+      "grip_s10l",
+      "grip_s11l",
+      "grip_s12l",
+      "grip_s13l",
+      "grip_s14l"
+     ],
+     "on": "crank_dl",
+     "from": "-x",
+     "by": "screw",
+     "slide": [
+      0,
+      0,
+      "-20 mm"
+     ]
+    },
+    {
+     "add": [
+      "spacer_dl",
+      "spacer_s1l",
+      "spacer_s2l",
+      "spacer_s3l",
+      "spacer_s4l",
+      "spacer_s5l",
+      "spacer_s6l",
+      "spacer_s7l",
+      "spacer_s8l",
+      "spacer_s9l",
+      "spacer_s10l",
+      "spacer_s11l",
+      "spacer_s12l",
+      "spacer_s13l",
+      "spacer_s14l"
+     ],
+     "on": "crank_dl",
+     "from": "-x"
+    },
+    {
+     "add": "bar_l",
+     "on": "crank_dl",
+     "from": "-x"
+    },
+    {
+     "add": [
+      "washer_dl",
+      "washer_s1l",
+      "washer_s2l",
+      "washer_s3l",
+      "washer_s4l",
+      "washer_s5l",
+      "washer_s6l",
+      "washer_s7l",
+      "washer_s8l",
+      "washer_s9l",
+      "washer_s10l",
+      "washer_s11l",
+      "washer_s12l",
+      "washer_s13l",
+      "washer_s14l"
+     ],
+     "on": "bar_l",
+     "from": "-x"
+    },
+    {
+     "add": [
+      "pin_dl",
+      "pin_s1l",
+      "pin_s2l",
+      "pin_s3l",
+      "pin_s4l",
+      "pin_s5l",
+      "pin_s6l",
+      "pin_s7l",
+      "pin_s8l",
+      "pin_s9l",
+      "pin_s10l",
+      "pin_s11l",
+      "pin_s12l",
+      "pin_s13l",
+      "pin_s14l"
+     ],
+     "on": "crank_dl",
+     "from": "-x",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Set the wave",
+   "note": "Loosen each strip's four edge screws, turn it to its angle and tighten.\nEach strip is about 26° further round than the one below. A printed 26° wedge laid on the strip below makes a good gauge.\nBy eye is fine. Neighbors have room at any angle.",
+   "show": [
+    "silver_s1",
+    "silver_s2",
+    "silver_s3",
+    "silver_s4",
+    "silver_s5",
+    "silver_s6",
+    "silver_s7",
+    "silver_s8",
+    "silver_s9",
+    "silver_s10",
+    "silver_s11",
+    "silver_s12",
+    "silver_s13",
+    "silver_s14",
+    "gold_s1",
+    "gold_s2",
+    "gold_s3",
+    "gold_s4",
+    "gold_s5",
+    "gold_s6",
+    "gold_s7",
+    "gold_s8",
+    "gold_s9",
+    "gold_s10",
+    "gold_s11",
+    "gold_s12",
+    "gold_s13",
+    "gold_s14"
+   ]
+  },
+  {
+   "title": "Hang it on the wall",
+   "note": "Two people. Find studs, or use plugs rated for your wall. It weighs about 14 kg with its weight on, so use screws and plugs good for at least 60 kg in all.\nThe drive shaft sits 1054 mm above the floor. Level the middle rail first.",
+   "moves": [
+    {
+     "on": "upright_left",
+     "wall": "+y"
+    },
+    {
+     "add": "wall_screws",
+     "on": "rail_middle",
+     "from": "-y",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Make the door",
+   "note": "Both hinge leaves and the lock. The lock goes in from the front, then its tongue goes on behind.",
+   "moves": [
+    {
+     "on": "case_door"
+    },
+    {
+     "add": "hinge_1d",
+     "on": "case_door",
+     "from": "-y"
+    },
+    {
+     "add": "hinge_2d",
+     "on": "case_door",
+     "from": "-y"
+    },
+    {
+     "add": "lock",
+     "on": "case_door",
+     "from": "+y"
+    }
+   ]
+  },
+  {
+   "title": "Put the case and pad below",
+   "note": "Cleats to the wall, sides to the cleats, M4 × 40 mm wood screws. Notch the sides round your skirting board.\nLay the foam pad on the floor.",
+   "moves": [
+    {
+     "add": "cleat_low",
+     "on": "upright_left",
+     "from": "-y"
+    },
+    {
+     "add": "cleat_high",
+     "on": "upright_left",
+     "from": "-y"
+    },
+    {
+     "add": "case_wall_screws",
+     "on": "cleat_low",
+     "from": "-y",
+     "by": "screw"
+    },
+    {
+     "add": "case_right",
+     "on": "cleat_low",
+     "from": "+x"
+    },
+    {
+     "add": "case_left",
+     "on": "cleat_low",
+     "from": "-x"
+    },
+    {
+     "add": [
+      "case_screws[0]",
+      "case_screws[1]",
+      "case_screws[2]",
+      "case_screws[3]"
+     ],
+     "on": "case_right",
+     "from": "+x",
+     "by": "screw"
+    },
+    {
+     "add": [
+      "case_screws[4]",
+      "case_screws[5]",
+      "case_screws[6]",
+      "case_screws[7]"
+     ],
+     "on": "case_left",
+     "from": "-x",
+     "by": "screw"
+    },
+    {
+     "add": "floor_pad",
+     "on": "case_right",
+     "from": "-y"
+    }
+   ]
+  },
+  {
+   "title": "Thread the chain and weight",
+   "note": "First hang 23 kg on the joined chain for a day, close to the floor. Use it only if the joiner holds.\nLoop it over both sprockets, and join it. Small pulley in the back loop.\nRest the weight on the pad, hook its pulley in the front loop, and tie a bright thread on the chain where fully wound is.",
+   "moves": [
+    {
+     "add": "chain",
+     "on": "sprocket_drive",
+     "from": "-y",
+     "glue": false
+    },
+    {
+     "add": "ballast",
+     "on": "return_pulley",
+     "from": "-y",
+     "by": "press"
+    },
+    {
+     "add": "return_pulley",
+     "on": "chain",
+     "from": "-z"
+    },
+    {
+     "add": "weight_bush",
+     "on": "weight",
+     "from": "-y"
+    },
+    {
+     "add": "strap_back",
+     "on": "weight",
+     "from": "+y"
+    },
+    {
+     "add": "hang_bolt_low",
+     "on": "strap_back",
+     "from": "+y"
+    },
+    {
+     "add": "strap_front",
+     "on": "weight",
+     "from": "-y"
+    },
+    {
+     "add": "hang_nut_low",
+     "on": "strap_front",
+     "from": "-y",
+     "by": "screw"
+    },
+    {
+     "add": "bearing_w",
+     "on": "weight_pulley",
+     "from": "-y",
+     "by": "press"
+    },
+    {
+     "add": "hang_spacer_front",
+     "on": "weight_pulley",
+     "from": "-y"
+    },
+    {
+     "add": "hang_spacer_back",
+     "on": "weight_pulley",
+     "from": "+y"
+    },
+    {
+     "add": "weight_pulley",
+     "on": "strap_front",
+     "from": "+z"
+    },
+    {
+     "add": "hang_bolt_top",
+     "on": "strap_back",
+     "from": "+y"
+    },
+    {
+     "add": "hang_nut_top",
+     "on": "strap_front",
+     "from": "-y",
+     "by": "screw"
+    },
+    {
+     "add": "weight",
+     "on": "floor_pad",
+     "from": "-y"
+    }
+   ]
+  },
+  {
+   "title": "Close the door and wind it",
+   "note": "Hinges and lock on the door, door on the case.\nTo wind, open the door and pull the back strand on the right, hand over hand, until the thread comes up. Stop there. The strips keep turning as you wind.\nLock it and keep the key away from children. A chain loop can strangle.\nHave someone qualified check the wall fixing and the weight's hanging parts before you leave it running.",
+   "moves": [
+    {
+     "add": "hinge_1s",
+     "on": "case_right",
+     "from": "+x"
+    },
+    {
+     "add": "hinge_2s",
+     "on": "case_right",
+     "from": "+x"
+    },
+    {
+     "add": "case_door",
+     "on": "case_right",
+     "from": "-y"
+    }
+   ]
+  }
+ ],
+ "flexible": [
+  "chain"
+ ]
+}

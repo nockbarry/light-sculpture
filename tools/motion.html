@@ -1,0 +1,15 @@
+<!doctype html><title>Live check</title><body><script type="module">
+// Drives the real page: live frame rate of every piece, then pause and slider-drag snapshots.
+const log = m => fetch('/log', { method: 'POST', body: m }), wait = ms => new Promise(r => setTimeout(r, ms));
+try {
+  const f = document.createElement('iframe'); f.style.cssText = 'width:1360px;height:820px;border:0'; f.src = '/'; document.body.append(f);
+  let w; for (let i = 0; i < 300 && !(w = f.contentWindow).__app; i++) await wait(100); const d = w.document, $ = q => d.querySelector(q), A = w.__app, R = A.R;
+  const keep = async n => { const c = await new Promise(r => R.canvas.toBlob(r)); await fetch('/save?name=bench-'+n, { method: 'POST', body: c }); };
+  $('#play').click(); const all = d.querySelectorAll('#pieces button').length, out = [];
+  for (let i = 0; i < all; i++) { d.querySelectorAll('#pieces button')[i].click(); await wait(700); out.push(`${A.state.piece} ${$('#stat').textContent} @${R.liveScale}${$('#err').hidden ? '' : ' ERR '+$('#err').textContent}`); }
+  await log(out.join('; '));
+  A.pick('aurora'); await wait(1500); await keep('h0-playing'); $('#play').click(); await wait(60); await keep('h1-paused'); await wait(2600); await keep('h2-after'); await wait(3500); await keep('h2b-late'); await log('after pause: '+$('#stat').textContent+' tris '+R.bvh.n);
+  const x = $('#form input[type=range]'); for (let i = 0; i < 20; i++) { x.value = +x.min+(x.max-x.min)*(.3+i*.02); x.dispatchEvent(new w.Event('input')); await wait(30); } await keep('h3-drag'); await log('dragging: '+$('#stat').textContent+' tris '+R.bvh.n); await wait(700); await log('settled: '+$('#stat').textContent+' tris '+R.bvh.n);
+} catch (e) { await log('Error '+e.stack); }
+await log('BATCH DONE');
+</script></body>

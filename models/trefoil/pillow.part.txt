@@ -1,0 +1,16 @@
+partdown 3
+part "Shaft support" {
+  material "PETG"
+  color "#5a5f66"
+  made by print(walls: 4, infill: 40)
+  or made by machine, material "6061-T6"
+  // Slots in the foot let it slide 5 mm down or sideways to tension the belts with shims.
+  sketch plan on yz(-6 mm) { body = rect(30 mm, 41 mm, center: [0, 20.5 mm], corner: [0, 0, 8 mm, 8 mm]) }
+  body = extrude(plan, 12 mm)
+  sketch foot_plan on xy { foot = rect(12 mm, 58 mm, corner: 2 mm) }
+  foot = extrude(foot_plan, 6 mm)
+  bearing_seat = hole(body.end, at: [0, 25.5 mm], d: 22.1 mm, depth: 7.2 mm)
+  shaft_clear = hole(body.end, at: [0, 25.5 mm], d: 12 mm)
+  screws = hole(foot.top, at: [[0, -22 mm], [0, 22 mm]], d: 4.5 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

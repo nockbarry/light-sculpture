@@ -1,0 +1,10 @@
+partdown 3
+part "Tape disc" {
+  material "Acrylic foam tape" (density: 700 kg/m3)
+  color "#b9b4a8"
+  bought
+  designation "Double-sided acrylic foam tape disc, 0.5 mm × 25 mm"
+  sketch plan on xy(8.2 mm) { pad = circle(d: 25 mm) }
+  pad = extrude(plan, 0.5 mm)
+  frame ball = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

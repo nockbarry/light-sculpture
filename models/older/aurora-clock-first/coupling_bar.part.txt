@@ -1,0 +1,13 @@
+partdown 3
+part "Coupling bar" {
+  material "6063-T5" (density: 2700 kg/m3)
+  color "#c3c8cc"
+  made by saw then drill
+  param thick = 2 mm in 1.5..3 mm "Thickness"
+  // z = 0 is the crank's face. All fifteen holes are drilled through both bars and both uprights in one stack.
+  sketch plan on xy(0.4 mm) { bar = rect(15 mm, 965 mm, center: [0, 472.5 mm], corner: 7 mm) }
+  bar = extrude(plan, thick)
+  pins = hole(bar.top, at: [[0, 0], [0, 165 mm], [0, 225 mm], [0, 285 mm], [0, 345 mm], [0, 405 mm], [0, 465 mm], [0, 525 mm], [0, 585 mm], [0, 645 mm], [0, 705 mm], [0, 765 mm], [0, 825 mm], [0, 885 mm], [0, 945 mm]], d: 7.4 mm)
+  frame right_hole = place(origin: [0, 0, 0], z: [0, 0, -1], x: [-1, 0, 0])
+  frame left_hole = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

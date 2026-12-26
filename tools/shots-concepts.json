@@ -1,0 +1,219 @@
+[
+{
+"w": 1260,
+"h": 840,
+"spp": 170,
+"finish": "Silver",
+"piece": "apparition",
+"t": 0,
+"scene": "Nocturne",
+"cam": {
+"eye": [
+3.1,
+2.0,
+6.4
+],
+"at": [
+-0.75,
+1.5,
+0.6
+],
+"fov": 58
+},
+"figure": true,
+"bench": false,
+"name": "12-apparition-a-moon"
+},
+{
+"w": 1260,
+"h": 840,
+"spp": 170,
+"finish": "Silver",
+"piece": "apparition",
+"t": 5,
+"scene": "Nocturne",
+"cam": {
+"eye": [
+3.1,
+2.0,
+6.4
+],
+"at": [
+-0.75,
+1.5,
+0.6
+],
+"fov": 58
+},
+"figure": true,
+"bench": false,
+"name": "12-apparition-b-scatter"
+},
+{
+"w": 1260,
+"h": 840,
+"spp": 110,
+"finish": "Silver",
+"piece": "apparition",
+"t": 2,
+"scene": "Horizon",
+"cam": {
+"eye": [
+0,
+1.66,
+3.0
+],
+"at": [
+0,
+1.7,
+0
+],
+"fov": 36
+},
+"name": "12-apparition-c-front"
+},
+{
+"w": 1260,
+"h": 840,
+"spp": 110,
+"finish": "Silver",
+"piece": "syzygy",
+"t": 0,
+"scene": "Horizon",
+"cam": {
+"eye": [
+0,
+1.66,
+3.0
+],
+"at": [
+0,
+1.7,
+0
+],
+"fov": 36
+},
+"bench": false,
+"name": "13-syzygy-a"
+},
+{
+"w": 1260,
+"h": 840,
+"spp": 110,
+"finish": "Silver",
+"piece": "syzygy",
+"t": 13,
+"scene": "Horizon",
+"cam": {
+"eye": [
+0,
+1.66,
+3.0
+],
+"at": [
+0,
+1.7,
+0
+],
+"fov": 36
+},
+"bench": false,
+"name": "13-syzygy-b"
+},
+{
+"w": 1260,
+"h": 840,
+"spp": 110,
+"finish": "Silver",
+"piece": "mercury",
+"t": 5,
+"scene": "Horizon",
+"cam": {
+"eye": [
+0,
+1.66,
+3.0
+],
+"at": [
+0,
+1.7,
+0
+],
+"fov": 36
+},
+"bench": true,
+"name": "14-mercury-a"
+},
+{
+"w": 1260,
+"h": 840,
+"spp": 110,
+"finish": "Silver",
+"piece": "mercury",
+"t": 2.2,
+"scene": "Horizon",
+"cam": {
+"eye": [
+0,
+1.66,
+3.0
+],
+"at": [
+0,
+1.7,
+0
+],
+"fov": 36
+},
+"bench": true,
+"name": "14-mercury-b"
+},
+{
+"w": 1260,
+"h": 840,
+"spp": 110,
+"finish": "Silver",
+"piece": "bloom",
+"t": 0,
+"scene": "Horizon",
+"cam": {
+"eye": [
+0,
+1.66,
+3.0
+],
+"at": [
+0,
+1.7,
+0
+],
+"fov": 36
+},
+"bench": true,
+"name": "15-bloom-a"
+},
+{
+"w": 1260,
+"h": 840,
+"spp": 110,
+"finish": "Silver",
+"piece": "bloom",
+"t": 4.5,
+"scene": "Horizon",
+"cam": {
+"eye": [
+0,
+1.66,
+3.0
+],
+"at": [
+0,
+1.7,
+0
+],
+"fov": 36
+},
+"bench": true,
+"name": "15-bloom-b"
+}
+]

@@ -1,0 +1,13 @@
+partdown 3
+part "Stop collar" {
+  material "PETG"
+  color "#8b9096"
+  made by print
+  or made by machine, material "Acetal" (density: 1410 kg/m3)
+  param bore = 12.5 mm in 12.4..12.7 mm "Bore"
+  // why: the bent tube may measure up to 12.22 mm, so a closer bore would stick on the way down. Glue fills the gap.
+  // Glued to the spine between sleeves, so every sleeve keeps its own place and none carries its neighbours.
+  sketch plan on xy(-2 mm) { ring = circle(r: 7.6 mm) - circle(d: bore) }
+  ring = extrude(plan, 4 mm)
+  frame mid = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

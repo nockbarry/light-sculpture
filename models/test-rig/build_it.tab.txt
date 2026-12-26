@@ -1,0 +1,1021 @@
+{
+ "title": "Build it",
+ "about": "Print, buy, put together and hang",
+ "show": "build",
+ "format": "4.156",
+ "buy": [
+  {
+   "name": "{material} filament",
+   "parts": [
+    "base_motor.part",
+    "base_end.part",
+    "gear.part",
+    "keeper.part",
+    "carrier.part",
+    "worm.part",
+    "tray.part"
+   ],
+   "note": "About 380 g with the settings here, so one 1 kg spool",
+   "count": 1,
+   "inputs": [
+    "material = PETG"
+   ]
+  },
+  {
+   "name": "{material} sheet, silver, 610 × 305 mm",
+   "parts": [
+    "strip.part"
+   ],
+   "note": "{strip_1.thick as length:1} thick",
+   "count": 1
+  },
+  {
+   "name": "Aluminum flat bar, 20 × 3 mm, 1 m",
+   "parts": [
+    "bar.part"
+   ],
+   "count": 1
+  },
+  {
+   "name": "12 V power supply, 2 A",
+   "count": 1
+  },
+  {
+   "name": "12 V to 5 V converter",
+   "count": 1
+  },
+  {
+   "name": "Hookup wire, thin and flexible"
+  },
+  {
+   "name": "Wall screws, 4 mm, with heads under 8.5 mm, and plugs",
+   "count": 2
+  },
+  {
+   "name": "Plastic-safe grease"
+  },
+  {
+   "name": "Glue for the magnets and sensors"
+  }
+ ],
+ "tools": [
+  "Hex keys, 2 and 2.5 mm",
+  "5.5 mm wrench",
+  "Drill, 3.4 mm bit and countersink",
+  "Hacksaw and file",
+  "Plastic scoring cutter and straightedge",
+  "Soldering iron",
+  "Side cutters"
+ ],
+ "inputs": [
+  "main.crank = 4.5 mm",
+  "main.h = 10 mm",
+  "main.axis_z = 23 mm"
+ ],
+ "before": [
+  {
+   "title": "Print a test set first",
+   "note": "Two gears, two keepers, one carrier, one worm and the motor half of a row.\nCheck that the ball slides in the fork without rattling, the gears spin, and the motor fits its bay.\nMeasure the ball's height on your studs. 4.5 to 5.5 mm above the seat should work."
+  }
+ ],
+ "making": [
+  {
+   "parts": [
+    "bar.part"
+   ],
+   "inputs": [
+    "method = Saw"
+   ],
+   "blank": [
+    "350 mm",
+    "20 mm",
+    "3 mm"
+   ],
+   "steps": [
+    {
+     "title": "Cut and drill the flat bars",
+     "note": "Clamp each bar. File the ends square.\nDrill 3.4 mm, then countersink until the heads sit flush.",
+     "do": [
+      {
+       "tool": "hacksaw",
+       "on": "bar.side(bar.top) + bar.side(bar.bottom)",
+       "in": "vise"
+      },
+      {
+       "tool": "drill",
+       "on": "screws.wall"
+      },
+      {
+       "tool": "countersink",
+       "on": "screws.countersink"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "parts": [
+    "strip.part"
+   ],
+   "inputs": [
+    "method = Cut"
+   ],
+   "steps": [
+    {
+     "title": "Score and snap five strips",
+     "note": "Leave the film on. Score along a clamped straightedge, many light passes, then snap over a table edge.\nSand the edges, since they're sharp.\nThe sheet is flat. It only takes a twist once it runs.",
+     "do": {
+      "tool": "utility_knife",
+      "on": "outline",
+      "using": [
+       "straightedge"
+      ]
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "title": "Join the lower row's halves",
+   "note": "Lay both flat, backs down, seam faces touching.\nM3 × 12 mm screws and nuts through the two flanges.",
+   "moves": [
+    {
+     "on": "base_low",
+     "up": "-y"
+    },
+    {
+     "add": "end_low",
+     "on": "base_low",
+     "from": "+x"
+    },
+    {
+     "add": "seam_screws[0]",
+     "on": "base_low",
+     "from": "-y",
+     "slide": [
+      "-13 mm",
+      0,
+      0
+     ]
+    },
+    {
+     "add": "seam_screws[1]",
+     "on": "base_low",
+     "from": "-y",
+     "slide": [
+      "-13 mm",
+      0,
+      0
+     ]
+    },
+    {
+     "add": "seam_nuts[0]",
+     "on": "end_low",
+     "from": "-y",
+     "slide": [
+      "7 mm",
+      0,
+      0
+     ]
+    },
+    {
+     "add": "seam_nuts[1]",
+     "on": "end_low",
+     "from": "-y",
+     "slide": [
+      "7 mm",
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Screw studs into the lower gears",
+   "note": "One stud in each gear, straight into the plastic.\nPress the magnet into the gear that will sit by the worm, with a drop of glue.",
+   "moves": [
+    {
+     "add": "magnet_low",
+     "on": "gear_low2",
+     "from": "+y",
+     "glue": true
+    },
+    {
+     "add": "gear_low1",
+     "on": "base_low",
+     "from": "-y"
+    },
+    {
+     "add": "gear_low3",
+     "on": "base_low",
+     "from": "-y"
+    },
+    {
+     "add": "gear_low5",
+     "on": "end_low",
+     "from": "-y"
+    },
+    {
+     "add": "gear_low2",
+     "on": "base_low",
+     "from": "-y"
+    },
+    {
+     "add": "gear_low4",
+     "on": "end_low",
+     "from": "-y"
+    },
+    {
+     "add": "stud_low1",
+     "on": "gear_low1",
+     "from": "-y",
+     "by": "screw"
+    },
+    {
+     "add": "stud_low2",
+     "on": "gear_low2",
+     "from": "-y",
+     "by": "screw"
+    },
+    {
+     "add": "stud_low3",
+     "on": "gear_low3",
+     "from": "-y",
+     "by": "screw"
+    },
+    {
+     "add": "stud_low4",
+     "on": "gear_low4",
+     "from": "-y",
+     "by": "screw"
+    },
+    {
+     "add": "stud_low5",
+     "on": "gear_low5",
+     "from": "-y",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Set the lower wave and add keepers",
+   "note": "Seen from the front, left to right, point the studs at 3 o'clock, just past 4, half past 12, half past 6, and just past 10.\nOne tooth is 7.2 degrees. Another stud hole gives steps of about 1 degree.\nFrom behind: keeper, then an M3 × 6 mm screw. The gear must spin freely.",
+   "moves": [
+    {
+     "add": "keeper_low1",
+     "on": "gear_low1",
+     "from": "+y"
+    },
+    {
+     "add": "keeper_low2",
+     "on": "gear_low2",
+     "from": "+y"
+    },
+    {
+     "add": "keeper_low3",
+     "on": "gear_low3",
+     "from": "+y"
+    },
+    {
+     "add": "keeper_low4",
+     "on": "gear_low4",
+     "from": "+y"
+    },
+    {
+     "add": "keeper_low5",
+     "on": "gear_low5",
+     "from": "+y"
+    },
+    {
+     "add": "keeper_screw_low1",
+     "on": "keeper_low1",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "keeper_screw_low2",
+     "on": "keeper_low2",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "keeper_screw_low3",
+     "on": "keeper_low3",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "keeper_screw_low4",
+     "on": "keeper_low4",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "keeper_screw_low5",
+     "on": "keeper_low5",
+     "from": "+y",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Fit the lower motor and worm",
+   "note": "Glue the sensor in its slot, flat side to the gear.\nGrease the worm and snap its tail in. Slide the motor in, shaft into the worm.\nPull two cable ties tight, heads beside the motor, and trim them.",
+   "moves": [
+    {
+     "add": "hall_low",
+     "on": "base_low",
+     "from": "+y",
+     "glue": true
+    },
+    {
+     "add": "worm_low",
+     "on": "base_low",
+     "from": "-y",
+     "by": "snap"
+    },
+    {
+     "add": "motor_shaft_low",
+     "on": "motor_low",
+     "from": [
+      -0.98,
+      0.11,
+      -0.17
+     ]
+    },
+    {
+     "add": "motor_low",
+     "on": "base_low",
+     "from": "-y",
+     "slide": [
+      "15.7 mm",
+      "-1.8 mm",
+      "2.7 mm"
+     ]
+    },
+    {
+     "add": "ties_low",
+     "on": "motor_low",
+     "from": "-y"
+    },
+    {
+     "add": "tie_b_low",
+     "on": "motor_low",
+     "from": "-y"
+    }
+   ]
+  },
+  {
+   "title": "Hang the lower carriers",
+   "note": "Drop each fork over its ball. Pass an M3 × 30 mm screw through the bracket and into the carrier.\nStop while it still swings freely, with about 0.5 mm of end play.",
+   "moves": [
+    {
+     "add": "carrier_low1",
+     "on": "base_low",
+     "from": "-y"
+    },
+    {
+     "add": "carrier_low2",
+     "on": "base_low",
+     "from": "-y"
+    },
+    {
+     "add": "carrier_low3",
+     "on": "base_low",
+     "from": "-y"
+    },
+    {
+     "add": "carrier_low4",
+     "on": "end_low",
+     "from": "-y"
+    },
+    {
+     "add": "carrier_low5",
+     "on": "end_low",
+     "from": "-y"
+    },
+    {
+     "add": "pivot_low1",
+     "on": "carrier_low1",
+     "from": "-z",
+     "by": "screw"
+    },
+    {
+     "add": "pivot_low2",
+     "on": "carrier_low2",
+     "from": "-z",
+     "by": "screw"
+    },
+    {
+     "add": "pivot_low3",
+     "on": "carrier_low3",
+     "from": "-z",
+     "by": "screw"
+    },
+    {
+     "add": "pivot_low4",
+     "on": "carrier_low4",
+     "from": "-z",
+     "by": "screw"
+    },
+    {
+     "add": "pivot_low5",
+     "on": "carrier_low5",
+     "from": "-z",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Join the upper row's halves",
+   "note": "Lay both flat, backs down, seam faces touching.\nM3 × 12 mm screws and nuts through the two flanges.",
+   "moves": [
+    {
+     "add": "base_up",
+     "on": "base_low",
+     "from": "-y"
+    },
+    {
+     "add": "end_up",
+     "on": "base_up",
+     "from": "-x"
+    },
+    {
+     "add": "seam_screws[2]",
+     "on": "base_up",
+     "from": "-y",
+     "slide": [
+      "13 mm",
+      0,
+      0
+     ]
+    },
+    {
+     "add": "seam_screws[3]",
+     "on": "base_up",
+     "from": "-y",
+     "slide": [
+      "13 mm",
+      0,
+      0
+     ]
+    },
+    {
+     "add": "seam_nuts[2]",
+     "on": "end_up",
+     "from": "-y",
+     "slide": [
+      "-7 mm",
+      0,
+      0
+     ]
+    },
+    {
+     "add": "seam_nuts[3]",
+     "on": "end_up",
+     "from": "-y",
+     "slide": [
+      "-7 mm",
+      0,
+      0
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Screw studs into the upper gears",
+   "note": "One stud in each gear, straight into the plastic.\nPress the magnet into the gear that will sit by the worm, with a drop of glue.",
+   "moves": [
+    {
+     "add": "magnet_up",
+     "on": "gear_up4",
+     "from": "+y",
+     "glue": true
+    },
+    {
+     "add": "gear_up1",
+     "on": "end_up",
+     "from": "-y"
+    },
+    {
+     "add": "gear_up3",
+     "on": "base_up",
+     "from": "-y"
+    },
+    {
+     "add": "gear_up5",
+     "on": "base_up",
+     "from": "-y"
+    },
+    {
+     "add": "gear_up2",
+     "on": "end_up",
+     "from": "-y"
+    },
+    {
+     "add": "gear_up4",
+     "on": "base_up",
+     "from": "-y"
+    },
+    {
+     "add": "stud_up1",
+     "on": "gear_up1",
+     "from": "-y",
+     "by": "screw"
+    },
+    {
+     "add": "stud_up2",
+     "on": "gear_up2",
+     "from": "-y",
+     "by": "screw"
+    },
+    {
+     "add": "stud_up3",
+     "on": "gear_up3",
+     "from": "-y",
+     "by": "screw"
+    },
+    {
+     "add": "stud_up4",
+     "on": "gear_up4",
+     "from": "-y",
+     "by": "screw"
+    },
+    {
+     "add": "stud_up5",
+     "on": "gear_up5",
+     "from": "-y",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Set the upper wave and add keepers",
+   "note": "Seen from the front, left to right, point the studs at 3 o'clock, just past 4, half past 12, half past 6, and just past 10.\nOne tooth is 7.2 degrees. Another stud hole gives steps of about 1 degree.\nFrom behind: keeper, then an M3 × 6 mm screw. The gear must spin freely.",
+   "moves": [
+    {
+     "add": "keeper_up1",
+     "on": "gear_up1",
+     "from": "+y"
+    },
+    {
+     "add": "keeper_up2",
+     "on": "gear_up2",
+     "from": "+y"
+    },
+    {
+     "add": "keeper_up3",
+     "on": "gear_up3",
+     "from": "+y"
+    },
+    {
+     "add": "keeper_up4",
+     "on": "gear_up4",
+     "from": "+y"
+    },
+    {
+     "add": "keeper_up5",
+     "on": "gear_up5",
+     "from": "+y"
+    },
+    {
+     "add": "keeper_screw_up1",
+     "on": "keeper_up1",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "keeper_screw_up2",
+     "on": "keeper_up2",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "keeper_screw_up3",
+     "on": "keeper_up3",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "keeper_screw_up4",
+     "on": "keeper_up4",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "keeper_screw_up5",
+     "on": "keeper_up5",
+     "from": "+y",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Fit the upper motor and worm",
+   "note": "Glue the sensor in its slot, flat side to the gear.\nGrease the worm and snap its tail in. Slide the motor in, shaft into the worm.\nPull two cable ties tight, heads beside the motor, and trim them.",
+   "moves": [
+    {
+     "add": "hall_up",
+     "on": "base_up",
+     "from": "+y",
+     "glue": true
+    },
+    {
+     "add": "worm_up",
+     "on": "base_up",
+     "from": "-y",
+     "by": "snap"
+    },
+    {
+     "add": "motor_shaft_up",
+     "on": "motor_up",
+     "from": [
+      0.98,
+      0.11,
+      0.17
+     ]
+    },
+    {
+     "add": "motor_up",
+     "on": "base_up",
+     "from": "-y",
+     "slide": [
+      "-15.7 mm",
+      "-1.8 mm",
+      "-2.7 mm"
+     ]
+    },
+    {
+     "add": "ties_up",
+     "on": "motor_up",
+     "from": "-y"
+    },
+    {
+     "add": "tie_b_up",
+     "on": "motor_up",
+     "from": "-y"
+    }
+   ]
+  },
+  {
+   "title": "Hang the upper carriers",
+   "note": "Drop each fork over its ball. Pass an M3 × 30 mm screw through the bracket and into the carrier.\nStop while it still swings freely, with about 0.5 mm of end play.",
+   "moves": [
+    {
+     "add": "carrier_up1",
+     "on": "end_up",
+     "from": "-y"
+    },
+    {
+     "add": "carrier_up2",
+     "on": "end_up",
+     "from": "-y"
+    },
+    {
+     "add": "carrier_up3",
+     "on": "base_up",
+     "from": "-y"
+    },
+    {
+     "add": "carrier_up4",
+     "on": "base_up",
+     "from": "-y"
+    },
+    {
+     "add": "carrier_up5",
+     "on": "base_up",
+     "from": "-y"
+    },
+    {
+     "add": "pivot_up1",
+     "on": "carrier_up1",
+     "from": "+z",
+     "by": "screw"
+    },
+    {
+     "add": "pivot_up2",
+     "on": "carrier_up2",
+     "from": "+z",
+     "by": "screw"
+    },
+    {
+     "add": "pivot_up3",
+     "on": "carrier_up3",
+     "from": "+z",
+     "by": "screw"
+    },
+    {
+     "add": "pivot_up4",
+     "on": "carrier_up4",
+     "from": "+z",
+     "by": "screw"
+    },
+    {
+     "add": "pivot_up5",
+     "on": "carrier_up5",
+     "from": "+z",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Join the rows with the bars",
+   "note": "Countersinks face the wall. M3 × 10 mm countersunk screws from behind, nuts in front.\nCheck both diagonals match before you tighten.",
+   "moves": [
+    {
+     "add": "bars",
+     "on": "base_low",
+     "from": "+y"
+    },
+    {
+     "add": "bar_screws[0]",
+     "on": "bars[0]",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "bar_screws[1]",
+     "on": "bars[0]",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "bar_screws[2]",
+     "on": "bars[1]",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "bar_screws[3]",
+     "on": "bars[1]",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "bar_screws[4]",
+     "on": "bars[1]",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "bar_screws[5]",
+     "on": "bars[1]",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "bar_screws[6]",
+     "on": "bars[0]",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "bar_screws[7]",
+     "on": "bars[0]",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "bar_nuts[0]",
+     "on": "base_low",
+     "from": "-y",
+     "by": "screw"
+    },
+    {
+     "add": "bar_nuts[1]",
+     "on": "base_low",
+     "from": "-y",
+     "by": "screw"
+    },
+    {
+     "add": "bar_nuts[2]",
+     "on": "base_low",
+     "from": "-y",
+     "by": "screw"
+    },
+    {
+     "add": "bar_nuts[3]",
+     "on": "base_low",
+     "from": "-y",
+     "by": "screw"
+    },
+    {
+     "add": "bar_nuts[4]",
+     "on": "base_low",
+     "from": "-y",
+     "by": "screw"
+    },
+    {
+     "add": "bar_nuts[5]",
+     "on": "base_low",
+     "from": "-y",
+     "by": "screw"
+    },
+    {
+     "add": "bar_nuts[6]",
+     "on": "base_low",
+     "from": "-y",
+     "by": "screw"
+    },
+    {
+     "add": "bar_nuts[7]",
+     "on": "base_low",
+     "from": "-y",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Add the tray and boards",
+   "moves": [
+    {
+     "add": "tray",
+     "on": "bars[0]",
+     "from": "-y"
+    },
+    {
+     "add": "bar_screws[8]",
+     "on": "bars[0]",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "bar_screws[9]",
+     "on": "bars[0]",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "bar_screws[10]",
+     "on": "bars[0]",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "bar_screws[11]",
+     "on": "bars[0]",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "bar_nuts[8]",
+     "on": "tray",
+     "from": "-y",
+     "by": "screw"
+    },
+    {
+     "add": "bar_nuts[9]",
+     "on": "tray",
+     "from": "-y",
+     "by": "screw"
+    },
+    {
+     "add": "bar_nuts[10]",
+     "on": "tray",
+     "from": "-y",
+     "by": "screw"
+    },
+    {
+     "add": "bar_nuts[11]",
+     "on": "tray",
+     "from": "-y",
+     "by": "screw"
+    },
+    {
+     "add": "controller",
+     "on": "tray",
+     "from": "-y",
+     "glue": true
+    },
+    {
+     "add": "driver",
+     "on": "tray",
+     "from": "-y",
+     "glue": true
+    }
+   ],
+   "note": "Stick the boards down with foam tape."
+  },
+  {
+   "title": "Wire it and run it bare",
+   "note": "Motors to the driver, encoders and sensors to the controller, 12 V to the driver, 5 V from the converter to the controller.\nKeep wires flat and clear of the gears.\nRun both rows slowly for a full turn before any mirror goes on.",
+   "show": [
+    "driver",
+    "controller"
+   ]
+  },
+  {
+   "title": "Tape the mirror strips on",
+   "note": "Turn both rows to the same position first.\nTape on each carrier pad, then press the strip on. Center it on the pads and keep the gaps even.\nPeel the film last.",
+   "moves": [
+    {
+     "add": "tape_low1",
+     "on": "carrier_low1",
+     "from": "-y",
+     "glue": true
+    },
+    {
+     "add": "tape_low2",
+     "on": "carrier_low2",
+     "from": "-y",
+     "glue": true
+    },
+    {
+     "add": "tape_low3",
+     "on": "carrier_low3",
+     "from": "-y",
+     "glue": true
+    },
+    {
+     "add": "tape_low4",
+     "on": "carrier_low4",
+     "from": "-y",
+     "glue": true
+    },
+    {
+     "add": "tape_low5",
+     "on": "carrier_low5",
+     "from": "-y",
+     "glue": true
+    },
+    {
+     "add": "tape_up1",
+     "on": "carrier_up1",
+     "from": "-y",
+     "glue": true
+    },
+    {
+     "add": "tape_up2",
+     "on": "carrier_up2",
+     "from": "-y",
+     "glue": true
+    },
+    {
+     "add": "tape_up3",
+     "on": "carrier_up3",
+     "from": "-y",
+     "glue": true
+    },
+    {
+     "add": "tape_up4",
+     "on": "carrier_up4",
+     "from": "-y",
+     "glue": true
+    },
+    {
+     "add": "tape_up5",
+     "on": "carrier_up5",
+     "from": "-y",
+     "glue": true
+    },
+    {
+     "add": "strip_1",
+     "on": "tape_low1",
+     "from": "-y",
+     "glue": true
+    },
+    {
+     "add": "strip_2",
+     "on": "tape_low2",
+     "from": "-y",
+     "glue": true
+    },
+    {
+     "add": "strip_3",
+     "on": "tape_low3",
+     "from": "-y",
+     "glue": true
+    },
+    {
+     "add": "strip_4",
+     "on": "tape_low4",
+     "from": "-y",
+     "glue": true
+    },
+    {
+     "add": "strip_5",
+     "on": "tape_low5",
+     "from": "-y",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Hang it on two wall screws",
+   "note": "Screws 150 mm apart and level, in studs or plugs, heads 4 mm off the wall.\nUse the two outer keyholes of the upper row. Reach them between the strips.",
+   "moves": [
+    {
+     "on": "base_up",
+     "wall": "+y"
+    }
+   ]
+  }
+ ],
+ "flexible": [
+  "ties_low",
+  "tie_b_low",
+  "ties_up",
+  "tie_b_up"
+ ]
+}

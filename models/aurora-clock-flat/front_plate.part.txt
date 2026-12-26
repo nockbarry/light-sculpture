@@ -1,0 +1,16 @@
+partdown 3
+part "Movement front plate" {
+  material "5052 aluminium" (density: 2680 kg/m3)
+  color "#1b1c1f"
+  made by laser then coat
+  // z = 0 is its back. Same place marks as the chassis, relative to the camshaft pinion.
+  sketch plan on xy { plate = polygon([[-84 mm, -40 mm], [-81.0711 mm, -47.0711 mm], [-74 mm, -50 mm], [6 mm, -80 mm], [120 mm, -72 mm], [127.0711 mm, -69.0711 mm], [159.0711 mm, -23.0711 mm], [162 mm, -16 mm], [159.0711 mm, -8.9289 mm], [119.9505 mm, 34.1387 mm], [112.8794 mm, 37.0676 mm], [-58.9289 mm, 67 mm], [-73.0711 mm, 67 mm], [-76 mm, 64 mm]], corner: 4 mm) }
+  plate = extrude(plan, 3 mm)
+  arbor_seats = hole(plate.top, at: [[20 mm, 39.0485 mm], [66.792 mm, 23.8448 mm], [32.7339 mm, -8.4751 mm]], d: 8.02 mm)
+  disc_seats = hole(plate.top, at: [[112.8794 mm, 27.0676 mm], [62.4307 mm, -43.8663 mm]], d: 6.02 mm)
+  post_hole = hole(plate.top, at: [-23.6771 mm, 16.4 mm], d: 6.05 mm)
+  standoff_holes = hole(plate.top, at: [[-74 mm, -40 mm], [-66 mm, 64 mm], [6 mm, -70 mm], [120 mm, -62 mm], [152 mm, -16 mm]], d: 4.3 mm)
+  ring_holes = hole(plate.top, at: [[-23.6771 mm, 49.6 mm], [-52.4291 mm, -0.2 mm], [5.075 mm, -0.2 mm]], d: 2.3 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

@@ -1,0 +1,16 @@
+partdown 3
+part "Copper mirror" {
+  material "Acrylic mirror" (density: 1190 kg/m3)
+  color "#c9774a"
+  made by laser
+  or made by cnc_router, material "Aluminium composite" (density: 1500 kg/m3)
+  param reach = 64 mm in 50..100 mm "Reach from the spine"
+  param tip = 12.75 mm in 6..16 mm "Half width at the tip"
+  param root = 17.25 mm in 12..18 mm "Half width at the middle"
+  param waist = 14.8 mm in 12..15 mm "Half width beside the coupling"
+  // The notches at the middle clear the next sleeve's coupling ring where the spine bends most.
+  // Narrower toward the tips, because slats crowd together on the inside of a bend.
+  sketch plan on xy(0.5 mm) { outline = polygon([[13 mm, root], [reach, tip], [reach, -tip], [13 mm, -root], [-13 mm, -root], [-reach, -tip], [-reach, tip], [-13 mm, root], [-9.5 mm, root], [-7.5 mm, waist], [7.5 mm, waist], [9.5 mm, root]], corner: 1 mm) - rect(15 mm, 5 mm, center: [0, -waist - 2.5 mm]) }
+  sheet = extrude(plan, 1.5 mm)
+  frame back = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

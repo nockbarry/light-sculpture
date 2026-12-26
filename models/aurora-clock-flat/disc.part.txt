@@ -1,0 +1,12 @@
+partdown 3
+part "Brake disc" {
+  material "1050 aluminium" (density: 2710 kg/m3)
+  color "#2d2e32"
+  made by laser
+  or made by machine
+  // Plain aluminium. Magnets drag on it without touching. z = 0 is its top.
+  sketch plan on xy { disc = circle(d: 82 mm) - circle(d: 3.1 mm) - spin(circle(d: 2.2 mm, center: [8.5 mm, 0]), count: 3) }
+  disc = extrude(plan, 5 mm, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

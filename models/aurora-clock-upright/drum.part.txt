@@ -1,0 +1,39 @@
+partdown 3
+part "Cord drum" {
+  material "PETG"
+  color "#1b1c1f"
+  made by print(walls: 6, infill: 60)
+  // One layer of cord. The hub below carries the great wheel, and the room above holds the take-up spring.
+  sketch hub_plan on xy(6.35 mm) { hub = circle(r: 8 mm) }
+  hub = extrude(hub_plan, 7.3 mm)
+  sketch floor_plan on xy(13.5 mm) { flange = circle(r: 22.5 mm) }
+  flange = extrude(floor_plan, 2.5 mm)
+  sketch barrel_plan on xy(16 mm) { barrel = circle(r: 18.5 mm) }
+  barrel = extrude(barrel_plan, 20.5 mm)
+  sketch room_plan on barrel.top { room = circle(r: 13 mm) }
+  spring_room = cut(room_plan, depth: 20 mm)
+  sketch core_plan on xy(11 mm) { room = circle(r: 5.02 mm) }
+  bearing_seat = cut(core_plan, depth: 5 mm)
+  sketch core_room_plan on xy(16.85 mm) { room = circle(r: 6.4 mm) }
+  core_room = cut(core_room_plan, depth: 6 mm)
+  // The take-up spring's outer end hooks into this slit.
+  sketch slit_plan on barrel.top { slit = turn(rect(4 mm, 0.8 mm, center: [14 mm, 0]), 225 deg) }
+  slit = cut(slit_plan, depth: 10 mm)
+  bolt_holes = hole(barrel.top, at: [[15.5 mm, 0], [-15.5 mm, 0], [0, 15.5 mm], [0, -15.5 mm]], d: 3.3 mm)
+  sketch nuts_plan on xy(15.9 mm) { nuts = ngon(6, across: 5.7 mm, center: [0, 15.5 mm]) + ngon(6, across: 5.7 mm, center: [0, -15.5 mm]) }
+  nut_pockets = cut(nuts_plan, depth: 2.5 mm)
+  // Pegs for the ratchet springs.
+  sketch peg_plan on xy(10 mm) { pegs = circle(r: 1.2 mm, center: [4.6 mm, -12.6 mm]) + circle(r: 1.2 mm, center: [-4.6 mm, 12.6 mm]) }
+  pegs = extrude(peg_plan, 4 mm)
+  // A shallow groove lays the cord in one even layer.
+  groove = thread(barrel.sides, pitch: 1.75 mm, length: 19 mm, from: barrel.top, depth: 0.5 mm, angle: 100 deg)
+  // The cord goes in through this hole. Its knot sits behind a steel washer on the flat inside, clear of the spring.
+  frame cord_side = place(origin: [14.1421 mm, 14.1421 mm, 17.7 mm], z: [0.7071, 0.7071, 0], x: [0, 0, 1])
+  cord_hole = hole(cord_side, at: [0, 0], d: 2 mm, depth: 9 mm)
+  sketch flat_plan on xy(25.6 mm) { flat = turn(rect(3 mm, 8 mm, center: [12.4 mm, 0]), 45 deg) }
+  washer_flat = cut(flat_plan, depth: 9 mm)
+  frame washer_seat = place(origin: [9.8288 mm, 9.8288 mm, 20.1 mm], z: [-0.7071, -0.7071, 0], x: [0, 0, 1])
+  frame print_bed = place(barrel.top, at: [0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

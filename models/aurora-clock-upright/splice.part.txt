@@ -1,0 +1,12 @@
+partdown 3
+part "Splice plate" {
+  material "PETG"
+  color "#1b1c1f"
+  made by print(walls: 3, infill: 25)
+  // Bridges the joint behind the mirror. The slot leaves room for the slat's bearing.
+  sketch plan on xy(2 mm) { plate = rect(24 mm, 31 mm, center: [0, -0.5 mm]) - rect(10 mm, 16.8 mm, center: [0, -7.6 mm]) }
+  plate = extrude(plan, 2.8 mm)
+  frame print_bed = place(plate.bottom, at: [0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

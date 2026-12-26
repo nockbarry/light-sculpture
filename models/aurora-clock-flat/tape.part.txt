@@ -1,0 +1,13 @@
+partdown 3
+part "Mirror tape" {
+  material "Acrylic foam tape" (density: 700 kg/m3)
+  color "#2a2b2e"
+  bought
+  designation "Double-sided acrylic foam tape, 0.5 mm thick, 24 mm wide, {length:mm} mm piece"
+  param from_y = -103.8 mm in -110..110 mm "Start"
+  param length = 13.8 mm in 5..40 mm "Length"
+  sketch plan on xy(4.3 mm) { pad = rect(24 mm, length, center: [0, from_y + length / 2]) }
+  pad = extrude(plan, 0.5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

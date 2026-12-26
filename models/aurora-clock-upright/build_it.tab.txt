@@ -1,0 +1,3486 @@
+{
+ "title": "Build it",
+ "about": "Print, buy, test three slats, then make the rest",
+ "show": "build",
+ "format": "4.159",
+ "buy": [
+  {
+   "name": "PETG filament, black, 1 kg",
+   "parts": [
+    "base.part"
+   ],
+   "note": "About 1.9 kg, with a little spare. Not PLA: it creeps under load",
+   "count": 2
+  },
+  {
+   "name": "PETG filament, silk gold or brass, 1 kg",
+   "parts": [
+    "slat_tip.part"
+   ],
+   "note": "About 0.5 kg, for the slat tips. Their backs warm the wall",
+   "count": 1
+  },
+  {
+   "name": "Mirrored polystyrene or acrylic sheet, 1 mm, 600 × 300 mm",
+   "size": [
+    "600 mm",
+    "300 mm",
+    "1 mm"
+   ],
+   "kerf": 0,
+   "spare": 1,
+   "pieces": [
+    "mirror.part"
+   ],
+   "note": "Sheets must be at least 540 mm long, so A3 is too short. Cutting down a bigger sheet is fine. Polystyrene scores most easily. Or have all 26 laser cut from the files",
+   "step": {
+    "mark": false,
+    "title": "Cut the mirror into strips",
+    "note": "Wear eye protection. Leave the film on. Score the back along a steel ruler six to eight times, then snap it over the table's edge.\nCut each strip a few millimetres long. Its real outline comes next.",
+    "do": {
+     "tool": "utility_knife",
+     "on": "rips"
+    }
+   }
+  },
+  {
+   "name": "Solvent-free double-sided film tape, 0.2 mm thick, 30 mm wide, 25 m roll",
+   "parts": [
+    "tape.part"
+   ],
+   "count": 1
+  },
+  {
+   "name": "Superglue, and two-part epoxy"
+  },
+  {
+   "name": "Medium threadlocker"
+  },
+  {
+   "name": "Brake cleaner",
+   "note": "Often highly flammable. Use it outdoors, with gloves, away from flames, sparks and a running printer"
+  },
+  {
+   "name": "Thin clock oil, and PTFE grease"
+  },
+  {
+   "name": "Fine sandpaper, 240 and 400",
+   "note": "For the tests"
+  },
+  {
+   "name": "Wall plugs to suit your wall",
+   "note": "Each of the two over the movement must hold 60 kg by itself"
+  },
+  {
+   "name": "25 kg of sand, strong bags and a thick pad",
+   "note": "For the tests"
+  }
+ ],
+ "tools": [
+  "3D printer with a 260 mm round bed",
+  "Hex keys 1.5, 2, 2.5 and 3 mm",
+  "8 mm nut driver, or a socket and a spanner",
+  "Utility knife and steel ruler",
+  "Scissors",
+  "Small file",
+  "Household drill and a screwdriver, for the wall",
+  "Luggage scale",
+  "Level"
+ ],
+ "inputs": [],
+ "before": [
+  {
+   "title": "Print a test set first",
+   "note": "PETG, 0.2 mm layers, every part on the side shown. Walls and infill are set in the file. Only the drum and the small camshaft gear need supports.\nThe page packs a square 260 mm bed. Yours is round, so let your slicer rearrange each plate.\nBuy one pack of ball studs first. They need an M3 thread, with the ball's middle 5 mm above the shoulder.\nPrint one slat, one six-slat holder, two cam halves, two spacers and one pawl first.\nA 3 mm pin should push in by thumb, a bearing should click into its ring, and a spacer should slide into a cam without wobble. Set your printer's hole size until they do."
+  },
+  {
+   "title": "Bench test three slats",
+   "note": "Build slats 12, 13 and 14 with their six cam halves, on the uncut rod and one slat holder top and bottom.\nWind thread round a 50 mm drum on the rod and hang coins on it. A 5 g coin pulls 1.2 N·mm.\nFind the least that turns it from rest at twelve places round.\nPass: 0.5 N·mm (2 g) or less everywhere. Over 1 N·mm (4 g), stop and find out why."
+  },
+  {
+   "title": "Test the brakes and gears",
+   "note": "Clamp the closed movement to a shelf, without rails. Hang a 4.5 kg bag of sand on the cord.\nPass: steady, silent, and one turn of the camshaft gear takes longer than 80 seconds.\nThen lift one governor wheel out and try again. It must stay slow, about twice as fast."
+  },
+  {
+   "title": "Test the ratchet",
+   "note": "With the movement closed, hang 10 kg of sand on the cord, low over the pad. It will slowly run down.\nKeep it hanging for a day, lifting it again whenever it nears the pad. Then lift it 100 mm and let the ratchet take it, fifty times.\nPass: it never slips. Open the movement and look at every gear tooth: nothing is cracked, bent or loose.\nNever hang more than 10 kg on the gears. 25 kg could crack them."
+  },
+  {
+   "title": "Drop test the catch",
+   "note": "Use a 5 kg bag of sand, 200 mm over a soft pad, never the brass.\nBuild only the drum, its bolt and the front plate on the base, with no other gears. Nothing then holds the drum but the catch. Let the bag go.\nPass: it stops within 50 mm, ten times running, with no cracks or bent bolts. Lowered slowly by hand, it must not catch.\nIf it catches too soon, use the farther peg. If it's late or fails, change the springs or pawls before the brass goes up."
+  }
+ ],
+ "making": [
+  {
+   "parts": [
+    "mirror.part"
+   ],
+   "inputs": [
+    "method = Cut"
+   ],
+   "steps": [
+    {
+     "title": "Trim each mirror to its backing",
+     "note": "Lay the glued backing on the back of its strip, edges level, and draw round it.\nScore the slanted ends along the ruler, held against the backing's edge, and snap.\nRound every edge and corner with a file, then sandpaper.",
+     "do": [
+      {
+       "tool": "pencil",
+       "on": "outline"
+      },
+      {
+       "tool": "utility_knife",
+       "on": "sheet.top"
+      },
+      {
+       "tool": "sandpaper",
+       "on": "outline"
+      }
+     ]
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "title": "Glue the 26 backings",
+   "note": "Write each slat's number on its parts as they leave the printer. 1 is at the left, seen from the front.\nLay a middle and its two gold tips face down on glass or a flat table, edges against a steel ruler.\nGlue a splice plate over each joint. Its slot points to the middle. Weigh them down until they set.",
+   "moves": [
+    {
+     "on": "s1"
+    },
+    {
+     "add": [
+      "splice_1t",
+      "splice_1b"
+     ],
+     "on": "s1",
+     "from": [
+      0.3146,
+      0.9492,
+      0
+     ],
+     "glue": true
+    },
+    {
+     "add": "tip_1t",
+     "on": "s1",
+     "from": "+z",
+     "glue": true
+    },
+    {
+     "add": "tip_1b",
+     "on": "s1",
+     "from": "-z",
+     "glue": true
+    },
+    {
+     "on": "s2"
+    },
+    {
+     "add": [
+      "tip_2t",
+      "tip_2b",
+      "splice_2t",
+      "splice_2b"
+     ],
+     "on": "s2",
+     "from": [
+      0.3869,
+      0.9221,
+      0
+     ],
+     "glue": true
+    },
+    {
+     "on": "s3"
+    },
+    {
+     "add": [
+      "tip_3t",
+      "tip_3b",
+      "splice_3t",
+      "splice_3b"
+     ],
+     "on": "s3",
+     "from": [
+      0.4062,
+      0.9138,
+      0
+     ],
+     "glue": true
+    },
+    {
+     "on": "s4"
+    },
+    {
+     "add": [
+      "tip_4t",
+      "tip_4b",
+      "splice_4t",
+      "splice_4b"
+     ],
+     "on": "s4",
+     "from": [
+      0.3655,
+      0.9308,
+      0
+     ],
+     "glue": true
+    },
+    {
+     "on": "s5"
+    },
+    {
+     "add": [
+      "tip_5t",
+      "tip_5b",
+      "splice_5t",
+      "splice_5b"
+     ],
+     "on": "s5",
+     "from": [
+      0.2787,
+      0.9604,
+      0
+     ],
+     "glue": true
+    },
+    {
+     "on": "s6"
+    },
+    {
+     "add": [
+      "tip_6t",
+      "tip_6b",
+      "splice_6t",
+      "splice_6b"
+     ],
+     "on": "s6",
+     "from": [
+      0.1656,
+      0.9862,
+      0
+     ],
+     "glue": true
+    },
+    {
+     "on": "s7"
+    },
+    {
+     "add": [
+      "tip_7t",
+      "tip_7b",
+      "splice_7t",
+      "splice_7b"
+     ],
+     "on": "s7",
+     "from": [
+      0.0405,
+      0.9992,
+      0
+     ],
+     "glue": true
+    },
+    {
+     "on": "s8"
+    },
+    {
+     "add": [
+      "tip_8t",
+      "tip_8b",
+      "splice_8t",
+      "splice_8b"
+     ],
+     "on": "s8",
+     "from": [
+      -0.0871,
+      0.9962,
+      0
+     ],
+     "glue": true
+    },
+    {
+     "on": "s9"
+    },
+    {
+     "add": [
+      "tip_9t",
+      "tip_9b",
+      "splice_9t",
+      "splice_9b"
+     ],
+     "on": "s9",
+     "from": [
+      -0.2091,
+      0.9779,
+      0
+     ],
+     "glue": true
+    },
+    {
+     "on": "s10"
+    },
+    {
+     "add": [
+      "tip_10t",
+      "tip_10b",
+      "splice_10t",
+      "splice_10b"
+     ],
+     "on": "s10",
+     "from": [
+      -0.3146,
+      0.9492,
+      0
+     ],
+     "glue": true
+    },
+    {
+     "on": "s11"
+    },
+    {
+     "add": [
+      "tip_11t",
+      "tip_11b",
+      "splice_11t",
+      "splice_11b"
+     ],
+     "on": "s11",
+     "from": [
+      -0.3869,
+      0.9221,
+      0
+     ],
+     "glue": true
+    },
+    {
+     "on": "s12"
+    },
+    {
+     "add": [
+      "tip_12t",
+      "tip_12b",
+      "splice_12t",
+      "splice_12b"
+     ],
+     "on": "s12",
+     "from": [
+      -0.4062,
+      0.9138,
+      0
+     ],
+     "glue": true
+    },
+    {
+     "on": "s13"
+    },
+    {
+     "add": [
+      "tip_13t",
+      "tip_13b",
+      "splice_13t",
+      "splice_13b"
+     ],
+     "on": "s13",
+     "from": [
+      -0.3655,
+      0.9308,
+      0
+     ],
+     "glue": true
+    },
+    {
+     "on": "s14"
+    },
+    {
+     "add": [
+      "tip_14t",
+      "tip_14b",
+      "splice_14t",
+      "splice_14b"
+     ],
+     "on": "s14",
+     "from": [
+      -0.2787,
+      0.9604,
+      0
+     ],
+     "glue": true
+    },
+    {
+     "on": "s15"
+    },
+    {
+     "add": [
+      "tip_15t",
+      "tip_15b",
+      "splice_15t",
+      "splice_15b"
+     ],
+     "on": "s15",
+     "from": [
+      -0.1656,
+      0.9862,
+      0
+     ],
+     "glue": true
+    },
+    {
+     "on": "s16"
+    },
+    {
+     "add": [
+      "tip_16t",
+      "tip_16b",
+      "splice_16t",
+      "splice_16b"
+     ],
+     "on": "s16",
+     "from": [
+      -0.0405,
+      0.9992,
+      0
+     ],
+     "glue": true
+    },
+    {
+     "on": "s17"
+    },
+    {
+     "add": [
+      "tip_17t",
+      "tip_17b",
+      "splice_17t",
+      "splice_17b"
+     ],
+     "on": "s17",
+     "from": [
+      0.0871,
+      0.9962,
+      0
+     ],
+     "glue": true
+    },
+    {
+     "on": "s18"
+    },
+    {
+     "add": [
+      "tip_18t",
+      "tip_18b",
+      "splice_18t",
+      "splice_18b"
+     ],
+     "on": "s18",
+     "from": [
+      0.2091,
+      0.9779,
+      0
+     ],
+     "glue": true
+    },
+    {
+     "on": "s19"
+    },
+    {
+     "add": [
+      "tip_19t",
+      "tip_19b",
+      "splice_19t",
+      "splice_19b"
+     ],
+     "on": "s19",
+     "from": [
+      0.3146,
+      0.9492,
+      0
+     ],
+     "glue": true
+    },
+    {
+     "on": "s20"
+    },
+    {
+     "add": [
+      "tip_20t",
+      "tip_20b",
+      "splice_20t",
+      "splice_20b"
+     ],
+     "on": "s20",
+     "from": [
+      0.3869,
+      0.9221,
+      0
+     ],
+     "glue": true
+    },
+    {
+     "on": "s21"
+    },
+    {
+     "add": [
+      "tip_21t",
+      "tip_21b",
+      "splice_21t",
+      "splice_21b"
+     ],
+     "on": "s21",
+     "from": [
+      0.4062,
+      0.9138,
+      0
+     ],
+     "glue": true
+    },
+    {
+     "on": "s22"
+    },
+    {
+     "add": [
+      "tip_22t",
+      "tip_22b",
+      "splice_22t",
+      "splice_22b"
+     ],
+     "on": "s22",
+     "from": [
+      0.3655,
+      0.9308,
+      0
+     ],
+     "glue": true
+    },
+    {
+     "on": "s23"
+    },
+    {
+     "add": [
+      "tip_23t",
+      "tip_23b",
+      "splice_23t",
+      "splice_23b"
+     ],
+     "on": "s23",
+     "from": [
+      0.2787,
+      0.9604,
+      0
+     ],
+     "glue": true
+    },
+    {
+     "on": "s24"
+    },
+    {
+     "add": [
+      "tip_24t",
+      "tip_24b",
+      "splice_24t",
+      "splice_24b"
+     ],
+     "on": "s24",
+     "from": [
+      0.1656,
+      0.9862,
+      0
+     ],
+     "glue": true
+    },
+    {
+     "on": "s25"
+    },
+    {
+     "add": [
+      "tip_25t",
+      "tip_25b",
+      "splice_25t",
+      "splice_25b"
+     ],
+     "on": "s25",
+     "from": [
+      0.0405,
+      0.9992,
+      0
+     ],
+     "glue": true
+    },
+    {
+     "on": "s26"
+    },
+    {
+     "add": [
+      "tip_26t",
+      "tip_26b",
+      "splice_26t",
+      "splice_26b"
+     ],
+     "on": "s26",
+     "from": [
+      -0.0871,
+      0.9962,
+      0
+     ],
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Finish the 26 slats",
+   "note": "Push a 3 mm pin into each end with a drop of glue. 3 mm must stick out, with no glue on it. Slip a bearing onto each, flange toward the slat.\nScrew a ball stud into the lever until its shoulder touches.\nStick tape down the front, press the mirror on in one go, and rub it down.\nThe mirror has no joint, though the backing has two. Round its edges with fine sandpaper. They sit at face height.",
+   "moves": [
+    {
+     "add": [
+      "pin_1t",
+      "bearing_1t"
+     ],
+     "on": "s1",
+     "from": "+z",
+     "by": "press"
+    },
+    {
+     "add": [
+      "pin_1b",
+      "bearing_1b"
+     ],
+     "on": "s1",
+     "from": "-z",
+     "by": "press"
+    },
+    {
+     "add": "ball_1",
+     "on": "s1",
+     "from": [
+      0.3146,
+      0.9492,
+      0
+     ],
+     "by": "screw"
+    },
+    {
+     "add": [
+      "tape_1",
+      "mirror_1"
+     ],
+     "on": "s1",
+     "from": [
+      -0.3146,
+      -0.9492,
+      0
+     ],
+     "glue": true
+    },
+    {
+     "add": [
+      "pin_2t",
+      "bearing_2t"
+     ],
+     "on": "s2",
+     "from": "+z",
+     "by": "press"
+    },
+    {
+     "add": [
+      "pin_2b",
+      "bearing_2b"
+     ],
+     "on": "s2",
+     "from": "-z",
+     "by": "press"
+    },
+    {
+     "add": "ball_2",
+     "on": "s2",
+     "from": [
+      0.3869,
+      0.9221,
+      0
+     ],
+     "by": "screw"
+    },
+    {
+     "add": [
+      "tape_2",
+      "mirror_2"
+     ],
+     "on": "s2",
+     "from": [
+      -0.3869,
+      -0.9221,
+      0
+     ],
+     "glue": true
+    },
+    {
+     "add": [
+      "pin_3t",
+      "bearing_3t"
+     ],
+     "on": "s3",
+     "from": "+z",
+     "by": "press"
+    },
+    {
+     "add": [
+      "pin_3b",
+      "bearing_3b"
+     ],
+     "on": "s3",
+     "from": "-z",
+     "by": "press"
+    },
+    {
+     "add": "ball_3",
+     "on": "s3",
+     "from": [
+      0.4062,
+      0.9138,
+      0
+     ],
+     "by": "screw"
+    },
+    {
+     "add": [
+      "tape_3",
+      "mirror_3"
+     ],
+     "on": "s3",
+     "from": [
+      -0.4062,
+      -0.9138,
+      0
+     ],
+     "glue": true
+    },
+    {
+     "add": [
+      "pin_4t",
+      "bearing_4t"
+     ],
+     "on": "s4",
+     "from": "+z",
+     "by": "press"
+    },
+    {
+     "add": [
+      "pin_4b",
+      "bearing_4b"
+     ],
+     "on": "s4",
+     "from": "-z",
+     "by": "press"
+    },
+    {
+     "add": "ball_4",
+     "on": "s4",
+     "from": [
+      0.3655,
+      0.9308,
+      0
+     ],
+     "by": "screw"
+    },
+    {
+     "add": [
+      "tape_4",
+      "mirror_4"
+     ],
+     "on": "s4",
+     "from": [
+      -0.3655,
+      -0.9308,
+      0
+     ],
+     "glue": true
+    },
+    {
+     "add": [
+      "pin_5t",
+      "bearing_5t"
+     ],
+     "on": "s5",
+     "from": "+z",
+     "by": "press"
+    },
+    {
+     "add": [
+      "pin_5b",
+      "bearing_5b"
+     ],
+     "on": "s5",
+     "from": "-z",
+     "by": "press"
+    },
+    {
+     "add": "ball_5",
+     "on": "s5",
+     "from": [
+      0.2787,
+      0.9604,
+      0
+     ],
+     "by": "screw"
+    },
+    {
+     "add": [
+      "tape_5",
+      "mirror_5"
+     ],
+     "on": "s5",
+     "from": [
+      -0.2787,
+      -0.9604,
+      0
+     ],
+     "glue": true
+    },
+    {
+     "add": [
+      "pin_6t",
+      "bearing_6t"
+     ],
+     "on": "s6",
+     "from": "+z",
+     "by": "press"
+    },
+    {
+     "add": [
+      "pin_6b",
+      "bearing_6b"
+     ],
+     "on": "s6",
+     "from": "-z",
+     "by": "press"
+    },
+    {
+     "add": "ball_6",
+     "on": "s6",
+     "from": [
+      0.1656,
+      0.9862,
+      0
+     ],
+     "by": "screw"
+    },
+    {
+     "add": [
+      "tape_6",
+      "mirror_6"
+     ],
+     "on": "s6",
+     "from": [
+      -0.1656,
+      -0.9862,
+      0
+     ],
+     "glue": true
+    },
+    {
+     "add": [
+      "pin_7t",
+      "bearing_7t"
+     ],
+     "on": "s7",
+     "from": "+z",
+     "by": "press"
+    },
+    {
+     "add": [
+      "pin_7b",
+      "bearing_7b"
+     ],
+     "on": "s7",
+     "from": "-z",
+     "by": "press"
+    },
+    {
+     "add": "ball_7",
+     "on": "s7",
+     "from": [
+      0.0405,
+      0.9992,
+      0
+     ],
+     "by": "screw"
+    },
+    {
+     "add": [
+      "tape_7",
+      "mirror_7"
+     ],
+     "on": "s7",
+     "from": [
+      -0.0405,
+      -0.9992,
+      0
+     ],
+     "glue": true
+    },
+    {
+     "add": [
+      "pin_8t",
+      "bearing_8t"
+     ],
+     "on": "s8",
+     "from": "+z",
+     "by": "press"
+    },
+    {
+     "add": [
+      "pin_8b",
+      "bearing_8b"
+     ],
+     "on": "s8",
+     "from": "-z",
+     "by": "press"
+    },
+    {
+     "add": "ball_8",
+     "on": "s8",
+     "from": [
+      -0.0871,
+      0.9962,
+      0
+     ],
+     "by": "screw"
+    },
+    {
+     "add": [
+      "tape_8",
+      "mirror_8"
+     ],
+     "on": "s8",
+     "from": [
+      0.0871,
+      -0.9962,
+      0
+     ],
+     "glue": true
+    },
+    {
+     "add": [
+      "pin_9t",
+      "bearing_9t"
+     ],
+     "on": "s9",
+     "from": "+z",
+     "by": "press"
+    },
+    {
+     "add": [
+      "pin_9b",
+      "bearing_9b"
+     ],
+     "on": "s9",
+     "from": "-z",
+     "by": "press"
+    },
+    {
+     "add": "ball_9",
+     "on": "s9",
+     "from": [
+      -0.2091,
+      0.9779,
+      0
+     ],
+     "by": "screw"
+    },
+    {
+     "add": [
+      "tape_9",
+      "mirror_9"
+     ],
+     "on": "s9",
+     "from": [
+      0.2091,
+      -0.9779,
+      0
+     ],
+     "glue": true
+    },
+    {
+     "add": [
+      "pin_10t",
+      "bearing_10t"
+     ],
+     "on": "s10",
+     "from": "+z",
+     "by": "press"
+    },
+    {
+     "add": [
+      "pin_10b",
+      "bearing_10b"
+     ],
+     "on": "s10",
+     "from": "-z",
+     "by": "press"
+    },
+    {
+     "add": "ball_10",
+     "on": "s10",
+     "from": [
+      -0.3146,
+      0.9492,
+      0
+     ],
+     "by": "screw"
+    },
+    {
+     "add": [
+      "tape_10",
+      "mirror_10"
+     ],
+     "on": "s10",
+     "from": [
+      0.3146,
+      -0.9492,
+      0
+     ],
+     "glue": true
+    },
+    {
+     "add": [
+      "pin_11t",
+      "bearing_11t"
+     ],
+     "on": "s11",
+     "from": "+z",
+     "by": "press"
+    },
+    {
+     "add": [
+      "pin_11b",
+      "bearing_11b"
+     ],
+     "on": "s11",
+     "from": "-z",
+     "by": "press"
+    },
+    {
+     "add": "ball_11",
+     "on": "s11",
+     "from": [
+      -0.3869,
+      0.9221,
+      0
+     ],
+     "by": "screw"
+    },
+    {
+     "add": [
+      "tape_11",
+      "mirror_11"
+     ],
+     "on": "s11",
+     "from": [
+      0.3869,
+      -0.9221,
+      0
+     ],
+     "glue": true
+    },
+    {
+     "add": [
+      "pin_12t",
+      "bearing_12t"
+     ],
+     "on": "s12",
+     "from": "+z",
+     "by": "press"
+    },
+    {
+     "add": [
+      "pin_12b",
+      "bearing_12b"
+     ],
+     "on": "s12",
+     "from": "-z",
+     "by": "press"
+    },
+    {
+     "add": "ball_12",
+     "on": "s12",
+     "from": [
+      -0.4062,
+      0.9138,
+      0
+     ],
+     "by": "screw"
+    },
+    {
+     "add": [
+      "tape_12",
+      "mirror_12"
+     ],
+     "on": "s12",
+     "from": [
+      0.4062,
+      -0.9138,
+      0
+     ],
+     "glue": true
+    },
+    {
+     "add": [
+      "pin_13t",
+      "bearing_13t"
+     ],
+     "on": "s13",
+     "from": "+z",
+     "by": "press"
+    },
+    {
+     "add": [
+      "pin_13b",
+      "bearing_13b"
+     ],
+     "on": "s13",
+     "from": "-z",
+     "by": "press"
+    },
+    {
+     "add": "ball_13",
+     "on": "s13",
+     "from": [
+      -0.3655,
+      0.9308,
+      0
+     ],
+     "by": "screw"
+    },
+    {
+     "add": [
+      "tape_13",
+      "mirror_13"
+     ],
+     "on": "s13",
+     "from": [
+      0.3655,
+      -0.9308,
+      0
+     ],
+     "glue": true
+    },
+    {
+     "add": [
+      "pin_14t",
+      "bearing_14t"
+     ],
+     "on": "s14",
+     "from": "+z",
+     "by": "press"
+    },
+    {
+     "add": [
+      "pin_14b",
+      "bearing_14b"
+     ],
+     "on": "s14",
+     "from": "-z",
+     "by": "press"
+    },
+    {
+     "add": "ball_14",
+     "on": "s14",
+     "from": [
+      -0.2787,
+      0.9604,
+      0
+     ],
+     "by": "screw"
+    },
+    {
+     "add": [
+      "tape_14",
+      "mirror_14"
+     ],
+     "on": "s14",
+     "from": [
+      0.2787,
+      -0.9604,
+      0
+     ],
+     "glue": true
+    },
+    {
+     "add": [
+      "pin_15t",
+      "bearing_15t"
+     ],
+     "on": "s15",
+     "from": "+z",
+     "by": "press"
+    },
+    {
+     "add": [
+      "pin_15b",
+      "bearing_15b"
+     ],
+     "on": "s15",
+     "from": "-z",
+     "by": "press"
+    },
+    {
+     "add": "ball_15",
+     "on": "s15",
+     "from": [
+      -0.1656,
+      0.9862,
+      0
+     ],
+     "by": "screw"
+    },
+    {
+     "add": [
+      "tape_15",
+      "mirror_15"
+     ],
+     "on": "s15",
+     "from": [
+      0.1656,
+      -0.9862,
+      0
+     ],
+     "glue": true
+    },
+    {
+     "add": [
+      "pin_16t",
+      "bearing_16t"
+     ],
+     "on": "s16",
+     "from": "+z",
+     "by": "press"
+    },
+    {
+     "add": [
+      "pin_16b",
+      "bearing_16b"
+     ],
+     "on": "s16",
+     "from": "-z",
+     "by": "press"
+    },
+    {
+     "add": "ball_16",
+     "on": "s16",
+     "from": [
+      -0.0405,
+      0.9992,
+      0
+     ],
+     "by": "screw"
+    },
+    {
+     "add": [
+      "tape_16",
+      "mirror_16"
+     ],
+     "on": "s16",
+     "from": [
+      0.0405,
+      -0.9992,
+      0
+     ],
+     "glue": true
+    },
+    {
+     "add": [
+      "pin_17t",
+      "bearing_17t"
+     ],
+     "on": "s17",
+     "from": "+z",
+     "by": "press"
+    },
+    {
+     "add": [
+      "pin_17b",
+      "bearing_17b"
+     ],
+     "on": "s17",
+     "from": "-z",
+     "by": "press"
+    },
+    {
+     "add": "ball_17",
+     "on": "s17",
+     "from": [
+      0.0871,
+      0.9962,
+      0
+     ],
+     "by": "screw"
+    },
+    {
+     "add": [
+      "tape_17",
+      "mirror_17"
+     ],
+     "on": "s17",
+     "from": [
+      -0.0871,
+      -0.9962,
+      0
+     ],
+     "glue": true
+    },
+    {
+     "add": [
+      "pin_18t",
+      "bearing_18t"
+     ],
+     "on": "s18",
+     "from": "+z",
+     "by": "press"
+    },
+    {
+     "add": [
+      "pin_18b",
+      "bearing_18b"
+     ],
+     "on": "s18",
+     "from": "-z",
+     "by": "press"
+    },
+    {
+     "add": "ball_18",
+     "on": "s18",
+     "from": [
+      0.2091,
+      0.9779,
+      0
+     ],
+     "by": "screw"
+    },
+    {
+     "add": [
+      "tape_18",
+      "mirror_18"
+     ],
+     "on": "s18",
+     "from": [
+      -0.2091,
+      -0.9779,
+      0
+     ],
+     "glue": true
+    },
+    {
+     "add": [
+      "pin_19t",
+      "bearing_19t"
+     ],
+     "on": "s19",
+     "from": "+z",
+     "by": "press"
+    },
+    {
+     "add": [
+      "pin_19b",
+      "bearing_19b"
+     ],
+     "on": "s19",
+     "from": "-z",
+     "by": "press"
+    },
+    {
+     "add": "ball_19",
+     "on": "s19",
+     "from": [
+      0.3146,
+      0.9492,
+      0
+     ],
+     "by": "screw"
+    },
+    {
+     "add": [
+      "tape_19",
+      "mirror_19"
+     ],
+     "on": "s19",
+     "from": [
+      -0.3146,
+      -0.9492,
+      0
+     ],
+     "glue": true
+    },
+    {
+     "add": [
+      "pin_20t",
+      "bearing_20t"
+     ],
+     "on": "s20",
+     "from": "+z",
+     "by": "press"
+    },
+    {
+     "add": [
+      "pin_20b",
+      "bearing_20b"
+     ],
+     "on": "s20",
+     "from": "-z",
+     "by": "press"
+    },
+    {
+     "add": "ball_20",
+     "on": "s20",
+     "from": [
+      0.3869,
+      0.9221,
+      0
+     ],
+     "by": "screw"
+    },
+    {
+     "add": [
+      "tape_20",
+      "mirror_20"
+     ],
+     "on": "s20",
+     "from": [
+      -0.3869,
+      -0.9221,
+      0
+     ],
+     "glue": true
+    },
+    {
+     "add": [
+      "pin_21t",
+      "bearing_21t"
+     ],
+     "on": "s21",
+     "from": "+z",
+     "by": "press"
+    },
+    {
+     "add": [
+      "pin_21b",
+      "bearing_21b"
+     ],
+     "on": "s21",
+     "from": "-z",
+     "by": "press"
+    },
+    {
+     "add": "ball_21",
+     "on": "s21",
+     "from": [
+      0.4062,
+      0.9138,
+      0
+     ],
+     "by": "screw"
+    },
+    {
+     "add": [
+      "tape_21",
+      "mirror_21"
+     ],
+     "on": "s21",
+     "from": [
+      -0.4062,
+      -0.9138,
+      0
+     ],
+     "glue": true
+    },
+    {
+     "add": [
+      "pin_22t",
+      "bearing_22t"
+     ],
+     "on": "s22",
+     "from": "+z",
+     "by": "press"
+    },
+    {
+     "add": [
+      "pin_22b",
+      "bearing_22b"
+     ],
+     "on": "s22",
+     "from": "-z",
+     "by": "press"
+    },
+    {
+     "add": "ball_22",
+     "on": "s22",
+     "from": [
+      0.3655,
+      0.9308,
+      0
+     ],
+     "by": "screw"
+    },
+    {
+     "add": [
+      "tape_22",
+      "mirror_22"
+     ],
+     "on": "s22",
+     "from": [
+      -0.3655,
+      -0.9308,
+      0
+     ],
+     "glue": true
+    },
+    {
+     "add": [
+      "pin_23t",
+      "bearing_23t"
+     ],
+     "on": "s23",
+     "from": "+z",
+     "by": "press"
+    },
+    {
+     "add": [
+      "pin_23b",
+      "bearing_23b"
+     ],
+     "on": "s23",
+     "from": "-z",
+     "by": "press"
+    },
+    {
+     "add": "ball_23",
+     "on": "s23",
+     "from": [
+      0.2787,
+      0.9604,
+      0
+     ],
+     "by": "screw"
+    },
+    {
+     "add": [
+      "tape_23",
+      "mirror_23"
+     ],
+     "on": "s23",
+     "from": [
+      -0.2787,
+      -0.9604,
+      0
+     ],
+     "glue": true
+    },
+    {
+     "add": [
+      "pin_24t",
+      "bearing_24t"
+     ],
+     "on": "s24",
+     "from": "+z",
+     "by": "press"
+    },
+    {
+     "add": [
+      "pin_24b",
+      "bearing_24b"
+     ],
+     "on": "s24",
+     "from": "-z",
+     "by": "press"
+    },
+    {
+     "add": "ball_24",
+     "on": "s24",
+     "from": [
+      0.1656,
+      0.9862,
+      0
+     ],
+     "by": "screw"
+    },
+    {
+     "add": [
+      "tape_24",
+      "mirror_24"
+     ],
+     "on": "s24",
+     "from": [
+      -0.1656,
+      -0.9862,
+      0
+     ],
+     "glue": true
+    },
+    {
+     "add": [
+      "pin_25t",
+      "bearing_25t"
+     ],
+     "on": "s25",
+     "from": "+z",
+     "by": "press"
+    },
+    {
+     "add": [
+      "pin_25b",
+      "bearing_25b"
+     ],
+     "on": "s25",
+     "from": "-z",
+     "by": "press"
+    },
+    {
+     "add": "ball_25",
+     "on": "s25",
+     "from": [
+      0.0405,
+      0.9992,
+      0
+     ],
+     "by": "screw"
+    },
+    {
+     "add": [
+      "tape_25",
+      "mirror_25"
+     ],
+     "on": "s25",
+     "from": [
+      -0.0405,
+      -0.9992,
+      0
+     ],
+     "glue": true
+    },
+    {
+     "add": [
+      "pin_26t",
+      "bearing_26t"
+     ],
+     "on": "s26",
+     "from": "+z",
+     "by": "press"
+    },
+    {
+     "add": [
+      "pin_26b",
+      "bearing_26b"
+     ],
+     "on": "s26",
+     "from": "-z",
+     "by": "press"
+    },
+    {
+     "add": "ball_26",
+     "on": "s26",
+     "from": [
+      -0.0871,
+      0.9962,
+      0
+     ],
+     "by": "screw"
+    },
+    {
+     "add": [
+      "tape_26",
+      "mirror_26"
+     ],
+     "on": "s26",
+     "from": [
+      0.0871,
+      -0.9962,
+      0
+     ],
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Dress the two rails",
+   "note": "Don't cut the rails. Drop T-nuts in from the front.\nThe outer slat holders end flush with the rail's ends. The short one goes in the middle. Leave 18 mm between holders.\nPosts stand on the edge that faces the other rail.\nA wall foot goes behind each end, 16 mm in.",
+   "moves": [
+    {
+     "on": "rail_top"
+    },
+    {
+     "add": [
+      "comb_top_1_1n",
+      "comb_top_1_2n",
+      "comb_top_2_1n",
+      "comb_top_2_2n",
+      "comb_top_3_1n",
+      "comb_top_4_1n",
+      "comb_top_4_2n",
+      "comb_top_5_1n",
+      "comb_top_5_2n"
+     ],
+     "on": "rail_top",
+     "from": "-y"
+    },
+    {
+     "add": [
+      "comb_top_1",
+      "comb_top_2",
+      "comb_top_3",
+      "comb_top_4",
+      "comb_top_5"
+     ],
+     "on": "rail_top",
+     "from": "-y"
+    },
+    {
+     "add": [
+      "comb_top_1_1s",
+      "comb_top_1_2s",
+      "comb_top_2_1s",
+      "comb_top_2_2s",
+      "comb_top_3_1s",
+      "comb_top_4_1s",
+      "comb_top_4_2s",
+      "comb_top_5_1s",
+      "comb_top_5_2s"
+     ],
+     "on": "rail_top",
+     "from": "-y",
+     "by": "screw"
+    },
+    {
+     "add": [
+      "foot_top_a_nut",
+      "foot_top_b_nut"
+     ],
+     "on": "rail_top",
+     "from": "+y"
+    },
+    {
+     "add": [
+      "foot_top_a",
+      "foot_top_b"
+     ],
+     "on": "rail_top",
+     "from": "+y"
+    },
+    {
+     "add": [
+      "foot_top_a_screw",
+      "foot_top_b_screw"
+     ],
+     "on": "rail_top",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "on": "rail_low"
+    },
+    {
+     "add": [
+      "comb_low_1_1n",
+      "comb_low_1_2n",
+      "comb_low_2_1n",
+      "comb_low_2_2n",
+      "comb_low_3_1n",
+      "comb_low_4_1n",
+      "comb_low_4_2n",
+      "comb_low_5_1n",
+      "comb_low_5_2n"
+     ],
+     "on": "rail_low",
+     "from": "-y"
+    },
+    {
+     "add": [
+      "comb_low_1",
+      "comb_low_2",
+      "comb_low_3",
+      "comb_low_4",
+      "comb_low_5"
+     ],
+     "on": "rail_low",
+     "from": "-y"
+    },
+    {
+     "add": [
+      "comb_low_1_1s",
+      "comb_low_1_2s",
+      "comb_low_2_1s",
+      "comb_low_2_2s",
+      "comb_low_3_1s",
+      "comb_low_4_1s",
+      "comb_low_4_2s",
+      "comb_low_5_1s",
+      "comb_low_5_2s"
+     ],
+     "on": "rail_low",
+     "from": "-y",
+     "by": "screw"
+    },
+    {
+     "add": [
+      "foot_low_a_nut",
+      "foot_low_b_nut"
+     ],
+     "on": "rail_low",
+     "from": "+y"
+    },
+    {
+     "add": [
+      "foot_low_a",
+      "foot_low_b"
+     ],
+     "on": "rail_low",
+     "from": "+y"
+    },
+    {
+     "add": [
+      "foot_low_a_screw",
+      "foot_low_b_screw"
+     ],
+     "on": "rail_low",
+     "from": "+y",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "String the camshaft",
+   "note": "Start at the left end. All cam halves are the same.\nTwo halves meet on their slanted hubs, so they can only fit one way. Glue the hubs with a drop of superglue. A ball stud must roll round the slot with a trace of play.\nEach spacer has a flat at both ends. It fits its cam only one way, and turns the next cam 20° on.\nThe bevel gear takes one spacer's place, after slat 9's cam. The four arms go after 6, 12, 14 and 20.\nCentre each spacer in its play, then lock one half of every pair with its set screw. The cams fill the rod right to its ends, so end collars don't fit.",
+   "moves": [
+    {
+     "on": "cam_rod"
+    },
+    {
+     "add": [
+      "camnut_1a",
+      "cam_1a",
+      "cam_1b"
+     ],
+     "on": "cam_rod",
+     "from": "+x"
+    },
+    {
+     "add": "camscrew_1a",
+     "on": "cam_1a",
+     "from": [
+      0,
+      -0.8056,
+      0.5925
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "gap_1",
+     "on": "cam_rod",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "camnut_2a",
+      "cam_2a",
+      "cam_2b"
+     ],
+     "on": "cam_rod",
+     "from": "+x"
+    },
+    {
+     "add": "camscrew_2a",
+     "on": "cam_2a",
+     "from": [
+      0,
+      -0.9596,
+      0.2813
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "gap_2",
+     "on": "cam_rod",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "camnut_3a",
+      "cam_3a",
+      "cam_3b"
+     ],
+     "on": "cam_rod",
+     "from": "+x"
+    },
+    {
+     "add": "camscrew_3a",
+     "on": "cam_3a",
+     "from": [
+      0,
+      -0.998,
+      -0.0639
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "gap_3",
+     "on": "cam_rod",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "camnut_4a",
+      "cam_4a",
+      "cam_4b"
+     ],
+     "on": "cam_rod",
+     "from": "+x"
+    },
+    {
+     "add": "camscrew_4a",
+     "on": "cam_4a",
+     "from": [
+      0,
+      -0.9159,
+      -0.4014
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "gap_4",
+     "on": "cam_rod",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "camnut_5a",
+      "cam_5a",
+      "cam_5b"
+     ],
+     "on": "cam_rod",
+     "from": "+x"
+    },
+    {
+     "add": "camscrew_5a",
+     "on": "cam_5a",
+     "from": [
+      0,
+      -0.7234,
+      -0.6904
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "gap_5",
+     "on": "cam_rod",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "camnut_6a",
+      "cam_6a",
+      "cam_6b"
+     ],
+     "on": "cam_rod",
+     "from": "+x"
+    },
+    {
+     "add": "camscrew_6a",
+     "on": "cam_6a",
+     "from": [
+      0,
+      -0.4436,
+      -0.8962
+     ],
+     "by": "screw"
+    },
+    {
+     "add": [
+      "arm_6",
+      "arm_6_ring"
+     ],
+     "on": "cam_rod",
+     "from": "+x"
+    },
+    {
+     "add": "gap_6",
+     "on": "cam_rod",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "camnut_7a",
+      "cam_7a",
+      "cam_7b"
+     ],
+     "on": "cam_rod",
+     "from": "+x"
+    },
+    {
+     "add": "camscrew_7a",
+     "on": "cam_7a",
+     "from": [
+      0,
+      -0.1104,
+      -0.9939
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "gap_7",
+     "on": "cam_rod",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "camnut_8a",
+      "cam_8a",
+      "cam_8b"
+     ],
+     "on": "cam_rod",
+     "from": "+x"
+    },
+    {
+     "add": "camscrew_8a",
+     "on": "cam_8a",
+     "from": [
+      0,
+      0.2362,
+      -0.9717
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "gap_8",
+     "on": "cam_rod",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "camnut_9a",
+      "cam_9a",
+      "cam_9b"
+     ],
+     "on": "cam_rod",
+     "from": "+x"
+    },
+    {
+     "add": "camscrew_9a",
+     "on": "cam_9a",
+     "from": [
+      0,
+      0.5543,
+      -0.8323
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "bevel_spacer",
+     "on": "cam_rod",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "camnut_10a",
+      "cam_10a",
+      "cam_10b"
+     ],
+     "on": "cam_rod",
+     "from": "+x"
+    },
+    {
+     "add": "camscrew_10a",
+     "on": "cam_10a",
+     "from": [
+      0,
+      0.8056,
+      -0.5925
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "gap_10",
+     "on": "cam_rod",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "camnut_11a",
+      "cam_11a",
+      "cam_11b"
+     ],
+     "on": "cam_rod",
+     "from": "+x"
+    },
+    {
+     "add": "camscrew_11a",
+     "on": "cam_11a",
+     "from": [
+      0,
+      0.9596,
+      -0.2813
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "gap_11",
+     "on": "cam_rod",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "camnut_12a",
+      "cam_12a",
+      "cam_12b"
+     ],
+     "on": "cam_rod",
+     "from": "+x"
+    },
+    {
+     "add": "camscrew_12a",
+     "on": "cam_12a",
+     "from": [
+      0,
+      0.998,
+      0.0639
+     ],
+     "by": "screw"
+    },
+    {
+     "add": [
+      "arm_12",
+      "arm_12_ring"
+     ],
+     "on": "cam_rod",
+     "from": "+x"
+    },
+    {
+     "add": "gap_12",
+     "on": "cam_rod",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "camnut_13a",
+      "cam_13a",
+      "cam_13b"
+     ],
+     "on": "cam_rod",
+     "from": "+x"
+    },
+    {
+     "add": "camscrew_13a",
+     "on": "cam_13a",
+     "from": [
+      0,
+      0.9159,
+      0.4014
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "gap_13",
+     "on": "cam_rod",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "camnut_14a",
+      "cam_14a",
+      "cam_14b"
+     ],
+     "on": "cam_rod",
+     "from": "+x"
+    },
+    {
+     "add": "camscrew_14a",
+     "on": "cam_14a",
+     "from": [
+      0,
+      0.7234,
+      0.6904
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "gap_14",
+     "on": "cam_rod",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "arm_14",
+      "arm_14_ring"
+     ],
+     "on": "cam_rod",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "camnut_15a",
+      "cam_15a",
+      "cam_15b"
+     ],
+     "on": "cam_rod",
+     "from": "+x"
+    },
+    {
+     "add": "camscrew_15a",
+     "on": "cam_15a",
+     "from": [
+      0,
+      0.4436,
+      0.8962
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "gap_15",
+     "on": "cam_rod",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "camnut_16a",
+      "cam_16a",
+      "cam_16b"
+     ],
+     "on": "cam_rod",
+     "from": "+x"
+    },
+    {
+     "add": "camscrew_16a",
+     "on": "cam_16a",
+     "from": [
+      0,
+      0.1104,
+      0.9939
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "gap_16",
+     "on": "cam_rod",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "camnut_17a",
+      "cam_17a",
+      "cam_17b"
+     ],
+     "on": "cam_rod",
+     "from": "+x"
+    },
+    {
+     "add": "camscrew_17a",
+     "on": "cam_17a",
+     "from": [
+      0,
+      -0.2362,
+      0.9717
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "gap_17",
+     "on": "cam_rod",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "camnut_18a",
+      "cam_18a",
+      "cam_18b"
+     ],
+     "on": "cam_rod",
+     "from": "+x"
+    },
+    {
+     "add": "camscrew_18a",
+     "on": "cam_18a",
+     "from": [
+      0,
+      -0.5543,
+      0.8323
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "gap_18",
+     "on": "cam_rod",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "camnut_19a",
+      "cam_19a",
+      "cam_19b"
+     ],
+     "on": "cam_rod",
+     "from": "+x"
+    },
+    {
+     "add": "camscrew_19a",
+     "on": "cam_19a",
+     "from": [
+      0,
+      -0.8056,
+      0.5925
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "gap_19",
+     "on": "cam_rod",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "camnut_20a",
+      "cam_20a",
+      "cam_20b"
+     ],
+     "on": "cam_rod",
+     "from": "+x"
+    },
+    {
+     "add": "camscrew_20a",
+     "on": "cam_20a",
+     "from": [
+      0,
+      -0.9596,
+      0.2813
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "gap_20",
+     "on": "cam_rod",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "arm_20",
+      "arm_20_ring"
+     ],
+     "on": "cam_rod",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "camnut_21a",
+      "cam_21a",
+      "cam_21b"
+     ],
+     "on": "cam_rod",
+     "from": "+x"
+    },
+    {
+     "add": "camscrew_21a",
+     "on": "cam_21a",
+     "from": [
+      0,
+      -0.998,
+      -0.0639
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "gap_21",
+     "on": "cam_rod",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "camnut_22a",
+      "cam_22a",
+      "cam_22b"
+     ],
+     "on": "cam_rod",
+     "from": "+x"
+    },
+    {
+     "add": "camscrew_22a",
+     "on": "cam_22a",
+     "from": [
+      0,
+      -0.9159,
+      -0.4014
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "gap_22",
+     "on": "cam_rod",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "camnut_23a",
+      "cam_23a",
+      "cam_23b"
+     ],
+     "on": "cam_rod",
+     "from": "+x"
+    },
+    {
+     "add": "camscrew_23a",
+     "on": "cam_23a",
+     "from": [
+      0,
+      -0.7234,
+      -0.6904
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "gap_23",
+     "on": "cam_rod",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "camnut_24a",
+      "cam_24a",
+      "cam_24b"
+     ],
+     "on": "cam_rod",
+     "from": "+x"
+    },
+    {
+     "add": "camscrew_24a",
+     "on": "cam_24a",
+     "from": [
+      0,
+      -0.4436,
+      -0.8962
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "gap_24",
+     "on": "cam_rod",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "camnut_25a",
+      "cam_25a",
+      "cam_25b"
+     ],
+     "on": "cam_rod",
+     "from": "+x"
+    },
+    {
+     "add": "camscrew_25a",
+     "on": "cam_25a",
+     "from": [
+      0,
+      -0.1104,
+      -0.9939
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "gap_25",
+     "on": "cam_rod",
+     "from": "+x"
+    },
+    {
+     "add": [
+      "camnut_26a",
+      "cam_26a",
+      "cam_26b"
+     ],
+     "on": "cam_rod",
+     "from": "+x"
+    },
+    {
+     "add": "camscrew_26a",
+     "on": "cam_26a",
+     "from": [
+      0,
+      0.2362,
+      -0.9717
+     ],
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Prepare the movement's base",
+   "note": "Wash every small bearing in brake cleaner first: outdoors, with gloves, and no flame, spark or running printer near. Let them dry fully, then give each one drop of thin oil. Left greased, they stop the clock.\nPush in the bearings, the camshaft gear's pin and the two pins that guide the cord.\nPut the M5 bolt in from the back. Lock it hard with its washer and first nut, and a drop of threadlocker. It must not turn.",
+   "moves": [
+    {
+     "on": "base",
+     "up": "-y"
+    },
+    {
+     "add": [
+      "ring_al",
+      "ring_g1l",
+      "ring_g2l",
+      "ring_h1l",
+      "ring_h2l"
+     ],
+     "on": "base",
+     "from": "-y",
+     "by": "press"
+    },
+    {
+     "add": "pin_b",
+     "on": "base",
+     "from": "-y",
+     "by": "press"
+    },
+    {
+     "add": "guide_a",
+     "on": "base",
+     "from": "+x",
+     "by": "press"
+    },
+    {
+     "add": "guide_b",
+     "on": "base",
+     "from": "+x",
+     "by": "press"
+    },
+    {
+     "add": "post",
+     "on": "base",
+     "from": "+y"
+    },
+    {
+     "add": "post_washer",
+     "on": "post",
+     "from": "-y"
+    },
+    {
+     "add": "post_lock_1",
+     "on": "post",
+     "from": "-y",
+     "by": "screw"
+    },
+    {
+     "add": [
+      "post_nut_1",
+      "post_nut_2",
+      "post_nut_3",
+      "post_nut_4",
+      "post_nut_5"
+     ],
+     "on": "base",
+     "from": "-y",
+     "slide": [
+      0,
+      0,
+      "10 mm"
+     ]
+    },
+    {
+     "add": [
+      "hold_nut_1",
+      "hold_nut_2",
+      "hold_nut_3",
+      "hold_nut_4",
+      "hold_nut_5",
+      "hold_nut_6",
+      "hold_nut_7",
+      "hold_nut_8"
+     ],
+     "on": "base",
+     "from": "+y"
+    }
+   ]
+  },
+  {
+   "title": "Build the two brakes",
+   "note": "Draw round a hub at the middle of each disc: two lines across it, 40 mm in from the edge all round.\nEpoxy the top hub on with its long pin in. Before it sets, spin the disc on that pin and nudge it until the edge runs true within half a millimetre. Then do the other side.\nMagnets snap together hard, so keep fingers clear. Keep them from children, who could swallow them, and from anyone with a pacemaker. In each holder they must pull toward each other. Epoxy them and leave overnight.\nSlide two holders over each disc.",
+   "moves": [
+    {
+     "on": "disc_1"
+    },
+    {
+     "add": "disc_hub_1",
+     "on": "disc_1",
+     "from": "-y",
+     "glue": true
+    },
+    {
+     "add": "disc_foot_1",
+     "on": "disc_1",
+     "from": "+y",
+     "glue": true
+    },
+    {
+     "add": "pin_h1u",
+     "on": "disc_hub_1",
+     "from": "-y",
+     "by": "press"
+    },
+    {
+     "add": "pin_h1l",
+     "on": "disc_foot_1",
+     "from": "+y",
+     "by": "press"
+    },
+    {
+     "on": "disc_2"
+    },
+    {
+     "add": "disc_hub_2",
+     "on": "disc_2",
+     "from": "-y",
+     "glue": true
+    },
+    {
+     "add": "disc_foot_2",
+     "on": "disc_2",
+     "from": "+y",
+     "glue": true
+    },
+    {
+     "add": "pin_h2u",
+     "on": "disc_hub_2",
+     "from": "-y",
+     "by": "press"
+    },
+    {
+     "add": "pin_h2l",
+     "on": "disc_foot_2",
+     "from": "+y",
+     "by": "press"
+    },
+    {
+     "on": "holder_1a"
+    },
+    {
+     "add": "magnet_1a_low",
+     "on": "holder_1a",
+     "from": "-y",
+     "glue": true,
+     "slide": [
+      0,
+      "-7 mm",
+      0
+     ]
+    },
+    {
+     "add": "magnet_1a_high",
+     "on": "holder_1a",
+     "from": "+y",
+     "glue": true,
+     "slide": [
+      0,
+      "7 mm",
+      0
+     ]
+    },
+    {
+     "on": "holder_1b"
+    },
+    {
+     "add": "magnet_1b_low",
+     "on": "holder_1b",
+     "from": "-y",
+     "glue": true,
+     "slide": [
+      0,
+      "-7 mm",
+      0
+     ]
+    },
+    {
+     "add": "magnet_1b_high",
+     "on": "holder_1b",
+     "from": "+y",
+     "glue": true,
+     "slide": [
+      0,
+      "7 mm",
+      0
+     ]
+    },
+    {
+     "on": "holder_2a"
+    },
+    {
+     "add": "magnet_2a_low",
+     "on": "holder_2a",
+     "from": "-y",
+     "glue": true,
+     "slide": [
+      0,
+      "-7 mm",
+      0
+     ]
+    },
+    {
+     "add": "magnet_2a_high",
+     "on": "holder_2a",
+     "from": "+y",
+     "glue": true,
+     "slide": [
+      0,
+      "7 mm",
+      0
+     ]
+    },
+    {
+     "on": "holder_2b"
+    },
+    {
+     "add": "magnet_2b_low",
+     "on": "holder_2b",
+     "from": "-y",
+     "glue": true,
+     "slide": [
+      0,
+      "-7 mm",
+      0
+     ]
+    },
+    {
+     "add": "magnet_2b_high",
+     "on": "holder_2b",
+     "from": "+y",
+     "glue": true,
+     "slide": [
+      0,
+      "7 mm",
+      0
+     ]
+    },
+    {
+     "add": "holder_1a",
+     "on": "disc_1",
+     "from": [
+      0.4067,
+      0,
+      0.9135
+     ]
+    },
+    {
+     "add": "holder_1b",
+     "on": "disc_1",
+     "from": [
+      -0.2079,
+      0,
+      -0.9781
+     ]
+    },
+    {
+     "add": "holder_2a",
+     "on": "disc_2",
+     "from": [
+      -0.9945,
+      0,
+      0.1045
+     ]
+    },
+    {
+     "add": "holder_2b",
+     "on": "disc_2",
+     "from": [
+      0.809,
+      0,
+      -0.5878
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Pin the gears",
+   "note": "Clean off strings and blobs with a knife until each pair rolls freely.\nPress each pin through its gear until it sticks out 3 mm at the lower end. A drop of superglue holds it.\nThe camshaft gear is different: it gets two bearings inside, and turns on its pin.",
+   "moves": [
+    {
+     "on": "bevel_gear"
+    },
+    {
+     "add": "ring_b1",
+     "on": "bevel_gear",
+     "from": "+y",
+     "by": "press"
+    },
+    {
+     "add": "ring_b2",
+     "on": "bevel_gear",
+     "from": "+y",
+     "by": "press"
+    },
+    {
+     "on": "second_wheel"
+    },
+    {
+     "add": "pin_a",
+     "on": "second_wheel",
+     "from": "+y",
+     "by": "press"
+    },
+    {
+     "on": "governor_1"
+    },
+    {
+     "add": "pin_g1",
+     "on": "governor_1",
+     "from": "-y",
+     "by": "press"
+    },
+    {
+     "on": "governor_2"
+    },
+    {
+     "add": "pin_g2",
+     "on": "governor_2",
+     "from": "-y",
+     "by": "press"
+    }
+   ]
+  },
+  {
+   "title": "Fill the base",
+   "note": "Base on its back. The camshaft gear first, then the discs, each still inside its holders, then the second wheel.\nScrew the holders down with the discs centred. A disc must never touch a magnet.\nA thin smear of PTFE grease goes on the teeth, none in the bearings.",
+   "moves": [
+    {
+     "on": "base"
+    },
+    {
+     "add": "bevel_gear",
+     "on": "pin_b",
+     "from": "-y"
+    },
+    {
+     "add": "disc_1",
+     "on": "base",
+     "from": "-y"
+    },
+    {
+     "add": [
+      "holder_1a_as",
+      "holder_1a_bs"
+     ],
+     "on": "holder_1a",
+     "from": "-y",
+     "by": "screw"
+    },
+    {
+     "add": [
+      "holder_1b_as",
+      "holder_1b_bs"
+     ],
+     "on": "holder_1b",
+     "from": "-y",
+     "by": "screw"
+    },
+    {
+     "add": "disc_2",
+     "on": "base",
+     "from": "-y"
+    },
+    {
+     "add": [
+      "holder_2a_as",
+      "holder_2a_bs"
+     ],
+     "on": "holder_2a",
+     "from": "-y",
+     "by": "screw"
+    },
+    {
+     "add": [
+      "holder_2b_as",
+      "holder_2b_bs"
+     ],
+     "on": "holder_2b",
+     "from": "-y",
+     "by": "screw"
+    },
+    {
+     "add": "second_wheel",
+     "on": "base",
+     "from": "-y"
+    }
+   ]
+  },
+  {
+   "title": "Build the drum's ratchet",
+   "note": "Push the bearing into the hub with a drop of glue round its outside, and two nuts into the flange.\nEach pawl turns on a brass sleeve, on an M3 bolt that goes right through the drum. Its spring pulls it outward.\nSlip the great wheel over the hub. It must click round one way and lock the other.\nThread the cord in from outside. Tie a figure-eight stopper knot behind the steel washer and pull it down hard.",
+   "moves": [
+    {
+     "on": "drum"
+    },
+    {
+     "add": "drum_bearing_1",
+     "on": "drum",
+     "from": "+y",
+     "by": "press"
+    },
+    {
+     "add": [
+      "catch_nut_1",
+      "catch_nut_2"
+     ],
+     "on": "drum",
+     "from": "+y"
+    },
+    {
+     "add": "ratchet_bush_1",
+     "on": "drum",
+     "from": "+y"
+    },
+    {
+     "add": "ratchet_pawl_1",
+     "on": "drum",
+     "from": "+y"
+    },
+    {
+     "add": "ratchet_bolt_1",
+     "on": "drum",
+     "from": "+y"
+    },
+    {
+     "add": "ratchet_spring_1",
+     "on": "drum",
+     "from": "+y"
+    },
+    {
+     "add": "ratchet_bush_2",
+     "on": "drum",
+     "from": "+y"
+    },
+    {
+     "add": "ratchet_pawl_2",
+     "on": "drum",
+     "from": "+y"
+    },
+    {
+     "add": "ratchet_bolt_2",
+     "on": "drum",
+     "from": "+y"
+    },
+    {
+     "add": "ratchet_spring_2",
+     "on": "drum",
+     "from": "+y"
+    },
+    {
+     "add": "great_wheel",
+     "on": "drum",
+     "from": "+y"
+    },
+    {
+     "add": "knot_washer",
+     "on": "drum",
+     "from": "-y"
+    }
+   ]
+  },
+  {
+   "title": "Fit the drum and its spring",
+   "note": "Lower the drum onto the bolt, then drop in the two governor wheels, which overlap it. Lock it with the second nut and threadlocker, using a nut driver.\nThe spring core sits over that nut, so it can't turn. Hook the flat spring into the core and the drum's slit, and give it three turns.\nPut the lid on, nuts in its pockets, then the two catch pawls on their sleeves and bolts. Tighten all four bolts.\nThe catch springs hold the pawls in. The nearer peg pulls less. Glue a steel nut into each catch pawl.\nWind the cord on in its groove, clockwise.",
+   "moves": [
+    {
+     "on": "base"
+    },
+    {
+     "add": "drum",
+     "on": "post",
+     "from": "-y"
+    },
+    {
+     "add": "governor_1",
+     "on": "base",
+     "from": "-y"
+    },
+    {
+     "add": "governor_2",
+     "on": "base",
+     "from": "-y"
+    },
+    {
+     "add": "post_lock_2",
+     "on": "post",
+     "from": "-y",
+     "by": "screw"
+    },
+    {
+     "add": "spring_core",
+     "on": "post",
+     "from": "-y"
+    },
+    {
+     "add": "takeup_spring",
+     "on": "drum",
+     "from": "-y"
+    },
+    {
+     "add": "drum_lid",
+     "on": "drum",
+     "from": "-y"
+    },
+    {
+     "add": "drum_bearing_2",
+     "on": "drum_lid",
+     "from": "-y",
+     "by": "press"
+    },
+    {
+     "add": [
+      "ratchet_nut_1",
+      "ratchet_nut_2"
+     ],
+     "on": "drum_lid",
+     "from": "-y",
+     "by": "screw"
+    },
+    {
+     "add": "catch_bob_1",
+     "on": "catch_pawl_1",
+     "from": "-y",
+     "glue": true
+    },
+    {
+     "add": "catch_bush_1",
+     "on": "drum_lid",
+     "from": "-y"
+    },
+    {
+     "add": "catch_pawl_1",
+     "on": "drum_lid",
+     "from": "-y"
+    },
+    {
+     "add": "catch_bolt_1",
+     "on": "drum_lid",
+     "from": "-y",
+     "by": "screw"
+    },
+    {
+     "add": "catch_spring_1",
+     "on": "drum_lid",
+     "from": "-y"
+    },
+    {
+     "add": "catch_bob_2",
+     "on": "catch_pawl_2",
+     "from": "-y",
+     "glue": true
+    },
+    {
+     "add": "catch_bush_2",
+     "on": "drum_lid",
+     "from": "-y"
+    },
+    {
+     "add": "catch_pawl_2",
+     "on": "drum_lid",
+     "from": "-y"
+    },
+    {
+     "add": "catch_bolt_2",
+     "on": "drum_lid",
+     "from": "-y",
+     "by": "screw"
+    },
+    {
+     "add": "catch_spring_2",
+     "on": "drum_lid",
+     "from": "-y"
+    }
+   ]
+  },
+  {
+   "title": "Close the movement",
+   "note": "Bearings into the front plate, plate on, five screws. Their heads must sit flush.\nWith no cord pulled, turn the camshaft gear by hand. It should be silent, with no tight spot in 36 turns.\nNow do the ratchet and catch tests.",
+   "moves": [
+    {
+     "on": "front_plate"
+    },
+    {
+     "add": [
+      "ring_au",
+      "ring_g1u",
+      "ring_g2u",
+      "ring_h1u",
+      "ring_h2u"
+     ],
+     "on": "front_plate",
+     "from": "+y",
+     "by": "press"
+    },
+    {
+     "on": "base"
+    },
+    {
+     "add": "front_plate",
+     "on": "base",
+     "from": "-y"
+    },
+    {
+     "add": [
+      "post_screw_1",
+      "post_screw_2",
+      "post_screw_3",
+      "post_screw_4",
+      "post_screw_5"
+     ],
+     "on": "front_plate",
+     "from": "-y",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Join base and rails",
+   "note": "Lay the rails on the base and start all four screws from behind. Its left edge is 260 mm from the rails' left ends.\nThe rails' outer edges are 239 mm apart. Check both ends, then tighten.\nThe slats must stand square, so measure the diagonals too.",
+   "moves": [
+    {
+     "on": "rail_top"
+    },
+    {
+     "add": [
+      "rail_nut_1",
+      "rail_nut_2"
+     ],
+     "on": "rail_top",
+     "from": "+y"
+    },
+    {
+     "on": "rail_low"
+    },
+    {
+     "add": [
+      "rail_nut_3",
+      "rail_nut_4"
+     ],
+     "on": "rail_low",
+     "from": "+y"
+    },
+    {
+     "on": "base"
+    },
+    {
+     "add": "rail_top",
+     "on": "base",
+     "from": "-y"
+    },
+    {
+     "add": "rail_low",
+     "on": "base",
+     "from": "-y"
+    },
+    {
+     "add": [
+      "rail_screw_1",
+      "rail_screw_2",
+      "rail_screw_3",
+      "rail_screw_4"
+     ],
+     "on": "base",
+     "from": "+y",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Drop in the camshaft",
+   "note": "Lower it so the two bevel gears meet, and screw its four arms to the top rail.\nTurn it by hand. Slide the arms sideways until you feel a trace of play all the way round.",
+   "moves": [
+    {
+     "on": "rail_top"
+    },
+    {
+     "add": [
+      "arm_12_n",
+      "arm_14_n",
+      "arm_20_n",
+      "arm_6_n"
+     ],
+     "on": "rail_top",
+     "from": "-y"
+    },
+    {
+     "add": "cam_rod",
+     "on": "rail_top",
+     "from": "-y"
+    },
+    {
+     "add": [
+      "arm_12_s",
+      "arm_14_s",
+      "arm_20_s",
+      "arm_6_s"
+     ],
+     "on": "rail_top",
+     "from": "-y",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Click in the slats",
+   "note": "Put the ball in its cam's slot, then press both bearings into their open rings. Work from the left.\nEach slat stands on its lower bearing and has half a millimetre of play at the top.\nTo take one off, pull it straight out at both bearings.",
+   "moves": [
+    {
+     "add": "s1",
+     "on": "rail_top",
+     "from": "-y"
+    },
+    {
+     "add": "s2",
+     "on": "rail_top",
+     "from": "-y"
+    },
+    {
+     "add": "s3",
+     "on": "rail_top",
+     "from": "-y"
+    },
+    {
+     "add": "s4",
+     "on": "rail_top",
+     "from": "-y"
+    },
+    {
+     "add": "s5",
+     "on": "rail_top",
+     "from": "-y"
+    },
+    {
+     "add": "s6",
+     "on": "rail_top",
+     "from": "-y"
+    },
+    {
+     "add": "s7",
+     "on": "rail_top",
+     "from": "-y"
+    },
+    {
+     "add": "s8",
+     "on": "rail_top",
+     "from": "-y"
+    },
+    {
+     "add": "s9",
+     "on": "rail_top",
+     "from": "-y"
+    },
+    {
+     "add": "s10",
+     "on": "rail_top",
+     "from": "-y"
+    },
+    {
+     "add": "s11",
+     "on": "rail_top",
+     "from": "-y"
+    },
+    {
+     "add": "s12",
+     "on": "rail_top",
+     "from": "-y"
+    },
+    {
+     "add": "s13",
+     "on": "rail_top",
+     "from": "-y"
+    },
+    {
+     "add": "s14",
+     "on": "rail_top",
+     "from": "-y"
+    },
+    {
+     "add": "s15",
+     "on": "rail_top",
+     "from": "-y"
+    },
+    {
+     "add": "s16",
+     "on": "rail_top",
+     "from": "-y"
+    },
+    {
+     "add": "s17",
+     "on": "rail_top",
+     "from": "-y"
+    },
+    {
+     "add": "s18",
+     "on": "rail_top",
+     "from": "-y"
+    },
+    {
+     "add": "s19",
+     "on": "rail_top",
+     "from": "-y"
+    },
+    {
+     "add": "s20",
+     "on": "rail_top",
+     "from": "-y"
+    },
+    {
+     "add": "s21",
+     "on": "rail_top",
+     "from": "-y"
+    },
+    {
+     "add": "s22",
+     "on": "rail_top",
+     "from": "-y"
+    },
+    {
+     "add": "s23",
+     "on": "rail_top",
+     "from": "-y"
+    },
+    {
+     "add": "s24",
+     "on": "rail_top",
+     "from": "-y"
+    },
+    {
+     "add": "s25",
+     "on": "rail_top",
+     "from": "-y"
+    },
+    {
+     "add": "s26",
+     "on": "rail_top",
+     "from": "-y"
+    }
+   ]
+  },
+  {
+   "title": "Hang it on the wall",
+   "note": "Six 5 mm screws. The left one over the movement sits right above the cord and takes nearly all the weight's pull. Put it into solid wall or a stud.\nEach of the two over the movement must hold 60 kg by itself. They are 90 mm apart, so one stud won't take both. On plasterboard, first screw a full-width board across the studs.\nKeep it out of direct sun, with curtains well clear.\nThe middle of the mirrors is 1.58 m above the floor. Mark the holes through a paper print of the back.\nLeave the heads 9 mm out. Two people lift it on and slide it down. Nothing locks it there yet, so never push it up from below.",
+   "moves": [
+    {
+     "on": "base",
+     "wall": "+y"
+    },
+    {
+     "add": [
+      "foot_low_a_wall",
+      "foot_low_b_wall",
+      "foot_top_a_wall",
+      "foot_top_b_wall",
+      "main_wall_1",
+      "main_wall_2"
+     ],
+     "on": "base",
+     "from": "+y"
+    }
+   ]
+  },
+  {
+   "title": "Put the weight together",
+   "note": "The filler is bare lead. Wear gloves, don't sand or drill it, and wash your hands afterwards.\nSlide it into the brass shell and close the ends.\nScrew a closed eye onto the rod with threadlocker, never an open hook. Lifting the weight could let an open hook slip off.\nWeigh it. It should be 4.3 to 5 kg.",
+   "show": [
+    "weight"
+   ]
+  },
+  {
+   "title": "Tie on the weight",
+   "note": "Don't hang the weight until the catch and ratchet tests pass.\nTie the cord to the elastic loop with a figure-eight loop. Run its tail on beside the elastic, with 60 mm of slack, and tie it to the shackle too. If the rubber fails, the tail takes over.\nTest that cord, elastic, tail and shackle first: hang 25 kg from them on a separate strong hook, low over a pad, never on the clock.\nPut threadlocker on the shackle's pin.\nThen shackle on the brass, resting on a stool. Pick the length so it ends 90 mm above the floor with at least two turns still on the drum.\nCheck that the shackle can't come off the eye when the cord goes slack.",
+   "moves": [
+    {
+     "add": "cord",
+     "on": "base",
+     "from": "-z"
+    },
+    {
+     "add": "leader",
+     "on": "cord",
+     "from": "-z"
+    },
+    {
+     "add": "shackle",
+     "on": "leader",
+     "from": "-z"
+    },
+    {
+     "add": "weight",
+     "on": "shackle",
+     "from": "-z"
+    }
+   ]
+  },
+  {
+   "title": "Wind it and set the pace",
+   "note": "Hold the weight by its sides, with hands and feet out from under it. Lift it slowly, 100 mm at most, and let the cord go tight before each next lift. Stop when 60 mm of cord shows.\nNever let go while the cord is slack. The drop could break it.\nLet it down gently until the ratchet holds.\nTime one wave. For a faster one, slide all four magnet holders out by the same amount.\nKeep the floor under it clear. The weight and cord have no guard. Don't hang them where children or pets can reach until you've fitted one that opens for winding.\nChange the elastic every year. Have someone qualified check the wall fixing, cord and catch before you leave it running.",
+   "show": [
+    "weight"
+   ]
+  }
+ ],
+ "flexible": [
+  "cord",
+  "leader",
+  "shackle",
+  "weight",
+  "takeup_spring",
+  "bearing_10b",
+  "bearing_10t",
+  "bearing_11b",
+  "bearing_11t",
+  "bearing_12b",
+  "bearing_12t",
+  "bearing_13b",
+  "bearing_13t",
+  "bearing_14b",
+  "bearing_14t",
+  "bearing_15b",
+  "bearing_15t",
+  "bearing_16b",
+  "bearing_16t",
+  "bearing_17b",
+  "bearing_17t",
+  "bearing_18b",
+  "bearing_18t",
+  "bearing_19b",
+  "bearing_19t",
+  "bearing_1b",
+  "bearing_1t",
+  "bearing_20b",
+  "bearing_20t",
+  "bearing_21b",
+  "bearing_21t",
+  "bearing_22b",
+  "bearing_22t",
+  "bearing_23b",
+  "bearing_23t",
+  "bearing_24b",
+  "bearing_24t",
+  "bearing_25b",
+  "bearing_25t",
+  "bearing_26b",
+  "bearing_26t",
+  "bearing_2b",
+  "bearing_2t",
+  "bearing_3b",
+  "bearing_3t",
+  "bearing_4b",
+  "bearing_4t",
+  "bearing_5b",
+  "bearing_5t",
+  "bearing_6b",
+  "bearing_6t",
+  "bearing_7b",
+  "bearing_7t",
+  "bearing_8b",
+  "bearing_8t",
+  "bearing_9b",
+  "bearing_9t",
+  "catch_spring_1",
+  "catch_spring_2",
+  "magnet_1a_high",
+  "magnet_1a_low",
+  "magnet_1b_high",
+  "magnet_1b_low",
+  "magnet_2a_high",
+  "magnet_2a_low",
+  "magnet_2b_high",
+  "magnet_2b_low",
+  "ratchet_spring_1",
+  "ratchet_spring_2"
+ ]
+}

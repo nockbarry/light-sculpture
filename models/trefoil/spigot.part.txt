@@ -1,0 +1,11 @@
+partdown 3
+part "Joint pin" {
+  material "304 stainless"
+  color "#9a9fa5"
+  made by turn
+  param length = 42 mm in 30..46 mm "Length"
+  // Bonded inside the two tube ends, so the sleeves can slide over the joint.
+  sketch plan on xy(-length / 2) { rod = circle(d: 8.9 mm) }
+  rod = extrude(plan, length)
+  frame mid = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

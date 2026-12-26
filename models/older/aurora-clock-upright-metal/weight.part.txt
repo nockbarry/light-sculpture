@@ -1,0 +1,14 @@
+partdown 3
+part "Weight" {
+  material "360 brass"
+  color "#d0a548"
+  made by turn then grind
+  or made by turn then grind, material "304 stainless"
+  // Turned from 60 mm bar and polished. It hangs from the cord's knot inside its neck.
+  sketch half on xz { half = path([0, 0], line([4.5 mm, 0]), line([4.5 mm, -5 mm]), spline([[9 mm, -18 mm], [20 mm, -52 mm], [27 mm, -102 mm], [29.0 mm, -165 mm], [28.6 mm, -228 mm], [24 mm, -276 mm], [13.5 mm, -307 mm], [0, -320.0 mm]])) }
+  body = revolve(half, axis: y)
+  frame crown = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  cord_hole = hole(crown, at: [0, 0], d: 1.6 mm, depth: 12 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

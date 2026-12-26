@@ -1,0 +1,18 @@
+partdown 3
+part "Ball stud" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#a9adb3"
+  bought
+  designation "RC ball stud, 4.8 mm ball, M3 × 6 mm thread"
+  // rough: height of the ball over its seat. Measure yours; 4.5 to 5.5 mm all work.
+  param ball_height = 5 mm in 4.5..5.5 mm "Ball center above the seat"
+  sketch shank_plan on xy { shank = circle(d: 2.5 mm) }
+  shank = extrude(shank_plan, 6 mm, down: true)
+  sketch hex_plan on xy { hex = ngon(6, across: 5.5 mm) }
+  hex = extrude(hex_plan, 2 mm)
+  sketch neck_plan on hex.top { neck = circle(d: 2.8 mm) }
+  neck = extrude(neck_plan, ball_height - 2 mm)
+  sketch ball_plan on xz { half = path([0, ball_height - 2.4 mm], arc([0, ball_height + 2.4 mm], through: [2.4 mm, ball_height])) }
+  ball = revolve(ball_plan, axis: y)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

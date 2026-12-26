@@ -1,0 +1,49 @@
+partdown 3
+part "Sleeve B" {
+  material "PETG"
+  color "#4a4e55"
+  made by print(walls: 3, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+  param pitch = 44.3844 mm "Sleeve spacing"
+  param bore = 12.8 mm in 12.4..13.2 mm "Bearing bore"
+  param slack = 0.8 mm in 0.3..1.2 mm "Claw slack in its slot"
+  param claw = -45 deg "Claw angle"
+  param slot_turn = 39.3756 deg "Slot angle"
+  param lag = 0 deg in -3..3 deg "Slot shift that makes up for slack"
+  let mid_z = pitch / 2
+  // Tube that turns on the bent spine. Its ends clear the collars either side.
+  sketch core_plan on xy(-mid_z + 3.1 mm) { core = circle(r: 7.8 mm) }
+  core = extrude(core_plan, pitch - 6.2 mm)
+  // Ring with two open slots. The neighbour's claws turn it, touching right over the middle of the gap.
+  sketch cup_plan on xy(-mid_z - 3.5 mm) { cup = circle(r: 11.6 mm) - circle(r: 9.3 mm) }
+  cup = extrude(cup_plan, 10 mm)
+  sketch cup_floor_plan on xy(-mid_z + 5.5 mm) { cup_floor = circle(r: 11.6 mm) }
+  cup_floor = extrude(cup_floor_plan, 3 mm)
+  sketch slot_plan on xy(-mid_z + 5.5 mm) { slots = turn(rect(30 mm, 6 mm + slack), slot_turn + lag) - circle(r: 8.6 mm) }
+  slots = cut(slot_plan, depth: 9.5 mm)
+  // Flange and two opposed claws with round tips, so the bend angle can't jam them.
+  sketch flange_plan on xy(mid_z - 9.5 mm) { flange = circle(r: 11.6 mm) }
+  flange = extrude(flange_plan, 3 mm)
+  frame claw_a = place(origin: [9.3 mm * cos(claw), 9.3 mm * sin(claw), mid_z], z: [cos(claw), sin(claw), 0], x: [0, 0, 1])
+  frame claw_b = place(origin: [-9.3 mm * cos(claw), -9.3 mm * sin(claw), mid_z], z: [-cos(claw), -sin(claw), 0], x: [0, 0, 1])
+  sketch claw_a_plan on claw_a { claw_shape = circle(d: 6 mm) + rect(8 mm, 4.6 mm, center: [-4 mm, 0]) }
+  claw_a_arm = extrude(claw_a_plan, 2.3 mm)
+  sketch claw_b_plan on claw_b { claw_shape = circle(d: 6 mm) + rect(8 mm, 4.6 mm, center: [-4 mm, 0]) }
+  claw_b_arm = extrude(claw_b_plan, 2.3 mm)
+  // Flat seats that hold the two mirrors, equally far from the axis so the slat balances.
+  sketch seat_plan on xz(-10.4 mm) { seat = polygon([[-24 mm, -4 mm], [-24 mm, 4 mm], [-12.4 mm, 14.4 mm], [12.4 mm, 14.4 mm], [24 mm, 4 mm], [24 mm, -4 mm], [12.4 mm, -14.4 mm], [-12.4 mm, -14.4 mm]]) }
+  seats = extrude(seat_plan, 20.8 mm)
+  // Hollow the wings, leaving ribs.
+  sketch light_plan on xz(7.9 mm) { light = polygon([[9.6 mm, -12.4 mm], [12.6 mm, -12.4 mm], [25 mm, -1 mm], [25 mm, 1 mm], [12.6 mm, 12.4 mm], [9.6 mm, 12.4 mm]]) + polygon([[-9.6 mm, -12.4 mm], [-12.6 mm, -12.4 mm], [-25 mm, -1 mm], [-25 mm, 1 mm], [-12.6 mm, 12.4 mm], [-9.6 mm, 12.4 mm]]) }
+  light = cut(light_plan, depth: 15.8 mm)
+  // Keep the couplings from standing proud under the mirrors.
+  sketch trim_plan on yz(15 mm) { trim = rect(4 mm, 36.6 mm, center: [12.4 mm, 0]) + rect(4 mm, 36.6 mm, center: [-12.4 mm, 0]) }
+  trims = cut(trim_plan, depth: 30 mm)
+  // Two short bearing lands, one at each end. The wider middle clears the bent spine.
+  bore_through = hole(core.top, at: [0, 0], d: bore)
+  sketch relief_plan on xz { relief = rect(7.2 mm, 31 mm, center: [3.6 mm, 0]) }
+  relief = cut(relief_plan, axis: y)
+  frame axis_mid = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame silver_seat = place(origin: [0, 10.4 mm, 0], z: [0, 1, 0], x: [1, 0, 0])
+  frame copper_seat = place(origin: [0, -10.4 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+}

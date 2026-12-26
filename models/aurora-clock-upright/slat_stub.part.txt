@@ -1,0 +1,15 @@
+partdown 3
+part "Short slat tip" {
+  material "PETG"
+  color "#c99a3a"
+  made by print(walls: 3, infill: 25)
+  param near = 40 mm in 7..260 mm "Long edge or short edge, left"
+  param far = 40 mm in 7..260 mm "Right"
+
+  // Glued to the slat's middle by its splice plate. Gold on purpose: it warms the wall behind.
+  sketch plan on xy(4.8 mm) { sheet = polygon([[-17.5 mm, 0], [17.5 mm, 0], [17.5 mm, far], [-17.5 mm, near]]) }
+  sheet = extrude(plan, 2 mm)
+  frame print_bed = place(sheet.top, at: [0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

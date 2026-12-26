@@ -1,0 +1,16 @@
+partdown 3
+part "Cross rail" {
+  material "6063-T5" (density: 2700 kg/m3)
+  color "#a9aeb4"
+  made by saw then drill
+  param length = 540 mm in 400..700 mm "Length"
+  // Common 20 × 20 slot extrusion. Its ends are tapped M5 for the uprights.
+  sketch plan on xy {
+    outline = rect(20 mm, 20 mm, corner: 1.5 mm) - circle(d: 4.2 mm) - rect(6.2 mm, 6 mm, center: [0, 7.1 mm]) - rect(6.2 mm, 6 mm, center: [0, -7.1 mm]) - rect(6 mm, 6.2 mm, center: [7.1 mm, 0]) - rect(6 mm, 6.2 mm, center: [-7.1 mm, 0])
+  }
+  bar = extrude(plan, length)
+  frame front = place(origin: [0, 10 mm, 0], z: [0, 1, 0], x: [0, 0, 1])
+  wall_holes = hole(front, at: [[70 mm, 0], [length - 70 mm, 0]], d: 5.5 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

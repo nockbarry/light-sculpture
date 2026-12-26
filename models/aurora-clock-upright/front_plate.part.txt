@@ -1,0 +1,21 @@
+partdown 3
+part "Movement front plate" {
+  material "PETG"
+  color "#1b1c1f"
+  made by print(walls: 5, infill: 40)
+  // z = 0 is its back. Prints face down. The ring of teeth is the catch: if the drum races, two pawls are meant to fly out into it.
+  sketch plan on xy { plate = polygon([[-21 mm, -87 mm], [-25 mm, -85.9282 mm], [-27.9282 mm, -83 mm], [-66.9282 mm, -26 mm], [-82.7274 mm, 38.9294 mm], [-82.7274 mm, 43.0706 mm], [-80.6569 mm, 46.6569 mm], [-77.0706 mm, 48.7274 mm], [-35.8763 mm, 58.1493 mm], [-26.3 mm, 59.41 mm], [111 mm, 55 mm], [113.0706 mm, 54.7274 mm], [116.6569 mm, 52.6569 mm], [117.9282 mm, 51 mm], [119 mm, 47 mm], [125 mm, -61 mm], [124.7274 mm, -63.0706 mm], [122.6569 mm, -66.6569 mm], [119.0706 mm, -68.7274 mm]]) }
+  plate = extrude(plan, 4.5 mm)
+  sketch ring_plan on xy(-4.3 mm) { ring = circle(r: 36 mm, center: [-26.3 mm, 22.41 mm]) - polygon([[1.7 mm, 22.41 mm], [3.1828 mm, 31.9895 mm], [0.3296 mm, 31.0625 mm], [-1.2205 mm, 40.6313 mm], [-3.6475 mm, 38.868 mm], [-8.0787 mm, 47.4895 mm], [-9.842 mm, 45.0625 mm], [-16.7205 mm, 51.8928 mm], [-17.6475 mm, 49.0396 mm], [-26.3 mm, 53.41 mm], [-26.3 mm, 50.41 mm], [-35.8795 mm, 51.8928 mm], [-34.9525 mm, 49.0396 mm], [-44.5213 mm, 47.4895 mm], [-42.758 mm, 45.0625 mm], [-51.3795 mm, 40.6313 mm], [-48.9525 mm, 38.868 mm], [-55.7828 mm, 31.9895 mm], [-52.9296 mm, 31.0625 mm], [-57.3 mm, 22.41 mm], [-54.3 mm, 22.41 mm], [-55.7828 mm, 12.8305 mm], [-52.9296 mm, 13.7575 mm], [-51.3795 mm, 4.1887 mm], [-48.9525 mm, 5.952 mm], [-44.5213 mm, -2.6695 mm], [-42.758 mm, -0.2425 mm], [-35.8795 mm, -7.0728 mm], [-34.9525 mm, -4.2196 mm], [-26.3 mm, -8.59 mm], [-26.3 mm, -5.59 mm], [-16.7205 mm, -7.0728 mm], [-17.6475 mm, -4.2196 mm], [-8.0787 mm, -2.6695 mm], [-9.842 mm, -0.2425 mm], [-1.2205 mm, 4.1887 mm], [-3.6475 mm, 5.952 mm], [3.1828 mm, 12.8305 mm], [0.3296 mm, 13.7575 mm], [4.7 mm, 22.41 mm]]) }
+  ring = extrude(ring_plan, 5 mm)
+  frame inner = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+  sketch groove_plan on xy(2.2 mm) { groove = circle(r: 20.5 mm, center: [-26.3 mm, 22.41 mm]) - circle(r: 10.6 mm, center: [-26.3 mm, 22.41 mm]) }
+  groove = cut(groove_plan, depth: 2.3 mm)
+  bearing_seats = hole(inner, at: [[20 mm, -39.0485 mm], [66.58 mm, -26.66 mm], [32.28 mm, 7.56 mm], [93.34 mm, 9.77 mm], [19.39 mm, 50.88 mm]], d: 8.04 mm, depth: 3 mm)
+  pin_rooms = hole(inner, at: [[20 mm, -39.0485 mm], [66.58 mm, -26.66 mm], [32.28 mm, 7.56 mm], [93.34 mm, 9.77 mm], [19.39 mm, 50.88 mm]], d: 5.5 mm, depth: 3.4 mm)
+  post_hole = hole(plate.top, at: [-26.3 mm, 22.41 mm], d: 5.1 mm)
+  column_holes = hole(plate.top, at: [[-75 mm, 41 mm], [-60 mm, -22 mm], [-21 mm, -79 mm], [117 mm, -61 mm], [111 mm, 47 mm]], d: 4.4 mm, countersink_d: 8 mm)
+  frame print_bed = place(plate.top, at: [0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

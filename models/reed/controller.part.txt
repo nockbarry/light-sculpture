@@ -1,0 +1,16 @@
+partdown 3
+part "Controller board" {
+  material "FR4" (density: 1850 kg/m3)
+  color "#22463a"
+  bought
+  designation "ESP32 development board without header pins, about 52 × 28 mm"
+  // rough: outline only. Stuck down with foam tape.
+  sketch pad_plan on xy(5 mm) { pad = rect(20 mm, 40 mm) }
+  pad = extrude(pad_plan, 1.2 mm)
+  sketch board_plan on xy(6.2 mm) { board = rect(28 mm, 52 mm) }
+  board = extrude(board_plan, 1.6 mm)
+  sketch chip_plan on board.top { module = rect(18 mm, 25 mm, center: [0, 12 mm]) + rect(8 mm, 6 mm, center: [0, -23 mm]) }
+  module = extrude(chip_plan, 3.1 mm)
+  color module.end "#b9bdc2"
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

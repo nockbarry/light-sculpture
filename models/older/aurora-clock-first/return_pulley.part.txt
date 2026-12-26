@@ -1,0 +1,15 @@
+partdown 3
+part "Return pulley" {
+  material "PETG"
+  color "#33363b"
+  made by print(walls: 4, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+  // Hangs loose in the back loop and keeps the slack side tidy. Three M8 nuts pressed in give it some weight.
+  sketch half_plan on xz { half = path([0, -4.5 mm], line([23.5 mm, -4.5 mm]), line([23.5 mm, -3.8 mm]), line([17.8 mm, -1.7 mm]), line([17.8 mm, 1.7 mm]), line([23.5 mm, 3.8 mm]), line([23.5 mm, 4.5 mm]), line([0, 4.5 mm])) }
+  body = revolve(half_plan, axis: y)
+  sketch nut_plan on xy(5.8 mm) { nuts = spin(ngon(6, across: 13.1 mm, center: [9 mm, 0]), count: 3) }
+  nut_pockets = cut(nut_plan, depth: 8 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame carry = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

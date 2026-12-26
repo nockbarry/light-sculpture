@@ -1,0 +1,14 @@
+partdown 3
+part "Plinth top plate" {
+  material "1018 steel"
+  color "#1f2226"
+  made by laser then coat
+  sketch plan on xy {
+    outline = rect(320 mm, 240 mm, corner: 8 mm) - rect(12 mm, 30 mm, center: [30 mm, 0], corner: 2 mm) - rect(12 mm, 30 mm, center: [-30 mm, 0], corner: 2 mm)
+  }
+  plate = extrude(plan, 6 mm)
+  mast_holes = hole(plate.top, at: [[-14 mm, -8 mm], [14 mm, -8 mm], [-14 mm, 48 mm], [14 mm, 48 mm]], d: 6.6 mm)
+  post_holes = hole(plate.top, at: grid(center: [0, 0], count: [2, 2], step: [286 mm, 200 mm]), d: 9 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame corners = axis(post_holes, at: plate.top)
+}

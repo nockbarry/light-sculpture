@@ -1,0 +1,10 @@
+partdown 3
+part "Speed controller" {
+  material "ABS"
+  color "#3b5b7a"
+  bought
+  designation "12 V DC motor driver with adjustable current limit (DRV8871 type) and speed knob, in a case"
+  sketch plan on xy { box = rect(64 mm, 42 mm, corner: 3 mm) }
+  box = extrude(plan, 26 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

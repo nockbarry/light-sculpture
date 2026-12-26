@@ -1,0 +1,29 @@
+partdown 3
+part "Folded chassis" {
+  material "5052 aluminium" (density: 2680 kg/m3)
+  color "#1b1c1f"
+  made by laser then bend then coat
+  // One 3 mm sheet, folded into a shallow tray. Everything hangs in it, behind the mirrors.
+  sketch panel_plan on xy(6 mm) { panel = rect(1016.0 mm, 216 mm) }
+  panel = extrude(panel_plan, 3 mm)
+  sketch near_plan on xz(105 mm) { flange = rect(1016.0 mm, 48 mm, center: [0, 30 mm]) + repeat(rect(8.6 mm, 9 mm), at: [[-500 mm, 57 mm], [-460 mm, 57 mm], [-420 mm, 57 mm], [-380 mm, 57 mm], [-340 mm, 57 mm], [-300 mm, 57 mm], [-260 mm, 57 mm], [-220 mm, 57 mm], [-180 mm, 57 mm], [-140 mm, 57 mm], [-100 mm, 57 mm], [-60 mm, 57 mm], [-20 mm, 57 mm], [20 mm, 57 mm], [60 mm, 57 mm], [100 mm, 57 mm], [140 mm, 57 mm], [180 mm, 57 mm], [220 mm, 57 mm], [260 mm, 57 mm], [300 mm, 57 mm], [340 mm, 57 mm], [380 mm, 57 mm], [420 mm, 57 mm], [460 mm, 57 mm], [500 mm, 57 mm]]) + repeat(circle(r: 4.3 mm), at: [[-500 mm, 61 mm], [-460 mm, 61 mm], [-420 mm, 61 mm], [-380 mm, 61 mm], [-340 mm, 61 mm], [-300 mm, 61 mm], [-260 mm, 61 mm], [-220 mm, 61 mm], [-180 mm, 61 mm], [-140 mm, 61 mm], [-100 mm, 61 mm], [-60 mm, 61 mm], [-20 mm, 61 mm], [20 mm, 61 mm], [60 mm, 61 mm], [100 mm, 61 mm], [140 mm, 61 mm], [180 mm, 61 mm], [220 mm, 61 mm], [260 mm, 61 mm], [300 mm, 61 mm], [340 mm, 61 mm], [380 mm, 61 mm], [420 mm, 61 mm], [460 mm, 61 mm], [500 mm, 61 mm]]) - repeat(circle(d: 6.02 mm), at: [[-500 mm, 61 mm], [-460 mm, 61 mm], [-420 mm, 61 mm], [-380 mm, 61 mm], [-340 mm, 61 mm], [-300 mm, 61 mm], [-260 mm, 61 mm], [-220 mm, 61 mm], [-180 mm, 61 mm], [-140 mm, 61 mm], [-100 mm, 61 mm], [-60 mm, 61 mm], [-20 mm, 61 mm], [20 mm, 61 mm], [60 mm, 61 mm], [100 mm, 61 mm], [140 mm, 61 mm], [180 mm, 61 mm], [220 mm, 61 mm], [260 mm, 61 mm], [300 mm, 61 mm], [340 mm, 61 mm], [380 mm, 61 mm], [420 mm, 61 mm], [460 mm, 61 mm], [500 mm, 61 mm]]) }
+  near_flange = extrude(near_plan, 3 mm)
+  sketch far_plan on xz(-108 mm) { flange = rect(1016.0 mm, 48 mm, center: [0, 30 mm]) + repeat(rect(8.6 mm, 9 mm), at: [[-500 mm, 57 mm], [-460 mm, 57 mm], [-420 mm, 57 mm], [-380 mm, 57 mm], [-340 mm, 57 mm], [-300 mm, 57 mm], [-260 mm, 57 mm], [-220 mm, 57 mm], [-180 mm, 57 mm], [-140 mm, 57 mm], [-100 mm, 57 mm], [-60 mm, 57 mm], [-20 mm, 57 mm], [20 mm, 57 mm], [60 mm, 57 mm], [100 mm, 57 mm], [140 mm, 57 mm], [180 mm, 57 mm], [220 mm, 57 mm], [260 mm, 57 mm], [300 mm, 57 mm], [340 mm, 57 mm], [380 mm, 57 mm], [420 mm, 57 mm], [460 mm, 57 mm], [500 mm, 57 mm]]) + repeat(circle(r: 4.3 mm), at: [[-500 mm, 61 mm], [-460 mm, 61 mm], [-420 mm, 61 mm], [-380 mm, 61 mm], [-340 mm, 61 mm], [-300 mm, 61 mm], [-260 mm, 61 mm], [-220 mm, 61 mm], [-180 mm, 61 mm], [-140 mm, 61 mm], [-100 mm, 61 mm], [-60 mm, 61 mm], [-20 mm, 61 mm], [20 mm, 61 mm], [60 mm, 61 mm], [100 mm, 61 mm], [140 mm, 61 mm], [180 mm, 61 mm], [220 mm, 61 mm], [260 mm, 61 mm], [300 mm, 61 mm], [340 mm, 61 mm], [380 mm, 61 mm], [420 mm, 61 mm], [460 mm, 61 mm], [500 mm, 61 mm]]) - repeat(circle(d: 6.02 mm), at: [[-500 mm, 61 mm], [-460 mm, 61 mm], [-420 mm, 61 mm], [-380 mm, 61 mm], [-340 mm, 61 mm], [-300 mm, 61 mm], [-260 mm, 61 mm], [-220 mm, 61 mm], [-180 mm, 61 mm], [-140 mm, 61 mm], [-100 mm, 61 mm], [-60 mm, 61 mm], [-20 mm, 61 mm], [20 mm, 61 mm], [60 mm, 61 mm], [100 mm, 61 mm], [140 mm, 61 mm], [180 mm, 61 mm], [220 mm, 61 mm], [260 mm, 61 mm], [300 mm, 61 mm], [340 mm, 61 mm], [380 mm, 61 mm], [420 mm, 61 mm], [460 mm, 61 mm], [500 mm, 61 mm]]) }
+  far_flange = extrude(far_plan, 3 mm)
+  arbor_seats = hole(panel.top, at: [[-340 mm, 39.0485 mm], [-360 mm, 84 mm], [-293.208 mm, 23.8448 mm], [-327.2661 mm, -8.4751 mm]], d: 8.02 mm)
+  disc_seats = hole(panel.top, at: [[-247.1206 mm, 27.0676 mm], [-297.5693 mm, -43.8663 mm]], d: 6.02 mm)
+  post_hole = hole(panel.top, at: [-383.6771 mm, 16.4 mm], d: 6.05 mm)
+  standoff_holes = hole(panel.top, at: [[-434 mm, -40 mm], [-426 mm, 64 mm], [-354 mm, -70 mm], [-240 mm, -62 mm], [-208 mm, -16 mm]], d: 4.3 mm)
+  bracket_holes = hole(panel.top, at: [[-480 mm, 93 mm], [-480 mm, 75 mm], [-400 mm, 93 mm], [-400 mm, 75 mm], [40 mm, 93 mm], [40 mm, 75 mm], [480 mm, 93 mm], [480 mm, 75 mm], [-369 mm, 98.6 mm], [-351 mm, 98.6 mm]], d: 3.3 mm)
+  holder_taps = hole(panel.top, at: [[-200.586 mm, 20.394 mm], [-220.723 mm, -11.8319 mm], [-220.723 mm, 65.967 mm], [-200.586 mm, 33.7412 mm], [-256.1237 mm, -66.0532 mm], [-286.0681 mm, -89.4484 mm], [-260.4431 mm, -15.0281 mm], [-251.2501 mm, -51.8993 mm]], thread: "M3")
+  sketch key_plan_0 on xy(9 mm) { key = circle(d: 11 mm, center: [-468 mm, 56 mm]) + slot(from: [-468 mm, 56 mm], to: [-458 mm, 56 mm], width: 5.4 mm) }
+  sketch key_plan_1 on xy(9 mm) { key = circle(d: 11 mm, center: [-468 mm, -56 mm]) + slot(from: [-468 mm, -56 mm], to: [-458 mm, -56 mm], width: 5.4 mm) }
+  sketch key_plan_2 on xy(9 mm) { key = circle(d: 11 mm, center: [448 mm, 56 mm]) + slot(from: [448 mm, 56 mm], to: [458 mm, 56 mm], width: 5.4 mm) }
+  sketch key_plan_3 on xy(9 mm) { key = circle(d: 11 mm, center: [448 mm, -56 mm]) + slot(from: [448 mm, -56 mm], to: [458 mm, -56 mm], width: 5.4 mm) }
+  key_0 = cut(key_plan_0)
+  key_1 = cut(key_plan_1)
+  key_2 = cut(key_plan_2)
+  key_3 = cut(key_plan_3)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

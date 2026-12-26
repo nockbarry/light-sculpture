@@ -1,0 +1,39 @@
+partdown 3
+part "Socket bridge" {
+  material "PETG"
+  color "#3a3d43"
+  made by print(walls: 4, infill: 40, supports: true)
+  or made by print(process: "SLS"), material "PA12"
+  param pivot = 20.5 mm in 20..22 mm "Pivot height"
+  param socket_d = 12.3 mm in 12.1..12.6 mm "Socket for the 12 mm ball"
+  param keeper_reach = 30 mm in 12..30 mm "Reach of the lower keeper arm"
+  let r = socket_d / 2
+  // Three long arms stand on the board, three short ones keep the idler gears in.
+  sketch arm_plan on xy(9 mm) {
+    long = spin(turn(rect(32 mm, 8 mm, center: [16 mm, 0]), 90 deg), count: 3)
+    ends = spin(circle(d: 8.5 mm, center: [0, 32 mm]), count: 3)
+    short_a = turn(rect(30 mm, 8 mm, center: [15 mm, 0]), 30 deg)
+    short_b = turn(rect(30 mm, 8 mm, center: [15 mm, 0]), 150 deg)
+    short_c = turn(rect(keeper_reach, 8 mm, center: [keeper_reach / 2, 0]), 270 deg)
+    middle = circle(d: 17.4 mm)
+    outline = long + ends + short_a + short_b + short_c - middle
+  }
+  arms = extrude(arm_plan, 3 mm)
+  // Tower with a ball socket at the top. Below the ball it flares, so the tail can swing.
+  sketch tower_plan on xz {
+    half = path([8.7 mm, pivot - 11.5 mm],
+      line([r * sin(56 deg), pivot - r * cos(56 deg)]),
+      arc([r * sin(66.5 deg), pivot + r * cos(66.5 deg)], through: [r, pivot]),
+      line([6.4 mm, pivot + 3.1 mm]), line([7.6 mm, pivot + 3.1 mm]), line([7.75 mm, pivot - 3.6 mm]), line([10.4 mm, pivot - 11.5 mm]))
+  }
+  tower = revolve(tower_plan, axis: y)
+  // Six fingers let the ball snap in from the front.
+  sketch slit_plan on xy(pivot + 4 mm) { slits = spin(rect(30 mm, 1.2 mm, center: [15 mm, 0]), count: 6) }
+  slits = cut(slit_plan, depth: 12.5 mm)
+  sketch foot_plan on xy(3 mm) { feet = spin(circle(d: 8.5 mm, center: [0, 32 mm]), count: 3) }
+  feet = extrude(foot_plan, 8 mm)
+  sketch pilot_plan on xy(3 mm) { pilots = spin(circle(d: 2.6 mm, center: [0, 32 mm]), count: 3) }
+  pilots = cut(pilot_plan, depth: 7 mm, from: -7 mm)
+  frame print_bed = place(origin: [0, 0, 3 mm], z: [0, 0, -1])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

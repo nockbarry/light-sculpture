@@ -1,0 +1,16 @@
+partdown 3
+part "Case door" {
+  material "Acrylic, clear" (density: 1190 kg/m3)
+  color "#dcebf0"
+  made by laser
+  or made by saw then drill
+  // Origin at the hinge pin. x runs toward the lock, z = 0 is the pin's line.
+  sketch plan on xy(-2.5 mm) { sheet = rect(267 mm, 890 mm, center: [137.5 mm, 0], corner: 3 mm) }
+  sheet = extrude(plan, 4 mm)
+  lock_hole = hole(sheet.top, at: [[246 mm, -107 mm]], d: 19.2 mm)
+  // Pin line, pointing up.
+  frame hinge_line = place(origin: [0, 0, 0], z: [0, -1, 0], x: [-1, 0, 0])
+  frame lock = place(origin: [246 mm, -107 mm, 1.5 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

@@ -1,0 +1,21 @@
+partdown 3
+part "Camshaft bevel" {
+  material "PETG"
+  color "#26272a"
+  made by print(walls: 5, infill: 100, layer: 0.12 mm)
+  // The spacer for the one gap that carries the drive. Same flats as the others. Its cone's tip is at the origin.
+  sketch small on xy(4.9 mm) { teeth = gear(14, module: 0.7 mm, cone: 45 deg, backlash: 0.28 mm) }
+  sketch large on xy(7 mm) { teeth = gear(14, module: 1 mm, cone: 45 deg, backlash: 0.4 mm) }
+  teeth = loft([small, large])
+  sketch sleeve_plan on xy(-9 mm) { sleeve = circle(r: 4.15 mm) }
+  sleeve = extrude(sleeve_plan, 18.2 mm)
+  sketch high_plan on xy(8.8 mm) { high = turn((circle(r: 5.95 mm) - rect(10 mm, 20 mm, center: [9.66 mm, 0])), -160 deg) }
+  high = extrude(high_plan, 2.6 mm)
+  sketch low_plan on xy(-11.4 mm) { low = (circle(r: 5.95 mm) - rect(10 mm, 20 mm, center: [9.66 mm, 0])) }
+  low = extrude(low_plan, 2.8 mm)
+  sketch bore_plan on high.top { bore = circle(d: 6.1 mm) }
+  bore = cut(bore_plan)
+  frame print_bed = place(low.bottom, at: [0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

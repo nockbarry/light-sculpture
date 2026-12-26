@@ -1,0 +1,20 @@
+partdown 3
+part "Camshaft pinion and bevel" {
+  material "PETG"
+  color "#26272a"
+  made by print(walls: 5, infill: 100, layer: 0.12 mm)
+  param twist = 0 deg in -30..30 deg "Bevel turned against the teeth below"
+  // One print. 14 teeth below, a 45 degree bevel on top. It turns on a fixed pin, on two bearings inside.
+  sketch spur_plan on xy(0.6 mm) { teeth = gear(14, module: 1 mm, backlash: 0.2 mm) }
+  spur = extrude(spur_plan, 3.8 mm)
+  sketch neck_plan on xy(4.4 mm) { neck = circle(r: 5.7 mm) }
+  neck = extrude(neck_plan, 14.8 mm)
+  sketch large on xy(19.2 mm) { teeth = turn(gear(14, module: 1 mm, cone: 45 deg, backlash: 0.4 mm), twist) }
+  sketch small on xy(21.3 mm) { teeth = turn(gear(14, module: 0.7 mm, cone: 45 deg, backlash: 0.28 mm), twist) }
+  bevel = loft([large, small])
+  bearing_bore = hole(spur.bottom, at: [0, 0], d: 8.04 mm, depth: 6 mm)
+  pin_room = hole(spur.bottom, at: [0, 0], d: 4.8 mm, depth: 12.4 mm)
+  frame print_bed = place(spur.bottom, at: [0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

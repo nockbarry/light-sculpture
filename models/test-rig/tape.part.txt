@@ -1,0 +1,10 @@
+partdown 3
+part "Foam tape" {
+  material "Acrylic foam tape" (density: 700 kg/m3)
+  color "#b9b4a8"
+  bought
+  designation "Double-sided acrylic foam tape, 0.5 mm × 25 mm, 40 mm piece"
+  sketch plan on xy(3 mm) { pad = rect(25 mm, 40 mm, center: [0, -9.75 mm]) }
+  pad = extrude(plan, 0.5 mm)
+  frame pivot = place(origin: [0, 0, 0], z: [0, 1, 0], x: [1, 0, 0])
+}

@@ -1,0 +1,12 @@
+partdown 3
+part "Cable tie" {
+  material "PA66" (density: 1140 kg/m3)
+  color "#f2f0ea"
+  bought
+  designation "Cable tie, 2.5 × 100 mm"
+  param lift = 0 mm in 0..4 mm "Rise of the motor here"
+  // Shown closed, without its head.
+  sketch loop_plan on yz { ring_shape = rect(16.2 mm, 14.4 mm + lift, center: [0, 7.4 mm + lift / 2]) - rect(14.2 mm, 12.4 mm + lift, center: [0, 7.4 mm + lift / 2]) }
+  loop = extrude(loop_plan, 2.5 mm, both: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

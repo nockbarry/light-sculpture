@@ -1,0 +1,68 @@
+partdown 3
+part "Motor mount" {
+  material "PETG"
+  color "#3a3d43"
+  made by print(walls: 4, infill: 40, supports: true)
+  or made by print(process: "SLS"), material "PA12"
+  param deck_t = 3 mm in 3..3.2 mm "Board thickness"
+  // The worm's axis leans by its own lead angle, so that plain straight gear teeth mesh with it.
+  let lean = 6.34 deg
+  let slew = 0 deg
+  let off = 29.6 mm
+  let t = [cos(lean), 0, sin(lean)]
+  let ox = 0 mm
+  let oy = off
+  let oz = 6.5 mm
+  // Plate that fills the window in the back board.
+  sketch deck_plan on xy { plate = rect(59.2 mm, 17.7 mm, center: [16.5 mm, 29.35 mm], corner: 2 mm) }
+  deck = extrude(deck_plan, deck_t)
+  // Two ears lie on the board and take a screw each.
+  sketch ear_plan on xy(deck_t) {
+    left_ear = rect(14 mm, 10 mm, center: [-17 mm, 31 mm], corner: 2 mm)
+    lower_ear = rect(14 mm, 17 mm, center: [23 mm, 43.5 mm], corner: 2 mm)
+  }
+  ears = extrude(ear_plan, 7 mm)
+  sketch ear_root_plan on xy(1 mm) { root = rect(3.4 mm, 10 mm, center: [-11.3 mm, 31 mm]) }
+  ear_root = extrude(ear_root_plan, 9 mm)
+  // Block that carries the motor and the worm.
+  frame worm_axis = place(origin: [ox, oy, oz], z: [t[0], t[1], t[2]], x: [-sin(slew), cos(slew), 0])
+  frame flat = place(origin: [ox, oy, deck_t - 0.5 mm], z: [0, 0, 1], x: [cos(slew), sin(slew), 0])
+  sketch mount_plan on flat {
+    end_wall = rect(2.4 mm, 12.6 mm, center: [11.8 mm, 1.4 mm])
+    tail_wall = rect(2.5 mm, 10 mm, center: [-9.75 mm, 1 mm])
+  }
+  mounts = extrude(mount_plan, 9.6 mm)
+  sketch cradle_plan on flat {
+    lower_wall = rect(15 mm, 16.6 mm, center: [28.6 mm, 0])
+    upper_wall = rect(24 mm, 8 mm, center: [24.1 mm, 4.3 mm])
+  }
+  cradle = extrude(cradle_plan, 7.5 mm)
+
+  // Pocket for the gearbox and motor, open at the far end and at the front.
+  frame gearbox_face = place(origin: [ox + 13 mm * t[0], oy + 13 mm * t[1], oz + 13 mm * t[2]], z: [-t[0], -t[1], -t[2]], x: [-sin(slew), cos(slew), 0])
+  sketch motor_plan on gearbox_face { bay = rect(12.4 mm, 25.1 mm, center: [0, -7.5 mm]) }
+  motor_bay = cut(motor_plan, depth: 45 mm)
+  sketch shaft_plan on gearbox_face { bore = circle(d: 5 mm) + rect(5 mm, 12 mm, center: [0, -6 mm]) }
+  shaft_slot = cut(shaft_plan, depth: 5 mm, both: true)
+
+  // The worm sits in an opening, its tail in an open-fronted snap bearing.
+  sketch worm_plan on flat { opening = rect(19 mm, 12.4 mm, center: [1.1 mm, 0]) }
+  worm_opening = cut(worm_plan, both: true, depth: 60 mm)
+  frame tail_face = place(origin: [ox - 7.4 mm * t[0], oy - 7.4 mm * t[1], oz - 7.4 mm * t[2]], z: [t[0], t[1], t[2]], x: [-sin(slew), cos(slew), 0])
+  sketch tail_plan on tail_face { bearing = circle(d: 5.3 mm) + rect(4.6 mm, 12 mm, center: [0, 6 mm]) }
+  tail_slot = cut(tail_plan, depth: 5 mm)
+
+  // Two cable ties hold the motor down. They lie in grooves in the back.
+  sketch tie_plan on flat {
+    holes = repeat(rect(3.4 mm, 1.8 mm), at: [[16.5 mm, -7.6 mm], [16.5 mm, 7.6 mm], [24 mm, -7.6 mm], [24 mm, 7.6 mm]])
+  }
+  tie_holes = cut(tie_plan, both: true, depth: 60 mm)
+  frame flat_back = place(origin: [ox, oy, 0], z: [0, 0, -1], x: [cos(slew), sin(slew), 0])
+  sketch groove_plan on flat_back { grooves = repeat(rect(3.4 mm, 17 mm), at: [[16.5 mm, 0], [24 mm, 0]]) }
+  tie_grooves = cut(groove_plan, depth: 1.4 mm)
+
+
+  ear_pilots = hole(ears.bottom, at: [[-19 mm, 31 mm, 3 mm], [23 mm, 45 mm, 3 mm]], d: 2.6 mm, depth: 6 mm)
+  frame print_bed = place(origin: [0, 0, 0], z: [0, 0, -1])
+  frame mount = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

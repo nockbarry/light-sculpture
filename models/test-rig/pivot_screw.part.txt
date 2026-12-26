@@ -1,0 +1,16 @@
+partdown 3
+part "Pivot screw" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#8e9298"
+  bought
+  designation "M3 × 30 mm socket head cap screw, partly threaded (ISO 4762)"
+  // The plain part under the head is the bearing. Its thread is drawn at the hole's size.
+  sketch head_plan on xy { head = circle(d: 5.5 mm) }
+  head = extrude(head_plan, 3 mm, down: true)
+  sketch plain_plan on xy { plain = circle(d: 3 mm) }
+  plain = extrude(plain_plan, 11.5 mm)
+  sketch thread_plan on plain.top { rod = circle(d: 2.6 mm) }
+  rod = extrude(thread_plan, 18.5 mm)
+  socket = hole(head.end, at: [0, 0], d: 2.5 mm, depth: 1.5 mm)
+  frame under_head = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

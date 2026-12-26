@@ -1,0 +1,22 @@
+partdown 3
+part "Slat clip" {
+  material "PETG"
+  color "#1b1c1f"
+  made by print(walls: 4, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+  // Tapes to the slat's back and grips the axle. The nose touches only the bearing's inner ring. The thread below takes a balance screw.
+  sketch plan on xz(90 mm) { block = polygon([[-12 mm, 4.3 mm], [-12 mm, 2.3 mm], [-6 mm, -1 mm], [-6 mm, -10 mm], [6 mm, -10 mm], [6 mm, -1 mm], [12 mm, 2.3 mm], [12 mm, 4.3 mm]]) }
+  block = extrude(plan, 13.8 mm)
+  sketch nose_plan on xz(103 mm) { nose = circle(r: 2.2 mm) }
+  nose = extrude(nose_plan, 1.2 mm)
+  frame end = place(origin: [0, -104.2 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+  bore = hole(end, at: [0, 0], d: 3.05 mm)
+  frame below = place(origin: [0, -96.5 mm, -10 mm], z: [0, 0, -1], x: [1, 0, 0])
+  tail_hole = hole(below, at: [0, 0], d: 6.8 mm, depth: 7.5 mm)
+  frame side = place(origin: [6 mm, -93 mm, 0], z: [1, 0, 0], x: [0, 1, 0])
+  grub_hole = hole(side, at: [0, 0], d: 2.5 mm, depth: 5 mm)
+  frame grub = place(origin: [1.5 mm, -93 mm, 0], z: [1, 0, 0], x: [0, 1, 0])
+  frame print_bed = place(block.bottom, at: [0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

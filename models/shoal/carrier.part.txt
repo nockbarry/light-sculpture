@@ -1,0 +1,20 @@
+partdown 3
+part "Mirror carrier" {
+  material "PETG"
+  color "#e8e4da"
+  made by print(walls: 4, infill: 60, layer: 0.12 mm)
+  or made by print(process: "SLA"), material "Tough resin" (density: 1150 kg/m3)
+  param ball_d = 12 mm in 11.8..12.2 mm "Ball"
+  let r = ball_d / 2
+  // Pad for the mirror, neck, ball and tail, turned in one shape. The ball's center is the origin.
+  sketch half_plan on xz {
+    half = path([0, -11 mm], line([3.25 mm, -11 mm]), line([3.25 mm, -sqrt(r * r - 3.25 mm * 3.25 mm)]),
+      arc([4.1 mm, sqrt(r * r - 4.1 mm * 4.1 mm)], through: [r, 0]),
+      line([4.1 mm, 6.2 mm]), line([13 mm, 6.2 mm]), line([13 mm, 8.2 mm]), line([0, 8.2 mm]))
+  }
+  body = revolve(half_plan, axis: y)
+  stud_pilot = hole(body.bottom, at: [0, 0], d: 2.6 mm, depth: 7 mm)
+  frame print_bed = place(body.top, at: [0, 0])
+  frame ball = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame stud_seat = place(origin: [0, 0, -11 mm], z: [0, 0, -1], x: [1, 0, 0])
+}

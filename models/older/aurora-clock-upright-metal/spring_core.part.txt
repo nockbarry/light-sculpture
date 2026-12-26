@@ -1,0 +1,13 @@
+partdown 3
+part "Spring core" {
+  material "PETG"
+  color "#1b1c1f"
+  made by print(walls: 4, infill: 100)
+  or made by print(process: "SLS"), material "PA12"
+  // Fixed to the post. The spring's inner end hooks into its slot.
+  sketch plan on xy(26 mm) { ring = circle(r: 5.2 mm) - circle(d: 6.05 mm) - rect(3 mm, 0.6 mm, center: [4.6 mm, 0]) }
+  ring = extrude(plan, 8.6 mm)
+  frame print_bed = place(ring.bottom, at: [0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

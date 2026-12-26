@@ -1,0 +1,16 @@
+partdown 3
+part "Upright" {
+  material "6063-T5" (density: 2700 kg/m3)
+  color "#b4b9be"
+  made by saw then drill
+  param thick = 3 mm in 3..4 mm "Thickness"
+  // 60 × 3 mm flat bar, set edge-on to the wall.
+  sketch plan on xy { bar = rect(1095 mm, 60 mm, center: [429.5 mm, 33 mm], corner: 2 mm) }
+  bar = extrude(plan, thick)
+  bearings = hole(bar.top, at: [[0, 52 mm], [165 mm, 52 mm], [225 mm, 52 mm], [285 mm, 52 mm], [345 mm, 52 mm], [405 mm, 52 mm], [465 mm, 52 mm], [525 mm, 52 mm], [585 mm, 52 mm], [645 mm, 52 mm], [705 mm, 52 mm], [765 mm, 52 mm], [825 mm, 52 mm], [885 mm, 52 mm], [945 mm, 52 mm]], d: 11.05 mm)
+  rail_screws = hole(bar.top, at: [[-106 mm, 10 mm], [122 mm, 10 mm], [965 mm, 10 mm]], d: 5.4 mm)
+  frame seats = axis(bearings, at: bar.bottom)
+  frame rail_seats = axis(rail_screws, at: bar.top)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

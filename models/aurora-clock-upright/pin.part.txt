@@ -1,0 +1,13 @@
+partdown 3
+part "Dowel pin" {
+  material "304 stainless"
+  color "#b9bec3"
+  bought
+  param d = 3 mm in 3..4 mm "Across"
+  param length = 12 mm in 8..60 mm "Length"
+  designation "Dowel pin, {d:mm} × {length:mm} mm, stainless"
+  sketch plan on xy { rod = circle(d: d) }
+  rod = extrude(plan, length)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

@@ -1,0 +1,22 @@
+partdown 3
+part "Bead chain loop" {
+  material "304 stainless" (density: 7900 kg/m3)
+  color "#9ba0a6"
+  bought
+  // rough: drawn as a smooth cord. The real one has 4.5 mm balls 6 mm apart.
+  param front_drop = 360 mm in 40..900 mm "Weight pulley below the shaft"
+  param back_drop = 415 mm in 40..900 mm "Small pulley below the shaft"
+  designation "Endless stainless bead chain, 4.5 mm balls at 6 mm, loop about 1.7 m, metal joiner"
+  let r = 15.3775 mm
+  let half = 20 mm
+  sketch front_plan on xz { strands = circle(d: 2.2 mm, center: [half, r]) + circle(d: 2.2 mm, center: [-half, r]) }
+  front = extrude(front_plan, front_drop)
+  sketch back_plan on xz { strands = circle(d: 2.2 mm, center: [half, -r]) + circle(d: 2.2 mm, center: [-half, -r]) }
+  back = extrude(back_plan, back_drop)
+  arc_right = tube(along: spline([[half, r * sin(0 deg), r * cos(0 deg)], [half, r * sin(15 deg), r * cos(15 deg)], [half, r * sin(30 deg), r * cos(30 deg)], [half, r * sin(45 deg), r * cos(45 deg)], [half, r * sin(60 deg), r * cos(60 deg)], [half, r * sin(75 deg), r * cos(75 deg)], [half, r * sin(90 deg), r * cos(90 deg)], [half, r * sin(105 deg), r * cos(105 deg)], [half, r * sin(120 deg), r * cos(120 deg)], [half, r * sin(135 deg), r * cos(135 deg)], [half, r * sin(150 deg), r * cos(150 deg)], [half, r * sin(165 deg), r * cos(165 deg)], [half, r * sin(180 deg), r * cos(180 deg)]]), d: 2.2 mm)
+  arc_left = tube(along: spline([[-half, r * sin(0 deg), r * cos(0 deg)], [-half, r * sin(15 deg), r * cos(15 deg)], [-half, r * sin(30 deg), r * cos(30 deg)], [-half, r * sin(45 deg), r * cos(45 deg)], [-half, r * sin(60 deg), r * cos(60 deg)], [-half, r * sin(75 deg), r * cos(75 deg)], [-half, r * sin(90 deg), r * cos(90 deg)], [-half, r * sin(105 deg), r * cos(105 deg)], [-half, r * sin(120 deg), r * cos(120 deg)], [-half, r * sin(135 deg), r * cos(135 deg)], [-half, r * sin(150 deg), r * cos(150 deg)], [-half, r * sin(165 deg), r * cos(165 deg)], [-half, r * sin(180 deg), r * cos(180 deg)]]), d: 2.2 mm)
+  arc_front = tube(along: spline([[half * cos(0 deg), -front_drop - half * sin(0 deg), r], [half * cos(15 deg), -front_drop - half * sin(15 deg), r], [half * cos(30 deg), -front_drop - half * sin(30 deg), r], [half * cos(45 deg), -front_drop - half * sin(45 deg), r], [half * cos(60 deg), -front_drop - half * sin(60 deg), r], [half * cos(75 deg), -front_drop - half * sin(75 deg), r], [half * cos(90 deg), -front_drop - half * sin(90 deg), r], [half * cos(105 deg), -front_drop - half * sin(105 deg), r], [half * cos(120 deg), -front_drop - half * sin(120 deg), r], [half * cos(135 deg), -front_drop - half * sin(135 deg), r], [half * cos(150 deg), -front_drop - half * sin(150 deg), r], [half * cos(165 deg), -front_drop - half * sin(165 deg), r], [half * cos(180 deg), -front_drop - half * sin(180 deg), r]]), d: 2.2 mm)
+  arc_back = tube(along: spline([[half * cos(0 deg), -back_drop - half * sin(0 deg), -r], [half * cos(15 deg), -back_drop - half * sin(15 deg), -r], [half * cos(30 deg), -back_drop - half * sin(30 deg), -r], [half * cos(45 deg), -back_drop - half * sin(45 deg), -r], [half * cos(60 deg), -back_drop - half * sin(60 deg), -r], [half * cos(75 deg), -back_drop - half * sin(75 deg), -r], [half * cos(90 deg), -back_drop - half * sin(90 deg), -r], [half * cos(105 deg), -back_drop - half * sin(105 deg), -r], [half * cos(120 deg), -back_drop - half * sin(120 deg), -r], [half * cos(135 deg), -back_drop - half * sin(135 deg), -r], [half * cos(150 deg), -back_drop - half * sin(150 deg), -r], [half * cos(165 deg), -back_drop - half * sin(165 deg), -r], [half * cos(180 deg), -back_drop - half * sin(180 deg), -r]]), d: 2.2 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

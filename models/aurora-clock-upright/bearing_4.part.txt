@@ -1,0 +1,11 @@
+partdown 3
+part "Ball bearing" {
+  material "52100 steel" (density: 7800 kg/m3)
+  color "#b9bec3"
+  bought
+  designation "MR84ZZ ball bearing, 4 × 8 × 3 mm"
+  sketch plan on xy { ring = circle(d: 8 mm) - circle(d: 4 mm) }
+  ring = extrude(plan, 3 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

@@ -1,0 +1,11 @@
+partdown 3
+part "Camshaft rod" {
+  material "304 stainless"
+  color "#b9bec3"
+  bought
+  designation "Ground stainless shaft, 6 mm h6, 1000 mm"
+  sketch plan on xy(-500 mm) { rod = circle(d: 6 mm) }
+  rod = extrude(plan, 1000 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

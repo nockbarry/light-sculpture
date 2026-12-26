@@ -1,0 +1,13 @@
+partdown 3
+part "Flanged bearing" {
+  material "52100 steel" (density: 7800 kg/m3)
+  color "#b9bec3"
+  bought
+  designation "MF63ZZ flanged ball bearing, 3 × 6 × 2.5 mm"
+  sketch plan on xy { ring = circle(d: 6 mm) - circle(d: 3 mm) }
+  ring = extrude(plan, 1.9 mm)
+  sketch flange_plan on xy(-0.6 mm) { flange = circle(d: 7.2 mm) - circle(d: 3 mm) }
+  flange = extrude(flange_plan, 0.6 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

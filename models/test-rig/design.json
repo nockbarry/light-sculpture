@@ -1,0 +1,29 @@
+{
+ "v": 1,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-24T21:40:00Z"
+ },
+ "title": "Aurora flat-drive test rig",
+ "units": "metric",
+ "couldInjure": true,
+ "risks": [],
+ "suggest": [
+  {
+   "title": "Try it",
+   "about": "Run both rows and watch the wave"
+  },
+  {
+   "title": "Build it",
+   "about": "Print, buy, assemble and hang it"
+  },
+  {
+   "title": "Show motion",
+   "about": "Turn each row and see the strips"
+  },
+  {
+   "title": "Check stiffness",
+   "about": "How far does the fork bend?"
+  }
+ ]
+}

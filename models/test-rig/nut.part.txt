@@ -1,0 +1,10 @@
+partdown 3
+part "Nut" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#a9adb3"
+  bought
+  designation "M3 hex nut (ISO 4032)"
+  sketch plan on xy { nut = ngon(6, across: 5.5 mm) - circle(d: 3.02 mm) }
+  nut = extrude(plan, 2.4 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

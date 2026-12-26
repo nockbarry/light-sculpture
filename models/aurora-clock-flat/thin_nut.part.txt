@@ -1,0 +1,11 @@
+partdown 3
+part "Thin nut" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#5a5e63"
+  bought
+  designation "M6 thin lock nut, 3.2 mm"
+  sketch plan on xy { nut = ngon(6, across: 10 mm) - circle(d: 6 mm) }
+  nut = extrude(plan, 3.2 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

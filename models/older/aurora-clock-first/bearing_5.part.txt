@@ -1,0 +1,14 @@
+partdown 3
+part "Flanged bearing" {
+  material "52100 steel" (density: 7800 kg/m3)
+  color "#b9bec3"
+  bought
+  designation "F685ZZ flanged ball bearing, 5 × 11 × 5 mm"
+  // z = 0 is where the flange meets the plate.
+  sketch plan on xy { ring = circle(d: 11 mm) - circle(d: 5 mm) }
+  ring = extrude(plan, 4 mm)
+  sketch flange_plan on xy(-1 mm) { flange = circle(d: 12.5 mm) - circle(d: 5 mm) }
+  flange = extrude(flange_plan, 1 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

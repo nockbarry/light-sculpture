@@ -1,0 +1,15 @@
+partdown 3
+part "Controller board" {
+  material "FR4" (density: 1850 kg/m3)
+  color "#22463a"
+  bought
+  designation "ESP32-C3 SuperMini board, about 22.5 × 18 mm, no header pins"
+  // rough: outline only. Stuck down with foam tape.
+  sketch pad_plan on xy(3 mm) { pad = rect(12 mm, 16 mm) }
+  pad = extrude(pad_plan, 1.2 mm)
+  sketch board_plan on xy(4.2 mm) { board = rect(18 mm, 22.5 mm) }
+  board = extrude(board_plan, 1.2 mm)
+  sketch chip_plan on board.top { chips = rect(9 mm, 7.5 mm, center: [0, -7.5 mm]) + rect(6 mm, 6 mm, center: [0, 3 mm]) }
+  chips = extrude(chip_plan, 2.6 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

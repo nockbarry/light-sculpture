@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Light Museum</title>
+<meta name="claude:search" content="A walkable 3D museum of moving mirror sculptures. Visitors look around, walk through nine rooms, take a guided tour or jump to a piece from a list. A sunlit hall with a gridded skylight, a gallery facing a sunset glow, a dark spotlit room, a white gallery, and a south wing: a giant clockwork over a red horizon, a star caught in a swarm of mirrors, a tunnel of turning frames, a sea room with a mirror leviathan, and a black hole. Also known as a virtual gallery, 3D exhibition or kinetic art walkthrough.">
+<style>
+:root{color-scheme:dark;--ink:#f3efe7;--dim:#c3bdb1;--veil:rgba(18,17,16,.72);--line:rgba(243,239,231,.2);--sun:#f2b45c}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:#121110;color:var(--ink);font:15px/1.5 "Avenir Next","Segoe UI",system-ui,sans-serif}
+[hidden]{display:none!important}
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:44px;padding:0 16px;border-radius:4px}button:hover{background:rgba(243,239,231,.12)}button:focus-visible,canvas:focus-visible{outline:2px solid var(--sun);outline-offset:-2px}
+#bar{position:fixed;top:max(14px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right));display:flex;background:var(--veil);border-radius:6px}
+#bar button[aria-pressed=true],#bar button[aria-expanded=true]{color:var(--sun)}
+#label{position:fixed;left:max(20px,env(safe-area-inset-left));bottom:max(20px,env(safe-area-inset-bottom));width:min(400px,calc(100vw - 40px));background:var(--veil);padding:14px 18px 16px;border-radius:6px;transition:opacity .4s;pointer-events:none}
+#label.off{opacity:0}#label h2{margin:0 0 2px;font-size:21px;font-weight:600;line-height:1.25;text-wrap:balance}#label p{margin:0;color:var(--dim)}
+#list{position:fixed;top:calc(max(14px,env(safe-area-inset-top)) + 52px);right:max(14px,env(safe-area-inset-right));bottom:20px;width:min(270px,calc(100vw - 28px));overflow:auto;background:rgba(18,17,16,.9);border-radius:6px;padding:8px 0 12px}
+#list h3{margin:12px 18px 2px;font-size:14px;font-weight:600;color:var(--sun)}#list button{display:block;width:100%;text-align:left;border-radius:0;padding:0 18px;min-height:38px}
+#hello{position:fixed;inset:0;display:grid;place-content:center;justify-items:center;gap:10px;padding:24px;text-align:center;background:rgba(18,17,16,.45);transition:opacity .6s}#hello.off{opacity:0;pointer-events:none}
+#hello h1{margin:0;font-size:clamp(40px,7vw,76px);font-weight:300;line-height:1.05;letter-spacing:-.02em}#hello p{margin:0;max-width:44ch;text-shadow:0 1px 10px #000}#hello div{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:12px}
+#hello button{background:var(--ink);color:#161412;font-weight:600;padding:0 24px}#hello button+button{background:var(--veil);color:var(--ink)}
+#dot{position:fixed;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.45);opacity:0;pointer-events:none}.held #dot{opacity:.75}
+#tip{position:fixed;top:max(14px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);background:var(--veil);padding:10px 16px;border-radius:6px;transition:opacity .5s;pointer-events:none;text-align:center;width:max-content;max-width:calc(100vw - 28px)}#tip.off{opacity:0}.held #bar{visibility:hidden}
+#err{position:fixed;inset:auto 20px 20px;background:#5a1f16;padding:14px 18px;border-radius:6px}
+@media(max-width:600px){#label{bottom:max(12px,env(safe-area-inset-bottom));left:12px;width:calc(100vw - 24px)}#label p{font-size:14px;line-height:1.4}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head><body>
+<canvas id="view" tabindex="0" aria-label="Museum view. Move the mouse or drag to look, W A S D to walk."></canvas>
+<nav id="bar" hidden><button id="tour" aria-pressed="false">Tour</button><button id="map" aria-expanded="false" aria-controls="list">Find a piece</button></nav>
+<div id="list" hidden></div>
+<div id="dot"></div><div id="tip" class="off">Click to walk where you look. M finds a piece, T starts the tour, Esc frees the mouse.</div>
+<section id="label" class="off" aria-live="polite"><h2></h2><p></p></section>
+<section id="hello"><h1>Light Museum</h1><p id="msg">Opening the doors…</p><div id="go" hidden><button id="walk">Walk around</button><button id="guided">Take the tour</button></div></section>
+<div id="err" role="alert" hidden></div>
+<script type="module" src="src/museum-main.js"></script></body></html>

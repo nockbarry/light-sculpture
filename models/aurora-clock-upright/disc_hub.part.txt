@@ -1,0 +1,19 @@
+partdown 3
+part "Brake hub and pinion" {
+  material "PETG"
+  color "#26272a"
+  made by print(walls: 5, infill: 60)
+  param rise = 9.55 mm in 6..24 mm "Pinion above the disc"
+  // Glued to the disc's top, on centre. z = 0 is the disc's top.
+  sketch flange_plan on xy { flange = circle(r: 12 mm) }
+  flange = extrude(flange_plan, 2.5 mm)
+  sketch neck_plan on xy(2.5 mm) { neck = circle(r: 6.8 mm) }
+  neck = extrude(neck_plan, rise - 2.5 mm)
+  sketch plan on xy(rise) { teeth = gear(12, module: 1 mm, backlash: 0.2 mm) }
+  teeth = extrude(plan, 6 mm)
+  frame top_end = place(origin: [0, 0, rise + 6 mm], z: [0, 0, 1], x: [1, 0, 0])
+  bore = hole(top_end, at: [0, 0], d: 4 mm, depth: rise + 6 mm - 4.1 mm)
+  frame print_bed = place(flange.bottom, at: [0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

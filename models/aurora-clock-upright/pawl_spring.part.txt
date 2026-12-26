@@ -1,0 +1,14 @@
+partdown 3
+part "Pawl spring" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#b9bec3"
+  bought
+  // rough: drawn as a rod between its two hooks.
+  param length = 6 mm in 3..16 mm "Length"
+  designation "Light tension spring, 0.2 mm wire, 2.5 to 3 mm across, about 10 mm long"
+  sketch plan on xy { coil = circle(d: 2.6 mm) }
+  coil = extrude(plan, length)
+  frame along = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

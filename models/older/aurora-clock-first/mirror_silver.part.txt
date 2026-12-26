@@ -1,0 +1,13 @@
+partdown 3
+part "Silver mirror strip" {
+  material "Acrylic mirror" (density: 1190 kg/m3)
+  color "#dfe6ea"
+  made by laser
+  or made by saw
+  param length = 300 mm in 100..500 mm "Length"
+  param wide = 54 mm in 40..56 mm "Width"
+  sketch plan on xz(-5 mm) { sheet = rect(wide, length, corner: 1.5 mm) }
+  sheet = extrude(plan, 1.5 mm, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

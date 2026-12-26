@@ -1,0 +1,10 @@
+partdown 3
+part "Rubber foot" {
+  material "Rubber" (density: 1100 kg/m3)
+  color "#33363b"
+  bought
+  designation "Self-adhesive rubber foot, 20 mm across, 4 mm thick"
+  sketch plan on xy { pad = circle(d: 20 mm) }
+  pad = extrude(plan, 4 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,12 @@
+partdown 3
+part "Aluminium rail" {
+  material "6063 aluminium" (density: 2700 kg/m3)
+  color "#1b1c1f"
+  bought
+  designation "2020 aluminium extrusion, slot 6, black anodised, 1000 mm"
+  // x is along the rail. Bought at this length and not cut.
+  sketch plan on yz(-500 mm) { bar = rect(20 mm, 20 mm, corner: 1 mm) - circle(d: 4.2 mm) - spin(rect(4 mm, 6.2 mm, center: [8.3 mm, 0]) + polygon([[8.2 mm, -5.5 mm], [8.2 mm, 5.5 mm], [6.6 mm, 5.5 mm], [4 mm, 2.8 mm], [4 mm, -2.8 mm], [6.6 mm, -5.5 mm]]), count: 4) }
+  bar = extrude(plan, 1000 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

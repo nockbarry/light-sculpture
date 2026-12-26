@@ -1,0 +1,14 @@
+partdown 3
+part "Drive belt" {
+  material "Neoprene" (density: 1200 kg/m3)
+  color "#2b2d31"
+  bought
+  designation "GT2 closed belt, 380 mm long (190 teeth), 6 mm wide"
+  param centres = 149.5 mm in 140..160 mm "Distance between shafts"
+  // rough: the teeth are left out.
+  sketch plan on xy(-3 mm) {
+    loop = slot(from: [0, 0], to: [0, -centres], width: 40.3 mm, end_width: 15.1 mm) - slot(from: [0, 0], to: [0, -centres], width: 37.5 mm, end_width: 12.3 mm)
+  }
+  loop = extrude(plan, 6 mm)
+  frame mid = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

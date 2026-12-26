@@ -1,0 +1,26 @@
+partdown 3
+part "Magnet holder" {
+  material "PETG"
+  color "#c98a3c"
+  made by print(walls: 4, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+  // Two magnets face each other across the disc. Slide it out to run faster. The slots stop it halfway, so some brake always remains.
+  sketch base_plan on xy { base = rect(33 mm, 26 mm, center: [39.5 mm, 0], corner: 2 mm) + rect(22 mm, 48 mm, center: [45 mm, 0], corner: 3 mm) - slot(from: [39 mm, 19 mm], to: [51 mm, 19 mm], width: 4.3 mm) - slot(from: [39 mm, -19 mm], to: [51 mm, -19 mm], width: 4.3 mm) }
+  base = extrude(base_plan, 4 mm)
+  sketch inner_plan on xy(2 mm) { inner = rect(33 mm, 26 mm, center: [39.5 mm, 0], corner: 2 mm) }
+  inner_arm = extrude(inner_plan, 8 mm)
+  sketch yoke_plan on xy(8 mm) { yoke = rect(8 mm, 26 mm, center: [52 mm, 0]) }
+  yoke = extrude(yoke_plan, 12 mm)
+  sketch outer_plan on xy(18 mm) { outer = rect(33 mm, 26 mm, center: [39.5 mm, 0], corner: 2 mm) }
+  outer_arm = extrude(outer_plan, 10 mm)
+  sketch near_plan on xy(10 mm) { pocket = circle(d: 20.2 mm, center: [33.2 mm, 0]) }
+  near_pocket = cut(near_plan, depth: 5 mm)
+  sketch far_plan on xy(23 mm) { pocket = circle(d: 20.2 mm, center: [33.2 mm, 0]) }
+  far_pocket = cut(far_plan, depth: 5 mm)
+  frame near = place(origin: [33.2 mm, 0, 5 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame far = place(origin: [33.2 mm, 0, 18 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame bolt_a = place(origin: [51 mm, 19 mm, 4 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame bolt_b = place(origin: [51 mm, -19 mm, 4 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

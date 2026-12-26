@@ -1,0 +1,21 @@
+partdown 3
+part "Winding sprocket and ratchet" {
+  material "PETG"
+  color "#33363b"
+  made by print(walls: 4, infill: 60)
+  or made by print(process: "SLS"), material "PA12"
+  sketch rim_plan on xy(9 mm) { rim = circle(r: 18.1775 mm) }
+  rim = extrude(rim_plan, 8 mm)
+  // A groove for the links and sixteen pockets for the 4.5 mm balls.
+  sketch groove_plan on xz { groove = rect(12 mm, 3.2 mm, center: [20.0775 mm, 13 mm]) }
+  link_groove = cut(groove_plan, axis: y)
+  sketch pocket_plan on xy(15.6 mm) { pockets = spin(slot(from: [15.3775 mm, 0], to: [23.3775 mm, 0], width: 5.2 mm), count: 16) }
+  ball_pockets = cut(pocket_plan, depth: 5.2 mm)
+  // Sixteen ratchet teeth. Two pawls catch them, each strong enough alone.
+  sketch ratchet_plan on xy { teeth = polygon([[0, 23 mm], [-7.271 mm, 17.5537 mm], [-8.8017 mm, 21.2492 mm], [-13.435 mm, 13.435 mm], [-16.2635 mm, 16.2635 mm], [-17.5537 mm, 7.271 mm], [-21.2492 mm, 8.8017 mm], [-19 mm, 0], [-23 mm, 0], [-17.5537 mm, -7.271 mm], [-21.2492 mm, -8.8017 mm], [-13.435 mm, -13.435 mm], [-16.2635 mm, -16.2635 mm], [-7.271 mm, -17.5537 mm], [-8.8017 mm, -21.2492 mm], [0, -19 mm], [0, -23 mm], [7.271 mm, -17.5537 mm], [8.8017 mm, -21.2492 mm], [13.435 mm, -13.435 mm], [16.2635 mm, -16.2635 mm], [17.5537 mm, -7.271 mm], [21.2492 mm, -8.8017 mm], [19 mm, 0], [23 mm, 0], [17.5537 mm, 7.271 mm], [21.2492 mm, 8.8017 mm], [13.435 mm, 13.435 mm], [16.2635 mm, 16.2635 mm], [7.271 mm, 17.5537 mm], [8.8017 mm, 21.2492 mm], [0, 19 mm]]) }
+  ratchet = extrude(ratchet_plan, 9 mm)
+  bearing_seat = hole(ratchet.bottom, at: [0, 0], d: 22.1 mm, depth: 7.2 mm)
+  bore_hole = hole(ratchet.bottom, at: [0, 0], d: 9 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

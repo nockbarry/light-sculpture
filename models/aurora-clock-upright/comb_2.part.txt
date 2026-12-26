@@ -1,0 +1,17 @@
+partdown 3
+part "Slat holder for two" {
+  material "PETG"
+  color "#1b1c1f"
+  made by print(walls: 4, infill: 40)
+  // Holds 2 slats. z = 0 is the rail's front and y = 0 the rail's middle. Each slat's bearing clicks into the open ring on a post.
+  sketch foot_plan on xz(-9 mm) { foot = rect(60 mm, 5 mm, center: [0, 2.5 mm]) }
+  foot = extrude(foot_plan, 16 mm)
+  sketch key_plan on xy(-1 mm) { keys = rect(8 mm, 5.8 mm, center: [-19.6 mm, 0]) + rect(8 mm, 5.8 mm, center: [19.6 mm, 0]) }
+  keys = extrude(key_plan, 1.5 mm)
+  sketch post_plan on xz(7 mm) { posts = rect(8.6 mm, 28.4 mm, center: [-19.6 mm, 18.8 mm]) + circle(r: 4.3 mm, center: [-19.6 mm, 33 mm]) + rect(8.6 mm, 28.4 mm, center: [19.6 mm, 18.8 mm]) + circle(r: 4.3 mm, center: [19.6 mm, 33 mm]) - circle(d: 6.04 mm, center: [-19.6 mm, 33 mm]) - polygon([[-22.32 mm, 33 mm], [-16.88 mm, 33 mm], [-16 mm, 38 mm], [-23.2 mm, 38 mm]]) - circle(d: 6.04 mm, center: [19.6 mm, 33 mm]) - polygon([[16.88 mm, 33 mm], [22.32 mm, 33 mm], [23.2 mm, 38 mm], [16 mm, 38 mm]]) }
+  posts = extrude(post_plan, 7 mm, down: true)
+  foot_holes = hole(foot.near([0, 0, 5 mm]), at: [[0, 0]], d: 4.4 mm)
+  frame print_bed = place(origin: [0, -7 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

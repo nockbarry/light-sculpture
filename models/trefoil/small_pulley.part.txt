@@ -1,0 +1,15 @@
+partdown 3
+part "Small pulley" {
+  material "6061-T6"
+  color "#b9bec3"
+  bought
+  designation "GT2 pulley, 20 teeth, 8 mm bore, for 6 mm belt"
+  sketch flange_plan on xy(-4.5 mm) { flange = circle(r: 8 mm) }
+  flange_low = extrude(flange_plan, 1 mm)
+  sketch drum_plan on xy(-4.5 mm) { drum = circle(r: 6.1 mm) }
+  drum = extrude(drum_plan, 9 mm)
+  sketch flange_b_plan on xy(3.5 mm) { flange = circle(r: 8 mm) }
+  flange_high = extrude(flange_b_plan, 6 mm)
+  bore = hole(flange_low.bottom, at: [0, 0], d: 8.02 mm)
+  frame mid = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

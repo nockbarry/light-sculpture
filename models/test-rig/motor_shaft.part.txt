@@ -1,0 +1,11 @@
+partdown 3
+part "Motor shaft" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#d9dbde"
+  bought
+  designation ""
+  // Comes with the motor. Drawn apart because it turns with the worm.
+  sketch shaft_plan on xy(12 mm) { shaft = circle(d: 3 mm) & rect(4 mm, 4 mm, center: [0, 1 mm]) }
+  shaft = extrude(shaft_plan, 9 mm, down: true)
+  frame shaft_seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

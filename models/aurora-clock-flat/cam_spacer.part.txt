@@ -1,0 +1,12 @@
+partdown 3
+part "Cam spacer" {
+  material "PETG"
+  color "#1b1c1f"
+  made by print(walls: 4, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+  sketch plan on xy(-9.0 mm) { ring = circle(d: 11 mm) - ngon(6, across: 6.2 mm) }
+  ring = extrude(plan, 18 mm)
+  frame print_bed = place(ring.bottom, at: [0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

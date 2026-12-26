@@ -1,0 +1,11 @@
+partdown 3
+part "Pawl sleeve" {
+  material "360 brass"
+  color "#d0a548"
+  bought
+  designation "Round brass spacer, 3.2 mm bore, 5 mm outside, 4 mm long"
+  sketch plan on xy { ring = circle(d: 5 mm) - circle(d: 3.2 mm) }
+  ring = extrude(plan, 4 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

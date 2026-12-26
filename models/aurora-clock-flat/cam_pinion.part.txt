@@ -1,0 +1,16 @@
+partdown 3
+part "Camshaft pinion" {
+  material "PETG"
+  color "#26272a"
+  made by print(walls: 4, infill: 100)
+  or made by print(process: "SLS"), material "PA12"
+  sketch boss_plan on xy(0.8 mm) { boss = circle(r: 3 mm) }
+  boss = extrude(boss_plan, 6.1 mm)
+  sketch plan on xy(1 mm) { teeth = gear(14, module: 1 mm, backlash: 0.2 mm) }
+  teeth = extrude(plan, 5.2 mm)
+  sketch bore_plan on boss.top { bore = circle(d: 4.02 mm) }
+  bore = cut(bore_plan)
+  frame print_bed = place(boss.bottom, at: [0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

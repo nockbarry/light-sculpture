@@ -1,0 +1,19 @@
+partdown 3
+part "Brake disc hub" {
+  material "PETG"
+  color "#33363b"
+  made by print(walls: 4, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+  param bore = 5.1 mm in 5..5.4 mm "Bore"
+  sketch flange_plan on xy { flange = circle(r: 13 mm) - spin(circle(d: 2.6 mm, center: [9.5 mm, 0]), count: 3) }
+  flange = extrude(flange_plan, 4 mm)
+  // Kept clear of the disc screws.
+  sketch hub_plan on xy(4 mm) { hub = circle(r: 7.5 mm) }
+  hub = extrude(hub_plan, 6.4 mm)
+  bore_hole = hole(hub.top, at: [0, 0], d: bore)
+  frame side = place(origin: [0, 7.5 mm, 7.2 mm], z: [0, 1, 0], x: [1, 0, 0])
+  grip_pilot = hole(side, at: [0, 0], d: 2.6 mm, depth: 7.5 mm)
+  frame grip_seat = place(origin: [0, 14.5 mm, 7.2 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

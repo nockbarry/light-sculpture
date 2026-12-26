@@ -1,0 +1,19 @@
+partdown 3
+part "Right side plate" {
+  material "Birch plywood" (density: 680 kg/m3)
+  color "#d9bd8b"
+  made by laser
+  or made by cnc_router
+  or made by laser, material "Acrylic, clear" (density: 1190 kg/m3)
+  param thick = 6 mm in 5.5..6.5 mm "Thickness"
+  sketch plan on xy { outline = polygon([[20.3 mm, -117 mm], [46 mm, -117 mm], [100 mm, -82 mm], [100 mm, 112 mm], [80 mm, 131 mm], [20.3 mm, 131 mm]], corner: 4 mm) }
+  sheet = extrude(plan, thick)
+  // Shaft bearings: winding shaft, drive shaft, middle shaft and brake shaft.
+  big_bearing = hole(sheet.top, at: [[52 mm, -49.2 mm]], d: 22.05 mm)
+  small_bearings = hole(sheet.top, at: [[52 mm, 0], [31.2072 mm, 44.5903 mm], [52 mm, 63.6402 mm]], d: 11.05 mm)
+  bracket_screws = hole(sheet.top, at: [[30.3 mm, -106 mm], [30.3 mm, 122 mm]], d: 5.4 mm)
+  pawl_1 = hole(sheet.top, at: [[78 mm, -22.2 mm]], d: 4.2 mm)
+  pawl_2 = hole(sheet.top, at: [[89.0301 mm, -55.0114 mm]], d: 4.2 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

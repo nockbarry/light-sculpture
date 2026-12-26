@@ -1,0 +1,10 @@
+partdown 3
+part "Slat axle" {
+  material "304 stainless"
+  color "#3a3c40"
+  made by saw
+  sketch plan on xz(-107.5 mm) { rod = circle(d: 3 mm) }
+  rod = extrude(plan, 215 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

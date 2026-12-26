@@ -1,0 +1,89 @@
+{
+ "title": "Check runtime",
+ "about": "Estimate hours for your weight",
+ "show": "model",
+ "format": "4.159",
+ "look": "front",
+ "suggested": true,
+ "headline": "About {T_run as time} a winding",
+ "let": {
+  "force": "kg * gravity",
+  "torque_in": "force / 2 * 15.3775 mm",
+  "at_column": "torque_in * 0.92 / 6",
+  "spare": "at_column - drag",
+  "T_turn": "360 deg * 324 * magnets * brake / spare",
+  "T_run": "T_turn * 82.5"
+ },
+ "rows": [
+  {
+   "name": "Weight",
+   "slider": "kg",
+   "range": [
+    "4 kg",
+    "10 kg"
+   ],
+   "start": "7.5 kg",
+   "step": "0.5 kg",
+   "shownAs": "mass"
+  },
+  {
+   "name": "Column friction",
+   "slider": "drag",
+   "range": [
+    "5 N·mm",
+    "60 N·mm"
+   ],
+   "start": "16 N·mm",
+   "step": "1 N·mm",
+   "shownAs": "torque",
+   "note": "What your bench test measured, scaled to the whole column."
+  },
+  {
+   "name": "Magnet pairs in",
+   "slider": "magnets",
+   "range": [
+    0.5,
+    2
+   ],
+   "start": 2,
+   "step": 0.25
+  },
+  {
+   "name": "One pair's drag",
+   "slider": "brake",
+   "range": [
+    "0.0015 N·m·s/rad",
+    "0.0036 N·m·s/rad"
+   ],
+   "start": "0.0026 N·m·s/rad",
+   "step": "0.0001 N·m·s/rad",
+   "shownAs": "turnDamping",
+   "note": "The least certain number here. Time one turn to find yours."
+  },
+  {
+   "name": "Drive at the column",
+   "parts": [
+    "wheel_u",
+    "pinion_d"
+   ],
+   "color": "orange",
+   "value": "{at_column as torque}"
+  },
+  {
+   "name": "Drive over friction",
+   "value": "{at_column / drag}",
+   "color": "green",
+   "warn": "2 - at_column / drag",
+   "note": "Keep this above 2, so it starts by itself anywhere in a turn."
+  },
+  {
+   "name": "One turn takes",
+   "parts": [
+    "brake_disc"
+   ],
+   "color": "purple",
+   "value": "{T_turn as time}"
+  }
+ ],
+ "note": "Estimate from hand formulas. Nothing here has been built or measured."
+}

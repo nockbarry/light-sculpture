@@ -1,0 +1,52 @@
+partdown 3
+part "Movement base" {
+  material "PETG"
+  color "#1b1c1f"
+  made by print(walls: 5, infill: 30)
+  // Everything that turns the camshaft hangs on this plate. Its back lies on the wall. Origin under the camshaft pinion, z = 0 on its front.
+  sketch plan on xy(-9 mm) { plate = polygon([[51.9411 mm, -116.6444 mm], [-11.9411 mm, -116.6444 mm], [-59.15 mm, -98.5 mm], [-82.7274 mm, 38.9294 mm], [-82.7274 mm, 43.0706 mm], [-81.9282 mm, 45 mm], [-58.4853 mm, 79.4853 mm], [-13.75 mm, 115.8952 mm], [-10 mm, 116.9 mm], [51.9411 mm, 116.6444 mm], [55.3033 mm, 114.7033 mm], [116.6569 mm, 52.6569 mm], [133.9826 mm, 23.3374 mm], [124.7274 mm, -63.0706 mm], [122.6569 mm, -66.6569 mm], [121 mm, -67.9282 mm], [53.75 mm, -115.8952 mm]]) }
+  plate = extrude(plan, 9 mm)
+  sketch column_plan on xy(-1 mm) { columns = circle(r: 7.5 mm, center: [-75 mm, 41 mm]) + circle(r: 7.5 mm, center: [-60 mm, -22 mm]) + circle(r: 7.5 mm, center: [-21 mm, -79 mm]) + circle(r: 7.5 mm, center: [117 mm, -61 mm]) + circle(r: 7.5 mm, center: [111 mm, 47 mm]) }
+  columns = extrude(column_plan, 44.9 mm)
+  column_holes = hole(columns.top, at: [[-75 mm, 41 mm], [-60 mm, -22 mm], [-21 mm, -79 mm], [117 mm, -61 mm], [111 mm, 47 mm]], d: 4.4 mm, depth: 42 mm)
+  sketch nut_plan on xy(12.5 mm) { slots = rect(7.2 mm, 13 mm, center: [-75 mm, 43.2 mm]) + rect(7.2 mm, 13 mm, center: [-60 mm, -19.8 mm]) + rect(7.2 mm, 13 mm, center: [-21 mm, -76.8 mm]) + rect(7.2 mm, 13 mm, center: [117 mm, -58.8 mm]) + rect(7.2 mm, 13 mm, center: [111 mm, 49.2 mm]) }
+  nut_slots = cut(nut_plan, depth: 3.5 mm)
+  // Pinion pin's boss, and ledges that keep the bearings' inner rings clear.
+  sketch ledge_plan on xy(-1 mm) { ledge = circle(r: 2.8 mm, center: [0, 84 mm]) }
+  ledge = extrude(ledge_plan, 1.3 mm)
+  sketch boss_plan on xy(-1 mm) { boss = circle(r: 5.3 mm, center: [-26.3 mm, 22.41 mm]) }
+  boss = extrude(boss_plan, 2.85 mm)
+  frame front = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  bearing_seats = hole(front, at: [[66.58 mm, 26.66 mm], [32.28 mm, -7.56 mm], [93.34 mm, -9.77 mm], [19.39 mm, -50.88 mm]], d: 8.04 mm, depth: 3 mm)
+  second_seat = hole(front, at: [20 mm, 39.0485 mm], d: 8.04 mm, depth: 2.55 mm)
+  pin_rooms = hole(front, at: [[20 mm, 39.0485 mm], [66.58 mm, 26.66 mm], [32.28 mm, -7.56 mm], [93.34 mm, -9.77 mm], [19.39 mm, -50.88 mm]], d: 5.5 mm, depth: 4 mm)
+  frame ledge_top = place(origin: [0, 0, 0.3 mm], z: [0, 0, 1], x: [1, 0, 0])
+  pin_hole = hole(ledge_top, at: [0, 84 mm], d: 4 mm, depth: 8.3 mm)
+  frame back = place(origin: [0, 0, -9 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame boss_top = place(origin: [0, 0, 1.85 mm], z: [0, 0, 1], x: [1, 0, 0])
+  post_hole = hole(boss_top, at: [-26.3 mm, 22.41 mm], d: 5.1 mm)
+  sketch hex_plan on xy(-3.4 mm) { hexes = ngon(6, across: 8.15 mm, center: [-26.3 mm, 22.41 mm]) }
+  post_pocket = cut(hex_plan, depth: 5.6 mm)
+  sketch small_plan on xy(-4 mm) { hexes = ngon(6, across: 5.7 mm, center: [93.4723 mm, 37.2405 mm]) + ngon(6, across: 5.7 mm, center: [128.187 mm, 21.7845 mm]) + ngon(6, across: 5.7 mm, center: [102.9846 mm, -55.7807 mm]) + ngon(6, across: 5.7 mm, center: [65.815 mm, -47.88 mm]) + ngon(6, across: 5.7 mm, center: [-25.3605 mm, -65.2812 mm]) + ngon(6, across: 5.7 mm, center: [-21.3884 mm, -27.4894 mm]) + ngon(6, across: 5.7 mm, center: [65.3457 mm, -60.7834 mm]) + ngon(6, across: 5.7 mm, center: [43.0098 mm, -91.5261 mm]) }
+  nut_pockets = cut(small_plan, depth: 5 mm)
+  holder_holes = hole(front, at: [[93.4723 mm, 37.2405 mm], [128.187 mm, 21.7845 mm], [102.9846 mm, -55.7807 mm], [65.815 mm, -47.88 mm], [-25.3605 mm, -65.2812 mm], [-21.3884 mm, -27.4894 mm], [65.3457 mm, -60.7834 mm], [43.0098 mm, -91.5261 mm]], d: 3.4 mm)
+  rail_holes = hole(front, at: [[-10 mm, 109.4 mm], [50 mm, 109.4 mm], [-10 mm, -109.4 mm], [50 mm, -109.4 mm]], d: 4.4 mm)
+  sketch rail_plan on xy(-5 mm) { heads = circle(d: 8.4 mm, center: [-10 mm, 109.4 mm]) + circle(d: 8.4 mm, center: [50 mm, 109.4 mm]) + circle(d: 8.4 mm, center: [-10 mm, -109.4 mm]) + circle(d: 8.4 mm, center: [50 mm, -109.4 mm]) }
+  head_pockets = cut(rail_plan, depth: 4 mm)
+  sketch key_plan on xy(-4.8 mm) { keys = circle(d: 10.6 mm, center: [-50 mm, 66 mm]) + slot(from: [-50 mm, 66 mm], to: [-50 mm, 75 mm], width: 5.6 mm) + circle(d: 10.6 mm, center: [40 mm, 66 mm]) + slot(from: [40 mm, 66 mm], to: [40 mm, 75 mm], width: 5.6 mm) }
+  keyholes = cut(key_plan, depth: 4.2 mm)
+  sketch key_room_plan on xy(-1 mm) { keys = slot(from: [-50 mm, 66 mm], to: [-50 mm, 75 mm], width: 10.6 mm) + slot(from: [40 mm, 66 mm], to: [40 mm, 75 mm], width: 10.6 mm) }
+  key_rooms = cut(key_room_plan, depth: 4 mm)
+  // The cord passes between two steel pins, which keep it square to the drum and off the wall.
+  sketch guide_plan on xy(-1 mm) { guide = rect(26 mm, 9 mm, center: [-45.15 mm, -93.8 mm]) }
+  guide = extrude(guide_plan, 37 mm)
+  sketch gap_plan on xy(37 mm) { gap = rect(9 mm, 12 mm, center: [-45.15 mm, -93.8 mm]) }
+  cord_gap = cut(gap_plan, depth: 14 mm)
+  frame guide_side = place(origin: [-32.15 mm, -93.8 mm, 29 mm], z: [1, 0, 0], x: [0, 1, 0])
+  guide_holes = hole(guide_side, at: [[0, 2.95 mm], [0, -2.95 mm]], d: 4 mm, depth: 21 mm)
+  frame guide_a = place(origin: [-53.15 mm, -93.8 mm, 26.05 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame guide_b = place(origin: [-53.15 mm, -93.8 mm, 31.95 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame print_bed = place(plate.bottom, at: [0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

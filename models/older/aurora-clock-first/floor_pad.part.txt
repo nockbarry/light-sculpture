@@ -1,0 +1,11 @@
+partdown 3
+part "Floor pad" {
+  material "EVA foam" (density: 120 kg/m3)
+  color "#5d6670"
+  made by saw
+  // Two layers of dense foam. The weight lands here, and the piece simply stops.
+  sketch plan on xy { pad = rect(236 mm, 86 mm) }
+  pad = extrude(plan, 40 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

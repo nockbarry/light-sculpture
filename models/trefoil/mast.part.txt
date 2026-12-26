@@ -1,0 +1,16 @@
+partdown 3
+part "Mast" {
+  material "1018 steel"
+  color "#2f3237"
+  made by saw then weld
+  // 20 x 2 mm tube welded to a drilled foot. It ends just under the upper spine.
+  sketch foot_plan on xy { foot = rect(42 mm, 72 mm, center: [0, 1 mm], corner: 5 mm) }
+  foot = extrude(foot_plan, 8 mm)
+  sketch pipe_plan on xy { pipe = circle(d: 20 mm) }
+  pipe = extrude(pipe_plan, 425.954 mm)
+  weld = chamfer(edges(foot.top, pipe, concave), 3 mm)
+  hollow = hole(foot.bottom, at: [0, 0], d: 16 mm)
+  bolts = hole(foot.top, at: [[-14 mm, -27 mm], [14 mm, -27 mm], [-14 mm, 29 mm], [14 mm, 29 mm]], d: 6.6 mm)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame holes = axis(bolts, at: foot.top)
+}

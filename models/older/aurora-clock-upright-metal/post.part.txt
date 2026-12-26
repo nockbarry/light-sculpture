@@ -1,0 +1,14 @@
+partdown 3
+part "Drum post bolt" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#8f959b"
+  bought
+  designation "M6 × 55 mm bolt with a smooth shank, trimmed to 51 mm"
+  // z = 0 is the panel's front. The head sits behind the panel.
+  sketch plan on xy(-3 mm) { rod = circle(d: 6 mm) }
+  rod = extrude(plan, 51.2 mm)
+  sketch head_plan on xy(-3 mm) { head = ngon(6, across: 10 mm) }
+  head = extrude(head_plan, 2.8 mm, down: true)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

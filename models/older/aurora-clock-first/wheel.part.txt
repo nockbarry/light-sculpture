@@ -1,0 +1,22 @@
+partdown 3
+part "Large gear, 84 teeth" {
+  material "PETG"
+  color "#d6a24a"
+  made by print(walls: 4, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+  param bore = 8.1 mm in 5..8.4 mm "Bore"
+  param backlash = 0.2 mm in 0.1..0.4 mm "Backlash"
+  let hub_r = bore / 2 + 10 mm
+  // Web with six windows. Teeth are 8 mm wide.
+  sketch teeth_plan on xy { teeth = gear(84, module: 1 mm, backlash: backlash) - spin(circle(d: 17 mm, center: [27 mm, 0]), count: 6) }
+  web = extrude(teeth_plan, 8 mm)
+  sketch hub_plan on xy { hub = circle(r: hub_r) }
+  hub = extrude(hub_plan, 16 mm)
+  bore_hole = hole(hub.top, at: [0, 0], d: bore)
+  sprocket_pilots = hole(hub.top, at: [[0, -8 mm], [6.928 mm, 4 mm], [-6.928 mm, 4 mm]], d: 2.6 mm, depth: 10 mm)
+  frame side = place(origin: [0, hub_r, 12 mm], z: [0, 1, 0], x: [1, 0, 0])
+  grip_pilot = hole(side, at: [0, 0], d: 2.6 mm, depth: hub_r)
+  frame grip_seat = place(origin: [0, bore / 2 + 12 mm, 12 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

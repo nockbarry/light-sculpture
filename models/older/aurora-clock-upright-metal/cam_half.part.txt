@@ -1,0 +1,21 @@
+partdown 3
+part "Cam half" {
+  material "PETG"
+  color "#1b1c1f"
+  made by print(walls: 4, infill: 100)
+  or made by print(process: "SLS"), material "PA12"
+  param angle = 0 deg in 0..59 deg "Hex turned by"
+  // Two of these face each other. The slanted slot between them carries one slat's ball, pushing it both ways.
+  sketch plan on xy(-11.0 mm) { disc = circle(r: 14.6 mm) - turn(ngon(6, across: 6.1 mm), angle) }
+  disc = extrude(plan, 18.8081 mm)
+  sketch slope_plan on xz(20 mm) { above = polygon([[-20 mm, -12.6032 mm], [20 mm, 6.0491 mm], [20 mm, 30 mm], [-20 mm, 30 mm]]) }
+  slope = cut(slope_plan, depth: 40 mm)
+  sketch hub_plan on xy(-11.0 mm) { hub = circle(r: 5.6 mm) - turn(ngon(6, across: 6.1 mm), angle) }
+  hub = extrude(hub_plan, 13.7978 mm)
+  sketch mid_plan on xz(20 mm) { above = polygon([[-20 mm, -9.3262 mm], [20 mm, 9.3262 mm], [20 mm, 30 mm], [-20 mm, 30 mm]]) }
+  mid = cut(mid_plan, depth: 40 mm)
+  frame turned = place(origin: [0, 0, 0], z: [0, 0, -1], x: [-1, 0, 0])
+  frame print_bed = place(disc.bottom, at: [0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

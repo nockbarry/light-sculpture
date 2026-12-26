@@ -1,0 +1,44 @@
+partdown 3
+part "Gear" {
+  material "PETG"
+  color "#c9a15a"
+  made by print(walls: 3, infill: 15, layer: 0.2 mm, supports: true)
+  or made by print(process: "SLS"), material "PA12"
+  param backlash = 0.15 mm in 0.1..0.4 mm "Backlash"
+  param tail = 16 mm in 15..17 mm "Pivot to tail ball"
+  param pivot = 20.5 mm in 20..22 mm "Pivot height"
+  let tilt_a_angle = 10 deg
+  let tilt_b_angle = 14 deg
+  let tilt_c_angle = 18 deg
+  let crank_a = tail * sin(tilt_a_angle)
+  let crank_b = tail * sin(tilt_b_angle)
+  let crank_c = tail * sin(tilt_c_angle)
+  // Fifty teeth. All 55 gears, driving and idling, are this one part.
+  sketch teeth_plan on xy(3.5 mm) { teeth = gear(50, module: 1 mm, backlash: backlash) }
+  disc = extrude(teeth_plan, 4.5 mm)
+  // The stub turns in a hole in the back board.
+  sketch stub_plan on xy(0.3 mm) { stub = circle(d: 18 mm) }
+  stub = extrude(stub_plan, 4 mm)
+  // Room for the ball stud's hex as it leans.
+  sketch dish_plan on disc.top { dish = circle(d: 17 mm) }
+  dish = cut(dish_plan, depth: 1.4 mm)
+  // Three off-center holes. The one the tail ball sits in sets the mirror's tilt.
+  sketch crank_plan on xy(6.6 mm) { holes = repeat(circle(d: 5.15 mm), at: [[crank_a * cos(246.6 deg), crank_a * sin(246.6 deg)], [crank_b * cos(98.3 deg), crank_b * sin(98.3 deg)], [crank_c * cos(0.0 deg), crank_c * sin(0.0 deg)]]) }
+  crank_holes = cut(crank_plan, depth: 5.3 mm)
+  // The tilt in degrees, beside each hole.
+  sketch mark_plan on disc.top {
+    mark_a = turn(text("10", height: 4 mm, at: [14 mm, -2 mm], align: center, font: bold), 246.6 deg)
+    mark_b = turn(text("14", height: 4 mm, at: [14 mm, -2 mm], align: center, font: bold), 98.3 deg)
+    mark_c = turn(text("18", height: 4 mm, at: [14 mm, -2 mm], align: center, font: bold), 0.0 deg)
+  }
+  marks = cut(mark_plan, depth: 0.4 mm)
+  // A magnet here marks home on the center gear.
+  sketch magnet_plan on xy(5.6 mm) { magnet = circle(d: 4.1 mm, center: [0, -18 mm]) }
+  magnet_hole = cut(magnet_plan, depth: 4 mm)
+  frame print_bed = place(disc.top, at: [0, 0])
+  frame bore = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame magnet_seat = place(origin: [0, -18 mm, 5.6 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame tilt_a = place(origin: [0, 0, pivot], z: [-sin(tilt_a_angle) * cos(246.6 deg), -sin(tilt_a_angle) * sin(246.6 deg), cos(tilt_a_angle)], x: [-sin(246.6 deg), cos(246.6 deg), 0])
+  frame tilt_b = place(origin: [0, 0, pivot], z: [-sin(tilt_b_angle) * cos(98.3 deg), -sin(tilt_b_angle) * sin(98.3 deg), cos(tilt_b_angle)], x: [-sin(98.3 deg), cos(98.3 deg), 0])
+  frame tilt_c = place(origin: [0, 0, pivot], z: [-sin(tilt_c_angle) * cos(0.0 deg), -sin(tilt_c_angle) * sin(0.0 deg), cos(tilt_c_angle)], x: [-sin(0.0 deg), cos(0.0 deg), 0])
+}

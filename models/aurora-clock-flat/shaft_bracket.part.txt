@@ -1,0 +1,19 @@
+partdown 3
+part "Camshaft bracket" {
+  material "PETG"
+  color "#1b1c1f"
+  made by print(walls: 4, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+  // z = 0 is the panel's front. x runs along the camshaft.
+  sketch plan on yz(-4 mm) { plate = rect(26 mm, 25.2 mm, center: [0, 12.6 mm]) + circle(r: 10.6 mm, center: [0, 25.2 mm]) }
+  plate = extrude(plan, 8 mm)
+  frame bore_end = place(origin: [4 mm, 0, 25.2 mm], z: [1, 0, 0], x: [0, 1, 0])
+  seat_bore = hole(bore_end, at: [0, 0], d: 15.05 mm, depth: 6 mm)
+  through = hole(bore_end, at: [0, 0], d: 12.8 mm)
+  frame under = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+  pilots = hole(under, at: [[0, 9 mm], [0, -9 mm]], d: 2.6 mm, depth: 11 mm)
+  frame ring_seat = place(origin: [-2 mm, 0, 25.2 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame print_bed = place(plate.bottom, at: [0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

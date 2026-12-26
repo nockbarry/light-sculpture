@@ -1,0 +1,13 @@
+partdown 3
+part "Seam screw" {
+  material "Steel" (density: 7850 kg/m3)
+  color "#8e9298"
+  bought
+  param length = 12 mm in 10..20 mm "Length"
+  designation "M3 × {length:mm} mm socket head cap screw (ISO 4762)"
+  sketch rod_plan on xy { rod = circle(d: 3 mm) }
+  rod = extrude(rod_plan, length)
+  sketch head_plan on xy { head = circle(d: 5.5 mm) }
+  head = extrude(head_plan, 3 mm, down: true)
+  frame seat = place(origin: [0, 0, 4 mm], z: [0, 0, 1], x: [1, 0, 0])
+}

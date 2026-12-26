@@ -1,0 +1,15 @@
+partdown 3
+part "Catch ring" {
+  material "PETG"
+  color "#26272a"
+  made by print(walls: 4, infill: 100)
+  or made by print(process: "SLS"), material "PA12"
+  param hand: count = 1 in -1..1 "1 or -1, the way it drives"
+  // Fixed under the front plate. If the drum ever races, its two upper pawls are meant to fly out and stop against these teeth.
+  sketch plan on xy { ring = circle(r: 35.5 mm) - polygon([[28 mm, hand * 0], [29.4828 mm, hand * 9.5795 mm], [26.6296 mm, hand * 8.6525 mm], [25.0795 mm, hand * 18.2213 mm], [22.6525 mm, hand * 16.458 mm], [18.2213 mm, hand * 25.0795 mm], [16.458 mm, hand * 22.6525 mm], [9.5795 mm, hand * 29.4828 mm], [8.6525 mm, hand * 26.6296 mm], [0, hand * 31 mm], [0, hand * 28 mm], [-9.5795 mm, hand * 29.4828 mm], [-8.6525 mm, hand * 26.6296 mm], [-18.2213 mm, hand * 25.0795 mm], [-16.458 mm, hand * 22.6525 mm], [-25.0795 mm, hand * 18.2213 mm], [-22.6525 mm, hand * 16.458 mm], [-29.4828 mm, hand * 9.5795 mm], [-26.6296 mm, hand * 8.6525 mm], [-31 mm, hand * 0], [-28 mm, hand * 0], [-29.4828 mm, hand * -9.5795 mm], [-26.6296 mm, hand * -8.6525 mm], [-25.0795 mm, hand * -18.2213 mm], [-22.6525 mm, hand * -16.458 mm], [-18.2213 mm, hand * -25.0795 mm], [-16.458 mm, hand * -22.6525 mm], [-9.5795 mm, hand * -29.4828 mm], [-8.6525 mm, hand * -26.6296 mm], [0, hand * -31 mm], [0, hand * -28 mm], [9.5795 mm, hand * -29.4828 mm], [8.6525 mm, hand * -26.6296 mm], [18.2213 mm, hand * -25.0795 mm], [16.458 mm, hand * -22.6525 mm], [25.0795 mm, hand * -18.2213 mm], [22.6525 mm, hand * -16.458 mm], [29.4828 mm, hand * -9.5795 mm], [26.6296 mm, hand * -8.6525 mm], [31 mm, hand * 0]]) }
+  ring = extrude(plan, 4 mm)
+  screw_pilots = hole(ring.top, at: ring(center: [0, 0], d: 66.4 mm, count: 3, start: 90 deg), d: 1.8 mm)
+  frame print_bed = place(ring.bottom, at: [0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

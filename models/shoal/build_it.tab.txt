@@ -1,0 +1,2538 @@
+{
+ "title": "Build it",
+ "about": "Print, buy, put together and hang",
+ "show": "build",
+ "format": "4.159",
+ "buy": [
+  {
+   "name": "{material} filament",
+   "parts": [
+    "gear.part",
+    "bridge.part",
+    "carrier.part",
+    "worm.part",
+    "motor_mount.part"
+   ],
+   "note": "Two 1 kg spools leave plenty for supports and spares",
+   "count": 2,
+   "inputs": [
+    "material = PETG"
+   ]
+  },
+  {
+   "name": "{material} sheet, 3 mm, black, cut to the board's DXF",
+   "parts": [
+    "board.part"
+   ],
+   "note": "A sign shop with a CNC router can cut it. Ask for the 55 bearing holes within 0.1 mm.",
+   "count": 1
+  },
+  {
+   "name": "12 V power supply, 1 A",
+   "count": 1
+  },
+  {
+   "name": "12 V to 5 V converter",
+   "count": 1
+  },
+  {
+   "name": "Hookup wire, thin and flexible"
+  },
+  {
+   "name": "Plastic-safe grease"
+  },
+  {
+   "name": "Glue for the magnet and sensor"
+  },
+  {
+   "name": "Suction cup, about 40 mm",
+   "count": 1
+  }
+ ],
+ "tools": [
+  "Hex key, 2 mm",
+  "5.5 mm wrench",
+  "Two boxes or trestles",
+  "Soldering iron",
+  "Side cutters",
+  "Drill and level for the wall"
+ ],
+ "inputs": [
+  "board.thick = 3 mm"
+ ],
+ "before": [
+  {
+   "title": "Print a test set first",
+   "note": "Three gears, one bridge, one carrier. Order the board only once these work.\nThe ball should click in, hold and tip freely. The stud's ball should slide in its hole without rattling. If not, change the socket or ball size.\nTurn on the slicer's elephant foot correction for the gears."
+  }
+ ],
+ "making": [
+  {
+   "parts": [
+    "board.part"
+   ],
+   "inputs": [
+    "method = CNC router"
+   ],
+   "blank": [
+    "620 mm",
+    "560 mm",
+    "3 mm"
+   ],
+   "mark": false,
+   "steps": [
+    {
+     "title": "Rout the back board",
+     "note": "From the DXF, 3 mm cutter or smaller.\nCountersink the 113 screw holes from the back. Deburr the bearing holes, since the gear stubs run in them.",
+     "do": {
+      "tool": "cnc_router"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "title": "Put the mirror units together",
+   "note": "Screw a ball stud into each carrier's tail, down to its seat.\nTape disc on the pad, then the mirror. Center it with a ring gauge: 27 mm from pad edge to mirror edge all round.\nPeel the film last.",
+   "moves": [
+    {
+     "on": "carrier_m1"
+    },
+    {
+     "add": "stud_m1",
+     "on": "carrier_m1",
+     "from": [
+      -0.271,
+      0.951,
+      0.149
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "tape_m1",
+     "on": "carrier_m1",
+     "from": "-y",
+     "glue": true
+    },
+    {
+     "add": "mirror_m1",
+     "on": "tape_m1",
+     "from": "-y",
+     "glue": true
+    },
+    {
+     "add": "stud_m2",
+     "on": "carrier_m2",
+     "from": [
+      -0.212,
+      0.97,
+      -0.116
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "tape_m2",
+     "on": "carrier_m2",
+     "from": "-y",
+     "glue": true
+    },
+    {
+     "add": "mirror_m2",
+     "on": "tape_m2",
+     "from": "-y",
+     "glue": true
+    },
+    {
+     "add": "stud_m3",
+     "on": "carrier_m3",
+     "from": [
+      -0.005,
+      0.97,
+      -0.242
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "tape_m3",
+     "on": "carrier_m3",
+     "from": "-y",
+     "glue": true
+    },
+    {
+     "add": "mirror_m3",
+     "on": "tape_m3",
+     "from": "-y",
+     "glue": true
+    },
+    {
+     "add": "stud_m4",
+     "on": "carrier_m4",
+     "from": [
+      0.237,
+      0.97,
+      0.05
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "tape_m4",
+     "on": "carrier_m4",
+     "from": "-y",
+     "glue": true
+    },
+    {
+     "add": "mirror_m4",
+     "on": "tape_m4",
+     "from": "-y",
+     "glue": true
+    },
+    {
+     "add": "stud_m5",
+     "on": "carrier_m5",
+     "from": [
+      -0.242,
+      0.97,
+      0.0
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "tape_m5",
+     "on": "carrier_m5",
+     "from": "-y",
+     "glue": true
+    },
+    {
+     "add": "mirror_m5",
+     "on": "tape_m5",
+     "from": "-y",
+     "glue": true
+    },
+    {
+     "add": "stud_m6",
+     "on": "carrier_m6",
+     "from": [
+      -0.257,
+      0.951,
+      -0.171
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "tape_m6",
+     "on": "carrier_m6",
+     "from": "-y",
+     "glue": true
+    },
+    {
+     "add": "mirror_m6",
+     "on": "tape_m6",
+     "from": "-y",
+     "glue": true
+    },
+    {
+     "add": "stud_m7",
+     "on": "carrier_m7",
+     "from": [
+      -0.132,
+      0.951,
+      -0.28
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "tape_m7",
+     "on": "carrier_m7",
+     "from": "-y",
+     "glue": true
+    },
+    {
+     "add": "mirror_m7",
+     "on": "tape_m7",
+     "from": "-y",
+     "glue": true
+    },
+    {
+     "add": "stud_m8",
+     "on": "carrier_m8",
+     "from": [
+      0.257,
+      0.951,
+      -0.171
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "tape_m8",
+     "on": "carrier_m8",
+     "from": "-y",
+     "glue": true
+    },
+    {
+     "add": "mirror_m8",
+     "on": "tape_m8",
+     "from": "-y",
+     "glue": true
+    },
+    {
+     "add": "stud_m9",
+     "on": "carrier_m9",
+     "from": [
+      0.095,
+      0.985,
+      0.146
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "tape_m9",
+     "on": "carrier_m9",
+     "from": "-y",
+     "glue": true
+    },
+    {
+     "add": "mirror_m9",
+     "on": "tape_m9",
+     "from": "-y",
+     "glue": true
+    },
+    {
+     "add": "stud_m10",
+     "on": "carrier_m10",
+     "from": [
+      -0.128,
+      0.985,
+      -0.118
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "tape_m10",
+     "on": "carrier_m10",
+     "from": "-y",
+     "glue": true
+    },
+    {
+     "add": "mirror_m10",
+     "on": "tape_m10",
+     "from": "-y",
+     "glue": true
+    },
+    {
+     "add": "stud_m11",
+     "on": "carrier_m11",
+     "from": [
+      -0.056,
+      0.97,
+      -0.235
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "tape_m11",
+     "on": "carrier_m11",
+     "from": "-y",
+     "glue": true
+    },
+    {
+     "add": "mirror_m11",
+     "on": "tape_m11",
+     "from": "-y",
+     "glue": true
+    },
+    {
+     "add": "stud_m12",
+     "on": "carrier_m12",
+     "from": [
+      0.024,
+      0.985,
+      -0.172
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "tape_m12",
+     "on": "carrier_m12",
+     "from": "-y",
+     "glue": true
+    },
+    {
+     "add": "mirror_m12",
+     "on": "tape_m12",
+     "from": "-y",
+     "glue": true
+    },
+    {
+     "add": "stud_m13",
+     "on": "carrier_m13",
+     "from": [
+      0.168,
+      0.985,
+      -0.045
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "tape_m13",
+     "on": "carrier_m13",
+     "from": "-y",
+     "glue": true
+    },
+    {
+     "add": "mirror_m13",
+     "on": "tape_m13",
+     "from": "-y",
+     "glue": true
+    },
+    {
+     "add": "stud_m14",
+     "on": "carrier_m14",
+     "from": [
+      0.197,
+      0.951,
+      0.238
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "tape_m14",
+     "on": "carrier_m14",
+     "from": "-y",
+     "glue": true
+    },
+    {
+     "add": "mirror_m14",
+     "on": "tape_m14",
+     "from": "-y",
+     "glue": true
+    },
+    {
+     "add": "stud_m15",
+     "on": "carrier_m15",
+     "from": [
+      -0.002,
+      0.985,
+      0.174
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "tape_m15",
+     "on": "carrier_m15",
+     "from": "-y",
+     "glue": true
+    },
+    {
+     "add": "mirror_m15",
+     "on": "tape_m15",
+     "from": "-y",
+     "glue": true
+    },
+    {
+     "add": "stud_m16",
+     "on": "carrier_m16",
+     "from": [
+      -0.137,
+      0.985,
+      -0.106
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "tape_m16",
+     "on": "carrier_m16",
+     "from": "-y",
+     "glue": true
+    },
+    {
+     "add": "mirror_m16",
+     "on": "tape_m16",
+     "from": "-y",
+     "glue": true
+    },
+    {
+     "add": "stud_m17",
+     "on": "carrier_m17",
+     "from": [
+      0.024,
+      0.985,
+      -0.172
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "tape_m17",
+     "on": "carrier_m17",
+     "from": "-y",
+     "glue": true
+    },
+    {
+     "add": "mirror_m17",
+     "on": "tape_m17",
+     "from": "-y",
+     "glue": true
+    },
+    {
+     "add": "stud_m18",
+     "on": "carrier_m18",
+     "from": [
+      0.183,
+      0.97,
+      -0.158
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "tape_m18",
+     "on": "carrier_m18",
+     "from": "-y",
+     "glue": true
+    },
+    {
+     "add": "mirror_m18",
+     "on": "tape_m18",
+     "from": "-y",
+     "glue": true
+    },
+    {
+     "add": "stud_m19",
+     "on": "carrier_m19",
+     "from": [
+      0.149,
+      0.985,
+      0.088
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "tape_m19",
+     "on": "carrier_m19",
+     "from": "-y",
+     "glue": true
+    },
+    {
+     "add": "mirror_m19",
+     "on": "tape_m19",
+     "from": "-y",
+     "glue": true
+    },
+    {
+     "add": "stud_m20",
+     "on": "carrier_m20",
+     "from": [
+      0.006,
+      0.951,
+      0.309
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "tape_m20",
+     "on": "carrier_m20",
+     "from": "-y",
+     "glue": true
+    },
+    {
+     "add": "mirror_m20",
+     "on": "tape_m20",
+     "from": "-y",
+     "glue": true
+    },
+    {
+     "add": "stud_m21",
+     "on": "carrier_m21",
+     "from": [
+      -0.12,
+      0.951,
+      0.285
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "tape_m21",
+     "on": "carrier_m21",
+     "from": "-y",
+     "glue": true
+    },
+    {
+     "add": "mirror_m21",
+     "on": "tape_m21",
+     "from": "-y",
+     "glue": true
+    },
+    {
+     "add": "stud_m22",
+     "on": "carrier_m22",
+     "from": [
+      -0.207,
+      0.97,
+      0.126
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "tape_m22",
+     "on": "carrier_m22",
+     "from": "-y",
+     "glue": true
+    },
+    {
+     "add": "mirror_m22",
+     "on": "tape_m22",
+     "from": "-y",
+     "glue": true
+    },
+    {
+     "add": "stud_m23",
+     "on": "carrier_m23",
+     "from": [
+      -0.076,
+      0.985,
+      -0.156
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "tape_m23",
+     "on": "carrier_m23",
+     "from": "-y",
+     "glue": true
+    },
+    {
+     "add": "mirror_m23",
+     "on": "tape_m23",
+     "from": "-y",
+     "glue": true
+    },
+    {
+     "add": "stud_m24",
+     "on": "carrier_m24",
+     "from": [
+      0.115,
+      0.985,
+      -0.13
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "tape_m24",
+     "on": "carrier_m24",
+     "from": "-y",
+     "glue": true
+    },
+    {
+     "add": "mirror_m24",
+     "on": "tape_m24",
+     "from": "-y",
+     "glue": true
+    },
+    {
+     "add": "stud_m25",
+     "on": "carrier_m25",
+     "from": [
+      0.177,
+      0.97,
+      0.165
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "tape_m25",
+     "on": "carrier_m25",
+     "from": "-y",
+     "glue": true
+    },
+    {
+     "add": "mirror_m25",
+     "on": "tape_m25",
+     "from": "-y",
+     "glue": true
+    },
+    {
+     "add": "stud_m26",
+     "on": "carrier_m26",
+     "from": [
+      -0.112,
+      0.97,
+      0.215
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "tape_m26",
+     "on": "carrier_m26",
+     "from": "-y",
+     "glue": true
+    },
+    {
+     "add": "mirror_m26",
+     "on": "tape_m26",
+     "from": "-y",
+     "glue": true
+    },
+    {
+     "add": "stud_m27",
+     "on": "carrier_m27",
+     "from": [
+      -0.221,
+      0.97,
+      0.099
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "tape_m27",
+     "on": "carrier_m27",
+     "from": "-y",
+     "glue": true
+    },
+    {
+     "add": "mirror_m27",
+     "on": "tape_m27",
+     "from": "-y",
+     "glue": true
+    },
+    {
+     "add": "stud_m28",
+     "on": "carrier_m28",
+     "from": [
+      -0.305,
+      0.951,
+      -0.052
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "tape_m28",
+     "on": "carrier_m28",
+     "from": "-y",
+     "glue": true
+    },
+    {
+     "add": "mirror_m28",
+     "on": "tape_m28",
+     "from": "-y",
+     "glue": true
+    },
+    {
+     "add": "stud_m29",
+     "on": "carrier_m29",
+     "from": [
+      -0.12,
+      0.951,
+      -0.285
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "tape_m29",
+     "on": "carrier_m29",
+     "from": "-y",
+     "glue": true
+    },
+    {
+     "add": "mirror_m29",
+     "on": "tape_m29",
+     "from": "-y",
+     "glue": true
+    },
+    {
+     "add": "stud_m30",
+     "on": "carrier_m30",
+     "from": [
+      0.241,
+      0.97,
+      -0.021
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "tape_m30",
+     "on": "carrier_m30",
+     "from": "-y",
+     "glue": true
+    },
+    {
+     "add": "mirror_m30",
+     "on": "tape_m30",
+     "from": "-y",
+     "glue": true
+    },
+    {
+     "add": "stud_m31",
+     "on": "carrier_m31",
+     "from": [
+      -0.016,
+      0.985,
+      0.173
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "tape_m31",
+     "on": "carrier_m31",
+     "from": "-y",
+     "glue": true
+    },
+    {
+     "add": "mirror_m31",
+     "on": "tape_m31",
+     "from": "-y",
+     "glue": true
+    },
+    {
+     "add": "stud_m32",
+     "on": "carrier_m32",
+     "from": [
+      -0.158,
+      0.985,
+      0.072
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "tape_m32",
+     "on": "carrier_m32",
+     "from": "-y",
+     "glue": true
+    },
+    {
+     "add": "mirror_m32",
+     "on": "tape_m32",
+     "from": "-y",
+     "glue": true
+    },
+    {
+     "add": "stud_m33",
+     "on": "carrier_m33",
+     "from": [
+      -0.19,
+      0.97,
+      -0.15
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "tape_m33",
+     "on": "carrier_m33",
+     "from": "-y",
+     "glue": true
+    },
+    {
+     "add": "mirror_m33",
+     "on": "tape_m33",
+     "from": "-y",
+     "glue": true
+    },
+    {
+     "add": "stud_m34",
+     "on": "carrier_m34",
+     "from": [
+      0.166,
+      0.951,
+      -0.261
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "tape_m34",
+     "on": "carrier_m34",
+     "from": "-y",
+     "glue": true
+    },
+    {
+     "add": "mirror_m34",
+     "on": "tape_m34",
+     "from": "-y",
+     "glue": true
+    },
+    {
+     "add": "stud_m35",
+     "on": "carrier_m35",
+     "from": [
+      0.196,
+      0.97,
+      0.142
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "tape_m35",
+     "on": "carrier_m35",
+     "from": "-y",
+     "glue": true
+    },
+    {
+     "add": "mirror_m35",
+     "on": "tape_m35",
+     "from": "-y",
+     "glue": true
+    },
+    {
+     "add": "stud_m36",
+     "on": "carrier_m36",
+     "from": [
+      -0.052,
+      0.985,
+      0.166
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "tape_m36",
+     "on": "carrier_m36",
+     "from": "-y",
+     "glue": true
+    },
+    {
+     "add": "mirror_m36",
+     "on": "tape_m36",
+     "from": "-y",
+     "glue": true
+    },
+    {
+     "add": "stud_m37",
+     "on": "carrier_m37",
+     "from": [
+      -0.174,
+      0.985,
+      -0.005
+     ],
+     "by": "screw"
+    },
+    {
+     "add": "tape_m37",
+     "on": "carrier_m37",
+     "from": "-y",
+     "glue": true
+    },
+    {
+     "add": "mirror_m37",
+     "on": "tape_m37",
+     "from": "-y",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Fit the motor mount",
+   "note": "Countersinks face the back. Drop the mount into its window from the front.\nTwo M3 × 8 mm countersunk screws from behind. Glue the sensor in its slot, flat side to the front.",
+   "moves": [
+    {
+     "on": "board",
+     "up": "-y"
+    },
+    {
+     "add": "mount",
+     "on": "board",
+     "from": "-y"
+    },
+    {
+     "add": "mount_screws",
+     "on": "mount",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "hall",
+     "on": "board",
+     "from": "-y",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Fit the center gear",
+   "note": "Lay the board face up across two boxes, so you can reach underneath.\nPress the magnet into one gear with a drop of glue, and grease its stub. D4: 10 hole at 31°, counted anticlockwise from 3 o'clock.\nSet in the idler gears that touch it. Then the bridge with a short lower arm, and three M3 × 8 mm screws from below. The bridges hold the idlers, so an idler always goes in first.",
+   "moves": [
+    {
+     "add": "magnet",
+     "on": "gear_m19",
+     "from": "+y",
+     "glue": true
+    },
+    {
+     "add": "gear_m19",
+     "on": "board",
+     "from": "-y"
+    },
+    {
+     "add": "gear_i11",
+     "on": "board",
+     "from": "-y"
+    },
+    {
+     "add": "gear_i12",
+     "on": "board",
+     "from": "-y"
+    },
+    {
+     "add": "bridge_m19",
+     "on": "board",
+     "from": "-y"
+    },
+    {
+     "add": "bridge_screws[54]",
+     "on": "bridge_m19",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "bridge_screws[55]",
+     "on": "bridge_m19",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "bridge_screws[56]",
+     "on": "bridge_m19",
+     "from": "+y",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Fit the worm and motor",
+   "note": "Grease the worm. Turn it a little as you snap it in, so its thread finds the teeth.\nSlide the motor's shaft into it and pull two cable ties tight.\nRun the motor: the gear must turn smoothly.",
+   "moves": [
+    {
+     "add": "worm",
+     "on": "mount",
+     "from": "-y",
+     "by": "snap"
+    },
+    {
+     "add": "motor_shaft",
+     "on": "motor",
+     "from": [
+      0.99,
+      -0.11,
+      0
+     ]
+    },
+    {
+     "add": "motor",
+     "on": "mount",
+     "from": "-y",
+     "slide": [
+      "-15.9 mm",
+      "-1.8 mm",
+      0
+     ]
+    },
+    {
+     "add": "tie_near",
+     "on": "motor",
+     "from": "-y"
+    },
+    {
+     "add": "tie_far",
+     "on": "motor",
+     "from": "-y"
+    }
+   ]
+  },
+  {
+   "title": "Add gears, round 1 of 5",
+   "note": "Rows are A to G from the top, numbered from the left. Each gear, then the idlers that touch it, then its bridge.\nC3: 14 hole at 43°\nC4: 14 hole at 117°\nD3: 14 hole at 319°\nD5: 18 hole at 89°\nTurn the motor after every bridge. Fix any stiff spot before you go on.",
+   "moves": [
+    {
+     "add": "gear_m18",
+     "on": "board",
+     "from": "-y"
+    },
+    {
+     "add": "gear_i10",
+     "on": "board",
+     "from": "-y"
+    },
+    {
+     "add": "bridge_m18",
+     "on": "board",
+     "from": "-y"
+    },
+    {
+     "add": "bridge_screws[51]",
+     "on": "bridge_m18",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "bridge_screws[52]",
+     "on": "bridge_m18",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "bridge_screws[53]",
+     "on": "bridge_m18",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "gear_m25",
+     "on": "board",
+     "from": "-y"
+    },
+    {
+     "add": "bridge_m25",
+     "on": "board",
+     "from": "-y"
+    },
+    {
+     "add": "bridge_screws[72]",
+     "on": "bridge_m25",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "bridge_screws[73]",
+     "on": "bridge_m25",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "bridge_screws[74]",
+     "on": "bridge_m25",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "gear_m20",
+     "on": "board",
+     "from": "-y"
+    },
+    {
+     "add": "gear_i7",
+     "on": "board",
+     "from": "-y"
+    },
+    {
+     "add": "bridge_m20",
+     "on": "board",
+     "from": "-y"
+    },
+    {
+     "add": "bridge_screws[57]",
+     "on": "bridge_m20",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "bridge_screws[58]",
+     "on": "bridge_m20",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "bridge_screws[59]",
+     "on": "bridge_m20",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "gear_m26",
+     "on": "board",
+     "from": "-y"
+    },
+    {
+     "add": "gear_i14",
+     "on": "board",
+     "from": "-y"
+    },
+    {
+     "add": "bridge_m26",
+     "on": "board",
+     "from": "-y"
+    },
+    {
+     "add": "bridge_screws[75]",
+     "on": "bridge_m26",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "bridge_screws[76]",
+     "on": "bridge_m26",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "bridge_screws[77]",
+     "on": "bridge_m26",
+     "from": "+y",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Add gears, round 2 of 5",
+   "note": "Rows are A to G from the top, numbered from the left. Each gear, then the idlers that touch it, then its bridge.\nB4: 10 hole at 155°\nC2: 10 hole at 311°\nC5: 14 hole at 156°\nD2: 10 hole at 278°\nE4: 10 hole at 345°\nE5: 18 hole at 50°",
+   "moves": [
+    {
+     "add": "gear_m17",
+     "on": "board",
+     "from": "-y"
+    },
+    {
+     "add": "gear_i6",
+     "on": "board",
+     "from": "-y"
+    },
+    {
+     "add": "gear_i9",
+     "on": "board",
+     "from": "-y"
+    },
+    {
+     "add": "bridge_m17",
+     "on": "board",
+     "from": "-y"
+    },
+    {
+     "add": "bridge_screws[48]",
+     "on": "bridge_m17",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "bridge_screws[49]",
+     "on": "bridge_m17",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "bridge_screws[50]",
+     "on": "bridge_m17",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "gear_m24",
+     "on": "board",
+     "from": "-y"
+    },
+    {
+     "add": "bridge_m24",
+     "on": "board",
+     "from": "-y"
+    },
+    {
+     "add": "bridge_screws[69]",
+     "on": "bridge_m24",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "bridge_screws[70]",
+     "on": "bridge_m24",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "bridge_screws[71]",
+     "on": "bridge_m24",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "gear_m13",
+     "on": "board",
+     "from": "-y"
+    },
+    {
+     "add": "bridge_m13",
+     "on": "board",
+     "from": "-y"
+    },
+    {
+     "add": "bridge_screws[36]",
+     "on": "bridge_m13",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "bridge_screws[37]",
+     "on": "bridge_m13",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "bridge_screws[38]",
+     "on": "bridge_m13",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "gear_m14",
+     "on": "board",
+     "from": "-y"
+    },
+    {
+     "add": "gear_i5",
+     "on": "board",
+     "from": "-y"
+    },
+    {
+     "add": "gear_i8",
+     "on": "board",
+     "from": "-y"
+    },
+    {
+     "add": "bridge_m14",
+     "on": "board",
+     "from": "-y"
+    },
+    {
+     "add": "bridge_screws[39]",
+     "on": "bridge_m14",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "bridge_screws[40]",
+     "on": "bridge_m14",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "bridge_screws[41]",
+     "on": "bridge_m14",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "gear_m27",
+     "on": "board",
+     "from": "-y"
+    },
+    {
+     "add": "bridge_m27",
+     "on": "board",
+     "from": "-y"
+    },
+    {
+     "add": "bridge_screws[78]",
+     "on": "bridge_m27",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "bridge_screws[79]",
+     "on": "bridge_m27",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "bridge_screws[80]",
+     "on": "bridge_m27",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "gear_m32",
+     "on": "board",
+     "from": "-y"
+    },
+    {
+     "add": "gear_i17",
+     "on": "board",
+     "from": "-y"
+    },
+    {
+     "add": "gear_i18",
+     "on": "board",
+     "from": "-y"
+    },
+    {
+     "add": "bridge_m32",
+     "on": "board",
+     "from": "-y"
+    },
+    {
+     "add": "bridge_screws[93]",
+     "on": "bridge_m32",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "bridge_screws[94]",
+     "on": "bridge_m32",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "bridge_screws[95]",
+     "on": "bridge_m32",
+     "from": "+y",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Add gears, round 3 of 5",
+   "note": "Rows are A to G from the top, numbered from the left. Each gear, then the idlers that touch it, then its bridge.\nA3: 10 hole at 107°\nA4: 10 hole at 182°\nB3: 10 hole at 95°\nB5: 14 hole at 218°\nC1: 10 hole at 244°\nD1: 10 hole at 218°\nD6: 18 hole at 113°\nE1: 10 hole at 223°\nE2: 14 hole at 257°\nE6: 10 hole at 91°\nF4: 18 hole at 326°\nF5: 10 hole at 57°",
+   "moves": [
+    {
+     "add": "gear_m10",
+     "on": "board",
+     "from": "-y"
+    },
+    {
+     "add": "bridge_m10",
+     "on": "board",
+     "from": "-y"
+    },
+    {
+     "add": "bridge_screws[27]",
+     "on": "bridge_m10",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "bridge_screws[28]",
+     "on": "bridge_m10",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "bridge_screws[29]",
+     "on": "bridge_m10",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "gear_m11",
+     "on": "board",
+     "from": "-y"
+    },
+    {
+     "add": "gear_i3",
+     "on": "board",
+     "from": "-y"
+    },
+    {
+     "add": "bridge_m11",
+     "on": "board",
+     "from": "-y"
+    },
+    {
+     "add": "bridge_screws[30]",
+     "on": "bridge_m11",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "bridge_screws[31]",
+     "on": "bridge_m11",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "bridge_screws[32]",
+     "on": "bridge_m11",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "gear_m16",
+     "on": "board",
+     "from": "-y"
+    },
+    {
+     "add": "bridge_m16",
+     "on": "board",
+     "from": "-y"
+    },
+    {
+     "add": "bridge_screws[45]",
+     "on": "bridge_m16",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "bridge_screws[46]",
+     "on": "bridge_m16",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "bridge_screws[47]",
+     "on": "bridge_m16",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "gear_m23",
+     "on": "board",
+     "from": "-y"
+    },
+    {
+     "add": "bridge_m23",
+     "on": "board",
+     "from": "-y"
+    },
+    {
+     "add": "bridge_screws[66]",
+     "on": "bridge_m23",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "bridge_screws[67]",
+     "on": "bridge_m23",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "bridge_screws[68]",
+     "on": "bridge_m23",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "gear_m8",
+     "on": "board",
+     "from": "-y"
+    },
+    {
+     "add": "gear_i2",
+     "on": "board",
+     "from": "-y"
+    },
+    {
+     "add": "bridge_m8",
+     "on": "board",
+     "from": "-y"
+    },
+    {
+     "add": "bridge_screws[21]",
+     "on": "bridge_m8",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "bridge_screws[22]",
+     "on": "bridge_m8",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "bridge_screws[23]",
+     "on": "bridge_m8",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "gear_m9",
+     "on": "board",
+     "from": "-y"
+    },
+    {
+     "add": "bridge_m9",
+     "on": "board",
+     "from": "-y"
+    },
+    {
+     "add": "bridge_screws[24]",
+     "on": "bridge_m9",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "bridge_screws[25]",
+     "on": "bridge_m9",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "bridge_screws[26]",
+     "on": "bridge_m9",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "gear_m15",
+     "on": "board",
+     "from": "-y"
+    },
+    {
+     "add": "bridge_m15",
+     "on": "board",
+     "from": "-y"
+    },
+    {
+     "add": "bridge_screws[42]",
+     "on": "bridge_m15",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "bridge_screws[43]",
+     "on": "bridge_m15",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "bridge_screws[44]",
+     "on": "bridge_m15",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "gear_m21",
+     "on": "board",
+     "from": "-y"
+    },
+    {
+     "add": "gear_i13",
+     "on": "board",
+     "from": "-y"
+    },
+    {
+     "add": "bridge_m21",
+     "on": "board",
+     "from": "-y"
+    },
+    {
+     "add": "bridge_screws[60]",
+     "on": "bridge_m21",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "bridge_screws[61]",
+     "on": "bridge_m21",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "bridge_screws[62]",
+     "on": "bridge_m21",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "gear_m31",
+     "on": "board",
+     "from": "-y"
+    },
+    {
+     "add": "gear_i16",
+     "on": "board",
+     "from": "-y"
+    },
+    {
+     "add": "bridge_m31",
+     "on": "board",
+     "from": "-y"
+    },
+    {
+     "add": "bridge_screws[90]",
+     "on": "bridge_m31",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "bridge_screws[91]",
+     "on": "bridge_m31",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "bridge_screws[92]",
+     "on": "bridge_m31",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "gear_m36",
+     "on": "board",
+     "from": "-y"
+    },
+    {
+     "add": "bridge_m36",
+     "on": "board",
+     "from": "-y"
+    },
+    {
+     "add": "bridge_screws[105]",
+     "on": "bridge_m36",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "bridge_screws[106]",
+     "on": "bridge_m36",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "bridge_screws[107]",
+     "on": "bridge_m36",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "gear_m33",
+     "on": "board",
+     "from": "-y"
+    },
+    {
+     "add": "bridge_m33",
+     "on": "board",
+     "from": "-y"
+    },
+    {
+     "add": "bridge_screws[96]",
+     "on": "bridge_m33",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "bridge_screws[97]",
+     "on": "bridge_m33",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "bridge_screws[98]",
+     "on": "bridge_m33",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "gear_m37",
+     "on": "board",
+     "from": "-y"
+    },
+    {
+     "add": "bridge_m37",
+     "on": "board",
+     "from": "-y"
+    },
+    {
+     "add": "bridge_screws[108]",
+     "on": "bridge_m37",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "bridge_screws[109]",
+     "on": "bridge_m37",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "bridge_screws[110]",
+     "on": "bridge_m37",
+     "from": "+y",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Add gears, round 4 of 5",
+   "note": "Rows are A to G from the top, numbered from the left. Each gear, then the idlers that touch it, then its bridge.\nA2: 14 hole at 36°\nB2: 14 hole at 355°\nC6: 18 hole at 190°\nD7: 14 hole at 149°\nF1: 14 hole at 180°\nF2: 18 hole at 214°\nG3: 14 hole at 269°\nG4: 14 hole at 12°",
+   "moves": [
+    {
+     "add": "gear_m5",
+     "on": "board",
+     "from": "-y"
+    },
+    {
+     "add": "bridge_m5",
+     "on": "board",
+     "from": "-y"
+    },
+    {
+     "add": "bridge_screws[12]",
+     "on": "bridge_m5",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "bridge_screws[13]",
+     "on": "bridge_m5",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "bridge_screws[14]",
+     "on": "bridge_m5",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "gear_m6",
+     "on": "board",
+     "from": "-y"
+    },
+    {
+     "add": "gear_i1",
+     "on": "board",
+     "from": "-y"
+    },
+    {
+     "add": "gear_i4",
+     "on": "board",
+     "from": "-y"
+    },
+    {
+     "add": "bridge_m6",
+     "on": "board",
+     "from": "-y"
+    },
+    {
+     "add": "bridge_screws[15]",
+     "on": "bridge_m6",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "bridge_screws[16]",
+     "on": "bridge_m6",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "bridge_screws[17]",
+     "on": "bridge_m6",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "gear_m3",
+     "on": "board",
+     "from": "-y"
+    },
+    {
+     "add": "bridge_m3",
+     "on": "board",
+     "from": "-y"
+    },
+    {
+     "add": "bridge_screws[6]",
+     "on": "bridge_m3",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "bridge_screws[7]",
+     "on": "bridge_m3",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "bridge_screws[8]",
+     "on": "bridge_m3",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "gear_m4",
+     "on": "board",
+     "from": "-y"
+    },
+    {
+     "add": "bridge_m4",
+     "on": "board",
+     "from": "-y"
+    },
+    {
+     "add": "bridge_screws[9]",
+     "on": "bridge_m4",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "bridge_screws[10]",
+     "on": "bridge_m4",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "bridge_screws[11]",
+     "on": "bridge_m4",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "gear_m22",
+     "on": "board",
+     "from": "-y"
+    },
+    {
+     "add": "bridge_m22",
+     "on": "board",
+     "from": "-y"
+    },
+    {
+     "add": "bridge_screws[63]",
+     "on": "bridge_m22",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "bridge_screws[64]",
+     "on": "bridge_m22",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "bridge_screws[65]",
+     "on": "bridge_m22",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "gear_m28",
+     "on": "board",
+     "from": "-y"
+    },
+    {
+     "add": "bridge_m28",
+     "on": "board",
+     "from": "-y"
+    },
+    {
+     "add": "bridge_screws[81]",
+     "on": "bridge_m28",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "bridge_screws[82]",
+     "on": "bridge_m28",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "bridge_screws[83]",
+     "on": "bridge_m28",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "gear_m30",
+     "on": "board",
+     "from": "-y"
+    },
+    {
+     "add": "gear_i15",
+     "on": "board",
+     "from": "-y"
+    },
+    {
+     "add": "bridge_m30",
+     "on": "board",
+     "from": "-y"
+    },
+    {
+     "add": "bridge_screws[87]",
+     "on": "bridge_m30",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "bridge_screws[88]",
+     "on": "bridge_m30",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "bridge_screws[89]",
+     "on": "bridge_m30",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "gear_m35",
+     "on": "board",
+     "from": "-y"
+    },
+    {
+     "add": "bridge_m35",
+     "on": "board",
+     "from": "-y"
+    },
+    {
+     "add": "bridge_screws[102]",
+     "on": "bridge_m35",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "bridge_screws[103]",
+     "on": "bridge_m35",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "bridge_screws[104]",
+     "on": "bridge_m35",
+     "from": "+y",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Add gears, round 5 of 5",
+   "note": "Rows are A to G from the top, numbered from the left. Each gear, then the idlers that touch it, then its bridge.\nA1: 18 hole at 302°\nB1: 18 hole at 247°\nE3: 10 hole at 278°\nF3: 18 hole at 245°\nG1: 18 hole at 151°\nG2: 14 hole at 209°",
+   "moves": [
+    {
+     "add": "gear_m1",
+     "on": "board",
+     "from": "-y"
+    },
+    {
+     "add": "bridge_m1",
+     "on": "board",
+     "from": "-y"
+    },
+    {
+     "add": "bridge_screws[0]",
+     "on": "bridge_m1",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "bridge_screws[1]",
+     "on": "bridge_m1",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "bridge_screws[2]",
+     "on": "bridge_m1",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "gear_m2",
+     "on": "board",
+     "from": "-y"
+    },
+    {
+     "add": "bridge_m2",
+     "on": "board",
+     "from": "-y"
+    },
+    {
+     "add": "bridge_screws[3]",
+     "on": "bridge_m2",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "bridge_screws[4]",
+     "on": "bridge_m2",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "bridge_screws[5]",
+     "on": "bridge_m2",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "gear_m7",
+     "on": "board",
+     "from": "-y"
+    },
+    {
+     "add": "bridge_m7",
+     "on": "board",
+     "from": "-y"
+    },
+    {
+     "add": "bridge_screws[18]",
+     "on": "bridge_m7",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "bridge_screws[19]",
+     "on": "bridge_m7",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "bridge_screws[20]",
+     "on": "bridge_m7",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "gear_m12",
+     "on": "board",
+     "from": "-y"
+    },
+    {
+     "add": "bridge_m12",
+     "on": "board",
+     "from": "-y"
+    },
+    {
+     "add": "bridge_screws[33]",
+     "on": "bridge_m12",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "bridge_screws[34]",
+     "on": "bridge_m12",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "bridge_screws[35]",
+     "on": "bridge_m12",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "gear_m29",
+     "on": "board",
+     "from": "-y"
+    },
+    {
+     "add": "bridge_m29",
+     "on": "board",
+     "from": "-y"
+    },
+    {
+     "add": "bridge_screws[84]",
+     "on": "bridge_m29",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "bridge_screws[85]",
+     "on": "bridge_m29",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "bridge_screws[86]",
+     "on": "bridge_m29",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "gear_m34",
+     "on": "board",
+     "from": "-y"
+    },
+    {
+     "add": "bridge_m34",
+     "on": "board",
+     "from": "-y"
+    },
+    {
+     "add": "bridge_screws[99]",
+     "on": "bridge_m34",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "bridge_screws[100]",
+     "on": "bridge_m34",
+     "from": "+y",
+     "by": "screw"
+    },
+    {
+     "add": "bridge_screws[101]",
+     "on": "bridge_m34",
+     "from": "+y",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Stick on the boards and feet",
+   "note": "Foam tape under both boards. Rubber feet on the back.\nMotor to the driver, encoder and sensor to the controller, 12 V to the driver, 5 V from the converter to the controller. Keep wires flat, clear of the gears.",
+   "moves": [
+    {
+     "add": "controller",
+     "on": "board",
+     "from": "-y",
+     "glue": true
+    },
+    {
+     "add": "driver",
+     "on": "board",
+     "from": "-y",
+     "glue": true
+    },
+    {
+     "add": "feet",
+     "on": "board",
+     "from": "+y",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Hang the bare panel",
+   "note": "Two wall screws first, 261 mm apart and level, heads 5.3 mm off the wall. Lift the keyholes over them and let it down 10 mm.\nPull gently to check that both have caught. Run it bare for an hour.",
+   "moves": [
+    {
+     "on": "board",
+     "wall": "+y"
+    },
+    {
+     "add": "wall_screws",
+     "on": "board",
+     "from": "-y",
+     "by": "screw"
+    }
+   ]
+  },
+  {
+   "title": "Snap the mirrors in",
+   "note": "Stop the motor. Start each mirror nearly flat to the wall. As the tail goes down the tower, tip it so the ball finds the marked hole.\nThen press at the center until it clicks.\nTo take one out, pull with a suction cup and let it straighten as it comes. Nothing else has to come apart.",
+   "moves": [
+    {
+     "add": "carrier_m1",
+     "on": "bridge_m1",
+     "from": "-y",
+     "by": "snap",
+     "past": [
+      "bridge_m1"
+     ]
+    },
+    {
+     "add": "carrier_m2",
+     "on": "bridge_m2",
+     "from": "-y",
+     "by": "snap",
+     "past": [
+      "bridge_m2"
+     ]
+    },
+    {
+     "add": "carrier_m3",
+     "on": "bridge_m3",
+     "from": "-y",
+     "by": "snap",
+     "past": [
+      "bridge_m3"
+     ]
+    },
+    {
+     "add": "carrier_m4",
+     "on": "bridge_m4",
+     "from": "-y",
+     "by": "snap",
+     "past": [
+      "bridge_m4"
+     ]
+    },
+    {
+     "add": "carrier_m5",
+     "on": "bridge_m5",
+     "from": "-y",
+     "by": "snap",
+     "past": [
+      "bridge_m5"
+     ]
+    },
+    {
+     "add": "carrier_m6",
+     "on": "bridge_m6",
+     "from": "-y",
+     "by": "snap",
+     "past": [
+      "bridge_m6"
+     ]
+    },
+    {
+     "add": "carrier_m7",
+     "on": "bridge_m7",
+     "from": "-y",
+     "by": "snap",
+     "past": [
+      "bridge_m7"
+     ]
+    },
+    {
+     "add": "carrier_m8",
+     "on": "bridge_m8",
+     "from": "-y",
+     "by": "snap",
+     "past": [
+      "bridge_m8"
+     ]
+    },
+    {
+     "add": "carrier_m9",
+     "on": "bridge_m9",
+     "from": "-y",
+     "by": "snap",
+     "past": [
+      "bridge_m9"
+     ]
+    },
+    {
+     "add": "carrier_m10",
+     "on": "bridge_m10",
+     "from": "-y",
+     "by": "snap",
+     "past": [
+      "bridge_m10"
+     ]
+    },
+    {
+     "add": "carrier_m11",
+     "on": "bridge_m11",
+     "from": "-y",
+     "by": "snap",
+     "past": [
+      "bridge_m11"
+     ]
+    },
+    {
+     "add": "carrier_m12",
+     "on": "bridge_m12",
+     "from": "-y",
+     "by": "snap",
+     "past": [
+      "bridge_m12"
+     ]
+    },
+    {
+     "add": "carrier_m13",
+     "on": "bridge_m13",
+     "from": "-y",
+     "by": "snap",
+     "past": [
+      "bridge_m13"
+     ]
+    },
+    {
+     "add": "carrier_m14",
+     "on": "bridge_m14",
+     "from": "-y",
+     "by": "snap",
+     "past": [
+      "bridge_m14"
+     ]
+    },
+    {
+     "add": "carrier_m15",
+     "on": "bridge_m15",
+     "from": "-y",
+     "by": "snap",
+     "past": [
+      "bridge_m15"
+     ]
+    },
+    {
+     "add": "carrier_m16",
+     "on": "bridge_m16",
+     "from": "-y",
+     "by": "snap",
+     "past": [
+      "bridge_m16"
+     ]
+    },
+    {
+     "add": "carrier_m17",
+     "on": "bridge_m17",
+     "from": "-y",
+     "by": "snap",
+     "past": [
+      "bridge_m17"
+     ]
+    },
+    {
+     "add": "carrier_m18",
+     "on": "bridge_m18",
+     "from": "-y",
+     "by": "snap",
+     "past": [
+      "bridge_m18"
+     ]
+    },
+    {
+     "add": "carrier_m19",
+     "on": "bridge_m19",
+     "from": "-y",
+     "by": "snap",
+     "past": [
+      "bridge_m19"
+     ]
+    },
+    {
+     "add": "carrier_m20",
+     "on": "bridge_m20",
+     "from": "-y",
+     "by": "snap",
+     "past": [
+      "bridge_m20"
+     ]
+    },
+    {
+     "add": "carrier_m21",
+     "on": "bridge_m21",
+     "from": "-y",
+     "by": "snap",
+     "past": [
+      "bridge_m21"
+     ]
+    },
+    {
+     "add": "carrier_m22",
+     "on": "bridge_m22",
+     "from": "-y",
+     "by": "snap",
+     "past": [
+      "bridge_m22"
+     ]
+    },
+    {
+     "add": "carrier_m23",
+     "on": "bridge_m23",
+     "from": "-y",
+     "by": "snap",
+     "past": [
+      "bridge_m23"
+     ]
+    },
+    {
+     "add": "carrier_m24",
+     "on": "bridge_m24",
+     "from": "-y",
+     "by": "snap",
+     "past": [
+      "bridge_m24"
+     ]
+    },
+    {
+     "add": "carrier_m25",
+     "on": "bridge_m25",
+     "from": "-y",
+     "by": "snap",
+     "past": [
+      "bridge_m25"
+     ]
+    },
+    {
+     "add": "carrier_m26",
+     "on": "bridge_m26",
+     "from": "-y",
+     "by": "snap",
+     "past": [
+      "bridge_m26"
+     ]
+    },
+    {
+     "add": "carrier_m27",
+     "on": "bridge_m27",
+     "from": "-y",
+     "by": "snap",
+     "past": [
+      "bridge_m27"
+     ]
+    },
+    {
+     "add": "carrier_m28",
+     "on": "bridge_m28",
+     "from": "-y",
+     "by": "snap",
+     "past": [
+      "bridge_m28"
+     ]
+    },
+    {
+     "add": "carrier_m29",
+     "on": "bridge_m29",
+     "from": "-y",
+     "by": "snap",
+     "past": [
+      "bridge_m29"
+     ]
+    },
+    {
+     "add": "carrier_m30",
+     "on": "bridge_m30",
+     "from": "-y",
+     "by": "snap",
+     "past": [
+      "bridge_m30"
+     ]
+    },
+    {
+     "add": "carrier_m31",
+     "on": "bridge_m31",
+     "from": "-y",
+     "by": "snap",
+     "past": [
+      "bridge_m31"
+     ]
+    },
+    {
+     "add": "carrier_m32",
+     "on": "bridge_m32",
+     "from": "-y",
+     "by": "snap",
+     "past": [
+      "bridge_m32"
+     ]
+    },
+    {
+     "add": "carrier_m33",
+     "on": "bridge_m33",
+     "from": "-y",
+     "by": "snap",
+     "past": [
+      "bridge_m33"
+     ]
+    },
+    {
+     "add": "carrier_m34",
+     "on": "bridge_m34",
+     "from": "-y",
+     "by": "snap",
+     "past": [
+      "bridge_m34"
+     ]
+    },
+    {
+     "add": "carrier_m35",
+     "on": "bridge_m35",
+     "from": "-y",
+     "by": "snap",
+     "past": [
+      "bridge_m35"
+     ]
+    },
+    {
+     "add": "carrier_m36",
+     "on": "bridge_m36",
+     "from": "-y",
+     "by": "snap",
+     "past": [
+      "bridge_m36"
+     ]
+    },
+    {
+     "add": "carrier_m37",
+     "on": "bridge_m37",
+     "from": "-y",
+     "by": "snap",
+     "past": [
+      "bridge_m37"
+     ]
+    }
+   ]
+  }
+ ],
+ "flexible": [
+  "tie_near",
+  "tie_far"
+ ]
+}

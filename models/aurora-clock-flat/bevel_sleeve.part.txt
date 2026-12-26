@@ -1,0 +1,13 @@
+partdown 3
+part "Bevel sleeve" {
+  material "PETG"
+  color "#1b1c1f"
+  made by print(walls: 4, infill: 40)
+  or made by print(process: "SLS"), material "PA12"
+  // Keeps the camshaft bevel from sliding along the bar.
+  sketch plan on xy(-8.9 mm) { ring = circle(r: 4.2 mm) - ngon(6, across: 6.1 mm) }
+  ring = extrude(plan, 13.6 mm)
+  frame print_bed = place(ring.bottom, at: [0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

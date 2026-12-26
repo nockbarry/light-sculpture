@@ -1,0 +1,19 @@
+partdown 3
+part "N20 gearmotor" {
+  material "Steel" (density: 7850 kg/m3)
+  mass 14 g
+  color "#b9bdc2"
+  bought
+  designation "N20 gearmotor 150:1, 12 V, with encoder, 3 mm D shaft (Pololu 5219 or similar)"
+  // rough: lengths behind the gearbox differ by maker, so the bay is open at that end.
+  sketch box_plan on xy(13 mm) { box = rect(12 mm, 10 mm) }
+  gearbox = extrude(box_plan, 9 mm)
+  sketch can_plan on xy(22 mm) { can = circle(d: 12 mm) & rect(12 mm, 10 mm) }
+  can = extrude(can_plan, 15 mm)
+  sketch enc_plan on xy(37 mm) { board = rect(14 mm, 11 mm, corner: 1 mm) }
+  encoder = extrude(enc_plan, 8 mm)
+  sketch boss_plan on xy(13 mm) { boss = circle(d: 4 mm) }
+  boss = extrude(boss_plan, 0.8 mm, down: true)
+    color encoder.end "#2f6b46"
+  frame shaft_seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

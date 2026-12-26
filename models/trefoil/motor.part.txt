@@ -1,0 +1,14 @@
+partdown 3
+part "Gearmotor" {
+  material "Steel" (density: 5000 kg/m3)
+  color "#9fa4aa"
+  bought
+  designation "25 mm 12 V gearmotor (25GA370 type), about 16 rpm, 0.5 N·m or more continuous, 4 mm D shaft"
+  sketch box_plan on xy { box = circle(d: 25 mm) }
+  gearbox = extrude(box_plan, 25 mm)
+  sketch can_plan on xy(25 mm) { can = circle(d: 24.4 mm) }
+  can = extrude(can_plan, 31 mm)
+  sketch shaft_plan on xy { shaft = circle(d: 4 mm) }
+  shaft = extrude(shaft_plan, 11 mm, down: true)
+  frame face = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

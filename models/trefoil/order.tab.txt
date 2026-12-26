@@ -1,0 +1,129 @@
+{
+ "title": "Build order",
+ "about": "How it goes together",
+ "show": "model",
+ "format": "4.159",
+ "headline": "Sleeves first, mirrors last",
+ "rows": [
+  {
+   "name": "1. Trial",
+   "value": "",
+   "parts": [
+    "sleeve_a13",
+    "sleeve_a14",
+    "sleeve_a15"
+   ],
+   "color": "orange",
+   "zoom": true,
+   "note": "Bend a spare 300 mm of tube to a 226 mm radius and run six sleeves on it. Go on only if they turn freely at every angle."
+  },
+  {
+   "name": "2. Slot shift",
+   "value": "",
+   "parts": [
+    "sleeve_a01",
+    "sleeve_b01"
+   ],
+   "color": "orange",
+   "zoom": true,
+   "note": "Set Slot shift for printing to 2.2 deg before you export the sleeves. Chains A and B get opposite shifts, so mark them. The shift suits a motor that turns the shaft anticlockwise as seen from the motor end."
+  },
+  {
+   "name": "3. Check tubes",
+   "value": "",
+   "parts": [
+    "spine_low_a",
+    "joint_pin_a",
+    "spine_high_a"
+   ],
+   "color": "orange",
+   "zoom": true,
+   "note": "Measure each tube all along: 11.95 to 12.22 mm across any direction, bends included. Polish the first 38 mm at the lower end of each lower tube to 11.97 to 11.99 mm, so the 6701 bearings slide on by hand."
+  },
+  {
+   "name": "4. Join tubes",
+   "value": "",
+   "parts": [
+    "spine_low_a",
+    "joint_pin_a",
+    "spine_high_a"
+   ],
+   "color": "orange",
+   "zoom": true,
+   "note": "Epoxy the pin inside both tubes, held on printed cradles. Sand the joint until a collar slides over."
+  },
+  {
+   "name": "5. Thread sleeves",
+   "value": "",
+   "parts": [
+    "spine_low_a",
+    "spine_high_a"
+   ],
+   "color": "orange",
+   "zoom": true,
+   "note": "From the lower end: last collar first, then sleeve 60, collar, sleeve 59 and so on, B and A in turn. Mark the tube every 44.38 mm, always measured from the first mark, and glue each collar at its mark. Turn the chain by hand after every sleeve."
+  },
+  {
+   "name": "6. Glue collars",
+   "value": "",
+   "parts": [
+    "collars_a",
+    "collars_b"
+   ],
+   "color": "orange",
+   "zoom": true,
+   "note": "Print a two-half jig, 15 mm long. Its V grooves grip the bare tube and center the collar. A shallow 15.3 mm recess holds it square. Wax the jig, fill the gap with thick epoxy, wipe it, and take the jig off once it sets."
+  },
+  {
+   "name": "7. Pulleys",
+   "value": "",
+   "parts": [
+    "hub_a",
+    "belt_a",
+    "hub_b",
+    "belt_b"
+   ],
+   "color": "orange",
+   "zoom": true,
+   "note": "Loop the belt over the tube, then fit the spacer, pulley, two bearings and washer."
+  },
+  {
+   "name": "8. Clamp",
+   "value": "",
+   "parts": [
+    "foot_clamp",
+    "foot_cap",
+    "head_clamp",
+    "head_cap",
+    "mast"
+   ],
+   "color": "orange",
+   "zoom": true,
+   "note": "Lower one half in 8 mm forward of its place, then slide it back into both clamps. Then the other half. Fit the caps and tighten evenly. Two people."
+  },
+  {
+   "name": "9. Mirrors",
+   "value": "",
+   "parts": [
+    "silver_a20",
+    "copper_a20"
+   ],
+   "color": "orange",
+   "zoom": true,
+   "note": "Tape them on last, by number, in six sizes. Sand the edges first, since they're sharp."
+  },
+  {
+   "name": "10. Set up",
+   "value": "",
+   "parts": [
+    "motor",
+    "controller",
+    "drive_shaft"
+   ],
+   "color": "orange",
+   "zoom": true,
+   "note": "Nuts go under the plinth top on the mast's bolts. Tension the belts, clock the pulleys by belt teeth so the twist meets at the top, and set the current limit so the shaft stalls at about 0.35 N·m, so a jam should not break a claw."
+  }
+ ],
+ "note": "Click a step to see its parts. Nothing here has been built yet."
+}

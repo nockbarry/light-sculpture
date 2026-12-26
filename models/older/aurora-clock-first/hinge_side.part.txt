@@ -1,0 +1,14 @@
+partdown 3
+part "Hinge, side leaf" {
+  material "Brass" (density: 8500 kg/m3)
+  color "#c8a24a"
+  bought
+  designation "Surface hinge pair, about 40 × 30 mm, brass"
+  sketch barrel_plan on xy(-20 mm) { barrel = circle(r: 2.4 mm) }
+  barrel = extrude(barrel_plan, 19.8 mm)
+  sketch leaf_plan on xy(-20 mm) { leaf = rect(2 mm, 26 mm, center: [-2.9 mm, 13 mm]) + rect(2.5 mm, 1.5 mm, center: [-1.8 mm, 0.8 mm]) }
+  leaf = extrude(leaf_plan, 19.8 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+  frame forward = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,15 @@
+partdown 3
+part "Flat bar" {
+  material "6061-T6"
+  color "#2f3135"
+  made by saw then drill
+  or made by machine
+  param length = 785 mm in 300..1000 mm "Length"
+  // 20 x 3 mm flat bar. It lies on the wall between the rows.
+  sketch plan on xy { bar = rect(20 mm, length) }
+  bar = extrude(plan, 3 mm)
+  screws = hole(bar.bottom, at: [[0, length / 2 - 7 mm], [0, length / 2 - 19 mm], [0, -length / 2 + 7 mm], [0, -length / 2 + 19 mm], [0, 25 mm], [0, -25 mm]], d: 3.4 mm, countersink_d: 6.3 mm)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame tray_a = place(origin: [0, 25 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame tray_b = place(origin: [0, -25 mm, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

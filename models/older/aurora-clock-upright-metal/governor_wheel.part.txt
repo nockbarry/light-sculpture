@@ -1,0 +1,12 @@
+partdown 3
+part "Governor wheel, 78 teeth" {
+  material "PETG"
+  color "#26272a"
+  made by print(walls: 4, infill: 100)
+  or made by print(process: "SLS"), material "PA12"
+  sketch plan on xy { teeth = gear(78, module: 1 mm, backlash: 0.2 mm) - ngon(6, across: 8.1 mm) - spin(circle(d: 16 mm, center: [23.5 mm, 0]), count: 6) }
+  teeth = extrude(plan, 5 mm)
+  frame print_bed = place(teeth.bottom, at: [0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

@@ -1,0 +1,9 @@
+<!doctype html><script type="module">
+// writes every printable (STL) and laser-cut (SVG) part at default settings into parts/<piece>/
+import { MACHINES } from '../src/machines.js'; import { stl } from '../src/parts.js';
+const post = (u, b) => fetch(u, { method: 'POST', body: b });
+for (const s of MACHINES) { const b = s.bom(Object.fromEntries(s.params.map(d => [d.key, d.value])));
+  for (const [n, , f, make] of b.print) if (make) await post(`/part?piece=${s.id}&name=${f}-x${n}&ext=stl`, stl(make()));
+  for (const [, f, make] of b.cut || []) await post(`/part?piece=${s.id}&name=${f}&ext=svg`, make()); }
+await post('/log', 'BATCH DONE');
+</script>

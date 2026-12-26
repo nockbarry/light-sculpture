@@ -1,0 +1,12 @@
+partdown 3
+part "Floor plate" {
+  material "1018 steel"
+  color "#1f2226"
+  made by laser then coat
+  param side = 500 mm in 420..700 mm "Width and depth"
+  sketch plan on xy { outline = rect(side, side, corner: 30 mm) }
+  plate = extrude(plan, 8 mm)
+  post_holes = hole(plate.top, at: grid(center: [0, 0], count: [2, 2], step: [286 mm, 200 mm]), thread: "M8")
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame feet = place(origin: [side / 2 - 35 mm, side / 2 - 35 mm, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

@@ -1,0 +1,22 @@
+partdown 3
+part "Middle gear, 42 and 14 teeth" {
+  material "PETG"
+  color "#b9853a"
+  made by print(walls: 4, infill: 60)
+  or made by print(process: "SLS"), material "PA12"
+  param bore = 5.1 mm in 5..5.4 mm "Bore"
+  param backlash = 0.2 mm in 0.1..0.4 mm "Backlash"
+  // Two gears in one print, large one down.
+  sketch large_plan on xy { teeth = gear(42, module: 1 mm, backlash: backlash) }
+  large = extrude(large_plan, 8 mm)
+  sketch small_plan on xy(8 mm) { teeth = gear(14, module: 1 mm, backlash: backlash) }
+  small = extrude(small_plan, 13 mm)
+  sketch hub_plan on xy(21 mm) { hub = circle(r: 8.5 mm) }
+  hub = extrude(hub_plan, 8 mm)
+  bore_hole = hole(hub.top, at: [0, 0], d: bore)
+  frame side = place(origin: [0, 8.5 mm, 25 mm], z: [0, 1, 0], x: [1, 0, 0])
+  grip_pilot = hole(side, at: [0, 0], d: 2.6 mm, depth: 8.5 mm)
+  frame grip_seat = place(origin: [0, bore / 2 + 12 mm, 25 mm], z: [0, 1, 0], x: [1, 0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

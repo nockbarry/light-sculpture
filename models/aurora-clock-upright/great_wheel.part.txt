@@ -1,0 +1,18 @@
+partdown 3
+part "Great wheel and ratchet" {
+  material "PETG"
+  color "#26272a"
+  made by print(walls: 6, infill: 60)
+  // Turns on the drum's own hub, which it only does while you wind. The drum's pawls push the teeth inside its rim.
+  sketch wheel_plan on xy(5.2 mm) { teeth = gear(84, module: 1 mm, backlash: 0.2 mm) }
+  wheel = extrude(wheel_plan, 8.2 mm)
+  sketch room_plan on xy(14 mm) { room = polygon([[28 mm, 0], [29.4828 mm, 9.5795 mm], [26.6296 mm, 8.6525 mm], [25.0795 mm, 18.2213 mm], [22.6525 mm, 16.458 mm], [18.2213 mm, 25.0795 mm], [16.458 mm, 22.6525 mm], [9.5795 mm, 29.4828 mm], [8.6525 mm, 26.6296 mm], [0, 31 mm], [0, 28 mm], [-9.5795 mm, 29.4828 mm], [-8.6525 mm, 26.6296 mm], [-18.2213 mm, 25.0795 mm], [-16.458 mm, 22.6525 mm], [-25.0795 mm, 18.2213 mm], [-22.6525 mm, 16.458 mm], [-29.4828 mm, 9.5795 mm], [-26.6296 mm, 8.6525 mm], [-31 mm, 0], [-28 mm, 0], [-29.4828 mm, -9.5795 mm], [-26.6296 mm, -8.6525 mm], [-25.0795 mm, -18.2213 mm], [-22.6525 mm, -16.458 mm], [-18.2213 mm, -25.0795 mm], [-16.458 mm, -22.6525 mm], [-9.5795 mm, -29.4828 mm], [-8.6525 mm, -26.6296 mm], [0, -31 mm], [0, -28 mm], [9.5795 mm, -29.4828 mm], [8.6525 mm, -26.6296 mm], [18.2213 mm, -25.0795 mm], [16.458 mm, -22.6525 mm], [25.0795 mm, -18.2213 mm], [22.6525 mm, -16.458 mm], [29.4828 mm, -9.5795 mm], [26.6296 mm, -8.6525 mm], [31 mm, 0]]) - circle(r: 10.8 mm) }
+  room = cut(room_plan, depth: 7 mm)
+  sketch under_plan on xy(6.45 mm) { under = circle(r: 10.6 mm) }
+  under = cut(under_plan, depth: 1.45 mm)
+  sketch bore_plan on xy(14 mm) { bore = circle(r: 8.15 mm) }
+  bore = cut(bore_plan, depth: 9 mm)
+  frame print_bed = place(wheel.bottom, at: [0, 0])
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

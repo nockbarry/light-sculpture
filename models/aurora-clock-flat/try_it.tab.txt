@@ -1,0 +1,758 @@
+{
+ "title": "Try it",
+ "show": "world",
+ "format": "4.159",
+ "physics": 8,
+ "result": "illustrated",
+ "place": {
+  "like": "living_room",
+  "wall": "all.ymax"
+ },
+ "design": {
+  "fixed": true,
+  "finish": {
+   "s1": "mirror",
+   "s2": "mirror",
+   "s3": "mirror",
+   "s4": "mirror",
+   "s5": "mirror",
+   "s6": "mirror",
+   "s7": "mirror",
+   "s8": "mirror",
+   "s9": "mirror",
+   "s10": "mirror",
+   "s11": "mirror",
+   "s12": "mirror",
+   "s13": "mirror",
+   "s14": "mirror",
+   "s15": "mirror",
+   "s16": "mirror",
+   "s17": "mirror",
+   "s18": "mirror",
+   "s19": "mirror",
+   "s20": "mirror",
+   "s21": "mirror",
+   "s22": "mirror",
+   "s23": "mirror",
+   "s24": "mirror",
+   "s25": "mirror",
+   "s26": "mirror"
+  },
+  "flexible": [
+   "ball_1",
+   "ball_2",
+   "ball_3",
+   "ball_4",
+   "ball_5",
+   "ball_6",
+   "ball_7",
+   "ball_8",
+   "ball_9",
+   "ball_10",
+   "ball_11",
+   "ball_12",
+   "ball_13",
+   "ball_14",
+   "ball_15",
+   "ball_16",
+   "ball_17",
+   "ball_18",
+   "ball_19",
+   "ball_20",
+   "ball_21",
+   "ball_22",
+   "ball_23",
+   "ball_24",
+   "ball_25",
+   "ball_26",
+   "lever_1",
+   "lever_2",
+   "lever_3",
+   "lever_4",
+   "lever_5",
+   "lever_6",
+   "lever_7",
+   "lever_8",
+   "lever_9",
+   "lever_10",
+   "lever_11",
+   "lever_12",
+   "lever_13",
+   "lever_14",
+   "lever_15",
+   "lever_16",
+   "lever_17",
+   "lever_18",
+   "lever_19",
+   "lever_20",
+   "lever_21",
+   "lever_22",
+   "lever_23",
+   "lever_24",
+   "lever_25",
+   "lever_26",
+   "weight",
+   "cord",
+   "drum",
+   "drum_lid",
+   "great_wheel",
+   "catch_ring",
+   "catch_pawl_1",
+   "catch_pawl_2",
+   "ratchet_pawl_1",
+   "ratchet_pawl_2",
+   "catch_screw_1",
+   "catch_screw_2",
+   "ratchet_screw_1",
+   "ratchet_screw_2"
+  ]
+ },
+ "joints": {
+  "catch_1": {
+   "spring": "0.0002 N·m/deg",
+   "rest": "-1 * 17 deg",
+   "damping": "0.000001 N·m·s/deg"
+  },
+  "catch_2": {
+   "spring": "0.0002 N·m/deg",
+   "rest": "-1 * 17 deg",
+   "damping": "0.000001 N·m·s/deg"
+  },
+  "ratchet_1": {
+   "spring": "0.0002 N·m/deg",
+   "rest": "0 deg",
+   "damping": "0.000001 N·m·s/deg"
+  },
+  "ratchet_2": {
+   "spring": "0.0002 N·m/deg",
+   "rest": "0 deg",
+   "damping": "0.000001 N·m·s/deg"
+  }
+ },
+ "camera": {
+  "from": [
+   "18 deg",
+   "4 deg"
+  ],
+  "at": [
+   0,
+   0,
+   "1230 mm"
+  ],
+  "span": "3000 mm"
+ },
+ "scenes": [
+  {
+   "title": "Slats tipped by motors, drive not simulated",
+   "duration": "12.4 s",
+   "expect": [],
+   "steps": [
+    {
+     "t": 0,
+     "button": "Show the slats moving",
+     "restarts": true
+    },
+    {
+     "t": "0.500 s",
+     "for": "3.475 s",
+     "drive": "tilt1",
+     "to": "24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "3.975 s",
+     "for": "6.000 s",
+     "drive": "tilt1",
+     "to": "-24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "9.975 s",
+     "for": "6.000 s",
+     "drive": "tilt1",
+     "to": "24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "0.500 s",
+     "for": "4.142 s",
+     "drive": "tilt2",
+     "to": "24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "4.642 s",
+     "for": "6.000 s",
+     "drive": "tilt2",
+     "to": "-24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "10.642 s",
+     "for": "6.000 s",
+     "drive": "tilt2",
+     "to": "24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "0.500 s",
+     "for": "4.808 s",
+     "drive": "tilt3",
+     "to": "24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "5.308 s",
+     "for": "6.000 s",
+     "drive": "tilt3",
+     "to": "-24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "11.308 s",
+     "for": "6.000 s",
+     "drive": "tilt3",
+     "to": "24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "0.500 s",
+     "for": "5.475 s",
+     "drive": "tilt4",
+     "to": "24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "5.975 s",
+     "for": "6.000 s",
+     "drive": "tilt4",
+     "to": "-24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "11.975 s",
+     "for": "6.000 s",
+     "drive": "tilt4",
+     "to": "24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "0.642 s",
+     "for": "6.000 s",
+     "drive": "tilt5",
+     "to": "24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "6.642 s",
+     "for": "6.000 s",
+     "drive": "tilt5",
+     "to": "-24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "0.500 s",
+     "for": "0.808 s",
+     "drive": "tilt6",
+     "to": "-24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "1.308 s",
+     "for": "6.000 s",
+     "drive": "tilt6",
+     "to": "24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "7.308 s",
+     "for": "6.000 s",
+     "drive": "tilt6",
+     "to": "-24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "0.500 s",
+     "for": "1.475 s",
+     "drive": "tilt7",
+     "to": "-24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "1.975 s",
+     "for": "6.000 s",
+     "drive": "tilt7",
+     "to": "24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "7.975 s",
+     "for": "6.000 s",
+     "drive": "tilt7",
+     "to": "-24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "0.500 s",
+     "for": "2.142 s",
+     "drive": "tilt8",
+     "to": "-24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "2.642 s",
+     "for": "6.000 s",
+     "drive": "tilt8",
+     "to": "24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "8.642 s",
+     "for": "6.000 s",
+     "drive": "tilt8",
+     "to": "-24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "0.500 s",
+     "for": "2.808 s",
+     "drive": "tilt9",
+     "to": "-24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "3.308 s",
+     "for": "6.000 s",
+     "drive": "tilt9",
+     "to": "24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "9.308 s",
+     "for": "6.000 s",
+     "drive": "tilt9",
+     "to": "-24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "0.500 s",
+     "for": "3.475 s",
+     "drive": "tilt10",
+     "to": "-24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "3.975 s",
+     "for": "6.000 s",
+     "drive": "tilt10",
+     "to": "24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "9.975 s",
+     "for": "6.000 s",
+     "drive": "tilt10",
+     "to": "-24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "0.500 s",
+     "for": "4.142 s",
+     "drive": "tilt11",
+     "to": "-24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "4.642 s",
+     "for": "6.000 s",
+     "drive": "tilt11",
+     "to": "24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "10.642 s",
+     "for": "6.000 s",
+     "drive": "tilt11",
+     "to": "-24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "0.500 s",
+     "for": "4.808 s",
+     "drive": "tilt12",
+     "to": "-24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "5.308 s",
+     "for": "6.000 s",
+     "drive": "tilt12",
+     "to": "24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "11.308 s",
+     "for": "6.000 s",
+     "drive": "tilt12",
+     "to": "-24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "0.500 s",
+     "for": "5.475 s",
+     "drive": "tilt13",
+     "to": "-24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "5.975 s",
+     "for": "6.000 s",
+     "drive": "tilt13",
+     "to": "24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "11.975 s",
+     "for": "6.000 s",
+     "drive": "tilt13",
+     "to": "-24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "0.642 s",
+     "for": "6.000 s",
+     "drive": "tilt14",
+     "to": "-24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "6.642 s",
+     "for": "6.000 s",
+     "drive": "tilt14",
+     "to": "24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "0.500 s",
+     "for": "0.808 s",
+     "drive": "tilt15",
+     "to": "24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "1.308 s",
+     "for": "6.000 s",
+     "drive": "tilt15",
+     "to": "-24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "7.308 s",
+     "for": "6.000 s",
+     "drive": "tilt15",
+     "to": "24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "0.500 s",
+     "for": "1.475 s",
+     "drive": "tilt16",
+     "to": "24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "1.975 s",
+     "for": "6.000 s",
+     "drive": "tilt16",
+     "to": "-24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "7.975 s",
+     "for": "6.000 s",
+     "drive": "tilt16",
+     "to": "24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "0.500 s",
+     "for": "2.142 s",
+     "drive": "tilt17",
+     "to": "24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "2.642 s",
+     "for": "6.000 s",
+     "drive": "tilt17",
+     "to": "-24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "8.642 s",
+     "for": "6.000 s",
+     "drive": "tilt17",
+     "to": "24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "0.500 s",
+     "for": "2.808 s",
+     "drive": "tilt18",
+     "to": "24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "3.308 s",
+     "for": "6.000 s",
+     "drive": "tilt18",
+     "to": "-24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "9.308 s",
+     "for": "6.000 s",
+     "drive": "tilt18",
+     "to": "24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "0.500 s",
+     "for": "3.475 s",
+     "drive": "tilt19",
+     "to": "24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "3.975 s",
+     "for": "6.000 s",
+     "drive": "tilt19",
+     "to": "-24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "9.975 s",
+     "for": "6.000 s",
+     "drive": "tilt19",
+     "to": "24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "0.500 s",
+     "for": "4.142 s",
+     "drive": "tilt20",
+     "to": "24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "4.642 s",
+     "for": "6.000 s",
+     "drive": "tilt20",
+     "to": "-24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "10.642 s",
+     "for": "6.000 s",
+     "drive": "tilt20",
+     "to": "24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "0.500 s",
+     "for": "4.808 s",
+     "drive": "tilt21",
+     "to": "24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "5.308 s",
+     "for": "6.000 s",
+     "drive": "tilt21",
+     "to": "-24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "11.308 s",
+     "for": "6.000 s",
+     "drive": "tilt21",
+     "to": "24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "0.500 s",
+     "for": "5.475 s",
+     "drive": "tilt22",
+     "to": "24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "5.975 s",
+     "for": "6.000 s",
+     "drive": "tilt22",
+     "to": "-24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "11.975 s",
+     "for": "6.000 s",
+     "drive": "tilt22",
+     "to": "24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "0.642 s",
+     "for": "6.000 s",
+     "drive": "tilt23",
+     "to": "24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "6.642 s",
+     "for": "6.000 s",
+     "drive": "tilt23",
+     "to": "-24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "0.500 s",
+     "for": "0.808 s",
+     "drive": "tilt24",
+     "to": "-24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "1.308 s",
+     "for": "6.000 s",
+     "drive": "tilt24",
+     "to": "24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "7.308 s",
+     "for": "6.000 s",
+     "drive": "tilt24",
+     "to": "-24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "0.500 s",
+     "for": "1.475 s",
+     "drive": "tilt25",
+     "to": "-24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "1.975 s",
+     "for": "6.000 s",
+     "drive": "tilt25",
+     "to": "24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "7.975 s",
+     "for": "6.000 s",
+     "drive": "tilt25",
+     "to": "-24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "0.500 s",
+     "for": "2.142 s",
+     "drive": "tilt26",
+     "to": "-24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "2.642 s",
+     "for": "6.000 s",
+     "drive": "tilt26",
+     "to": "24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    },
+    {
+     "t": "8.642 s",
+     "for": "6.000 s",
+     "drive": "tilt26",
+     "to": "-24.03 deg",
+     "most": "0.5 N·m",
+     "hand": false
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+partdown 3
+part "Arbor" {
+  material "304 stainless"
+  color "#3a3c40"
+  made by saw
+  param d = 4 mm in 3..4 mm "Across"
+  param length = 47 mm in 15..60 mm "Length"
+  sketch plan on xy { rod = circle(d: d) }
+  rod = extrude(plan, length)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame flip = place(origin: [0, 0, 0], z: [0, 0, -1], x: [1, 0, 0])
+}

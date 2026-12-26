@@ -1,0 +1,28 @@
+partdown 3
+part "Mirror strip" {
+  material "Acrylic mirror" (density: 1190 kg/m3)
+  color "#d5dce1"
+  made by cut
+  or made by laser
+  param length = 600 mm in 480..700 mm "Length"
+  param width = 46.5 mm in 40..47 mm "Width"
+  param thick = 1 mm in 0.75..1.5 mm "Thickness"
+  param twist = 0 deg in -60..60 deg "Twist from lower to upper row"
+  param span = 420 mm "Row spacing"
+  let low = 90 mm
+  let a = low + 15 mm
+  let b = low + span - 15 mm
+  let section = formula(q, is: turn(rect(width, thick, center: [0, -3.5 mm - thick / 2]), q))
+  // The sheet stays flat at the carriers and twists evenly between them.
+  sketch s0 on xy { outline = section(0 deg) }
+  lower_end = extrude(s0, a)
+  sketch s1 on xy(a) { outline = section(0 deg) }
+  sketch s2 on xy(a + (b - a) / 4) { outline = section(twist / 4) }
+  sketch s3 on xy(a + (b - a) / 2) { outline = section(twist / 2) }
+  sketch s4 on xy(a + (b - a) * 0.75) { outline = section(twist * 0.75) }
+  sketch s5 on xy(b) { outline = section(twist) }
+  middle = loft([s1, s2, s3, s4, s5])
+  sketch s6 on xy(b) { outline = section(twist) }
+  upper_end = extrude(s6, length - b)
+  frame pivot = place(origin: [0, 0, low], z: [0, 0, 1], x: [1, 0, 0])
+}

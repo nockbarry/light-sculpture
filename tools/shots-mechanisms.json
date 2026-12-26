@@ -1,0 +1,361 @@
+[
+{
+"piece": "aurora",
+"finish": "Silver",
+"t": 4,
+"w": 1260,
+"h": 840,
+"name": "6-aurora-a-front",
+"scene": "Horizon",
+"cam": "Front",
+"spp": 130
+},
+{
+"piece": "aurora",
+"finish": "Silver",
+"t": 4,
+"w": 1260,
+"h": 840,
+"name": "6-aurora-b-room",
+"scene": "Nocturne",
+"cam": "Room",
+"figure": true,
+"spp": 150
+},
+{
+"piece": "aurora",
+"finish": "Silver",
+"t": 4,
+"w": 1260,
+"h": 840,
+"name": "6-aurora-c-workshop",
+"mount": "Workshop",
+"cam": "Front",
+"explode": 0,
+"spp": 110,
+"mirrors": "Hidden"
+},
+{
+"piece": "aurora",
+"finish": "Silver",
+"t": 4,
+"w": 1260,
+"h": 840,
+"name": "6-aurora-d-mechanism",
+"mount": "Workshop",
+"cam": "Close-up",
+"mirrors": "Half",
+"explode": 0.12,
+"spp": 130
+},
+{
+"piece": "eclipse",
+"finish": "Silver",
+"t": 4,
+"w": 1260,
+"h": 840,
+"name": "7-eclipse-a-front",
+"scene": "Horizon",
+"cam": "Front",
+"spp": 130
+},
+{
+"piece": "eclipse",
+"finish": "Silver",
+"t": 4,
+"w": 1260,
+"h": 840,
+"name": "7-eclipse-b-room",
+"scene": "Nocturne",
+"cam": "Room",
+"figure": true,
+"spp": 150
+},
+{
+"piece": "eclipse",
+"finish": "Silver",
+"t": 4,
+"w": 1260,
+"h": 840,
+"name": "7-eclipse-c-workshop",
+"mount": "Workshop",
+"cam": "Front",
+"explode": 0,
+"spp": 110,
+"mirrors": "Hidden"
+},
+{
+"piece": "eclipse",
+"finish": "Silver",
+"t": 4,
+"w": 1260,
+"h": 840,
+"name": "7-eclipse-d-mechanism",
+"mount": "Workshop",
+"cam": "Close-up",
+"mirrors": "Half",
+"explode": 0.12,
+"spp": 130
+},
+{
+"piece": "aurora",
+"finish": "Silver",
+"t": 4,
+"w": 1260,
+"h": 840,
+"name": "6-aurora-e-edge",
+"scene": "Gallery",
+"cam": {
+"eye": [
+1.75,
+1.72,
+0.42
+],
+"at": [
+0.75,
+1.68,
+0.03
+],
+"fov": 42
+},
+"spp": 130
+},
+{
+"piece": "helia",
+"finish": "Silver",
+"t": 4,
+"w": 1260,
+"h": 840,
+"name": "8-helia-a-front",
+"scene": "Horizon",
+"cam": "Front",
+"spp": 130
+},
+{
+"piece": "helia",
+"finish": "Silver",
+"t": 4,
+"w": 1260,
+"h": 840,
+"name": "8-helia-b-room",
+"scene": "Nocturne",
+"cam": "Room",
+"figure": true,
+"spp": 200
+},
+{
+"piece": "helia",
+"finish": "Silver",
+"t": 4,
+"w": 1260,
+"h": 840,
+"name": "8-helia-c-workshop",
+"mount": "Workshop",
+"cam": "Front",
+"explode": 0.6,
+"spp": 110
+},
+{
+"piece": "helia",
+"finish": "Silver",
+"t": 4,
+"w": 1260,
+"h": 840,
+"name": "8-helia-d-mechanism",
+"mount": "Workshop",
+"cam": "Close-up",
+"mirrors": "Shown",
+"explode": 0.5,
+"spp": 130
+},
+{
+"piece": "enso",
+"finish": "Gold",
+"t": 4,
+"w": 1260,
+"h": 840,
+"name": "9-enso-a-front",
+"scene": "Horizon",
+"cam": "Front",
+"spp": 130
+},
+{
+"piece": "enso",
+"finish": "Gold",
+"t": 4,
+"w": 1260,
+"h": 840,
+"name": "9-enso-b-room",
+"scene": "Nocturne",
+"cam": "Room",
+"figure": true,
+"spp": 200
+},
+{
+"piece": "enso",
+"finish": "Gold",
+"t": 4,
+"w": 1260,
+"h": 840,
+"name": "9-enso-c-workshop",
+"mount": "Workshop",
+"cam": "Front",
+"explode": 0.6,
+"spp": 110
+},
+{
+"piece": "enso",
+"finish": "Gold",
+"t": 4,
+"w": 1260,
+"h": 840,
+"name": "9-enso-d-mechanism",
+"mount": "Workshop",
+"cam": "Close-up",
+"mirrors": "Shown",
+"explode": 0.5,
+"spp": 130
+},
+{
+"piece": "vertebra",
+"finish": "Copper",
+"t": 4,
+"w": 1260,
+"h": 840,
+"name": "10-vertebra-a-front",
+"scene": "Horizon",
+"cam": "Front",
+"spp": 130
+},
+{
+"piece": "vertebra",
+"finish": "Copper",
+"t": 4,
+"w": 1260,
+"h": 840,
+"name": "10-vertebra-b-room",
+"scene": "Nocturne",
+"cam": "Room",
+"figure": true,
+"spp": 200
+},
+{
+"piece": "vertebra",
+"finish": "Copper",
+"t": 4,
+"w": 1260,
+"h": 840,
+"name": "10-vertebra-c-workshop",
+"mount": "Workshop",
+"cam": "Back",
+"explode": 0,
+"spp": 110
+},
+{
+"piece": "vertebra",
+"finish": "Copper",
+"t": 4,
+"w": 1260,
+"h": 840,
+"name": "10-vertebra-d-mechanism",
+"mount": "Workshop",
+"cam": "Close-up",
+"mirrors": "Half",
+"explode": 0.12,
+"spp": 130
+},
+{
+"piece": "reed",
+"finish": "Silver",
+"t": 0,
+"w": 1260,
+"h": 840,
+"spp": 120,
+"name": "11-reed-a-front",
+"scene": "Horizon",
+"cam": {
+"eye": [
+0,
+1.66,
+2.75
+],
+"at": [
+0,
+1.7,
+0
+],
+"fov": 38
+}
+},
+{
+"piece": "reed",
+"finish": "Silver",
+"t": 0,
+"w": 1260,
+"h": 840,
+"spp": 120,
+"name": "11-reed-b-room",
+"scene": "Nocturne",
+"cam": {
+"eye": [
+2.2,
+1.8,
+5.2
+],
+"at": [
+-0.35,
+1.45,
+0.4
+],
+"fov": 58
+},
+"figure": true
+},
+{
+"piece": "reed",
+"finish": "Silver",
+"t": 0,
+"w": 1260,
+"h": 840,
+"spp": 120,
+"name": "11-reed-c-workshop",
+"mount": "Workshop",
+"cam": {
+"eye": [
+0.75,
+1.95,
+4.5
+],
+"at": [
+0,
+1.72,
+3.1
+],
+"fov": 52
+},
+"mirrors": "Half"
+},
+{
+"piece": "reed",
+"finish": "Silver",
+"t": 0,
+"w": 1260,
+"h": 840,
+"spp": 120,
+"name": "11-reed-e-edge",
+"scene": "Gallery",
+"cam": {
+"eye": [
+1.35,
+1.75,
+1.0
+],
+"at": [
+0.02,
+1.7,
+0.02
+],
+"fov": 52
+}
+}
+]

@@ -1,0 +1,1 @@
+{"name": "FLSUN T1 Pro", "bed": ["260 mm", "260 mm", "330 mm"]}

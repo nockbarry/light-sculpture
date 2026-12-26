@@ -1,0 +1,213 @@
+{
+ "title": "Show motion",
+ "about": "Wind it and watch the weight fall",
+ "show": "model",
+ "format": "4.159",
+ "headline": "8 mm of fall a turn",
+ "look": [
+  -0.45,
+  -1,
+  0.25
+ ],
+ "hide": [
+  "chain",
+  "case_door",
+  "lock",
+  "hinge_1d",
+  "hinge_2d"
+ ],
+ "let": {
+  "drive": "turns * 360 deg",
+  "down": "turns * 8 mm",
+  "hours": "82.5 * pace"
+ },
+ "rows": [
+  {
+   "name": "Turns since winding",
+   "slider": "turns",
+   "range": [
+    0,
+    "82.5"
+   ],
+   "start": 0,
+   "step": 0.05,
+   "play": true
+  },
+  {
+   "name": "Weight has fallen",
+   "parts": [
+    "weight",
+    "weight_bush",
+    "strap_front",
+    "strap_back",
+    "weight_pulley",
+    "bearing_w",
+    "hang_spacer_front",
+    "hang_spacer_back",
+    "hang_bolt_top",
+    "hang_bolt_low",
+    "hang_nut_top",
+    "hang_nut_low"
+   ],
+   "color": "red",
+   "value": "{down as length}",
+   "note": "It hangs in a chain loop, so it pulls with half its weight on each side."
+  },
+  {
+   "name": "One turn takes",
+   "slider": "pace",
+   "range": [
+    "1 min",
+    "5 min"
+   ],
+   "start": "3 min",
+   "step": "0.5 min",
+   "shownAs": "time",
+   "note": "A guess until you set the magnets. See the bench test in Build it."
+  },
+  {
+   "name": "Runs for",
+   "value": "{hours as time}",
+   "color": "green",
+   "note": "From fully wound to the floor pad, at that pace."
+  },
+  {
+   "name": "Coupling bars",
+   "parts": [
+    "bar_l",
+    "bar_r"
+   ],
+   "color": "blue",
+   "value": "90° apart",
+   "zoom": true,
+   "look": [
+    -0.6,
+    -1,
+    0.2
+   ],
+   "note": "When one bar is at its dead point, the other is pulling. So every strip turns the same way, always."
+  },
+  {
+   "name": "Gears",
+   "parts": [
+    "wheel_u",
+    "pinion_d",
+    "wheel_d",
+    "middle_gear",
+    "pinion_b"
+   ],
+   "color": "orange",
+   "value": "×6 down, ×18 up",
+   "zoom": true,
+   "look": [
+    -0.5,
+    -1,
+    0.3
+   ],
+   "hide": [
+    "plate_left",
+    "chain"
+   ],
+   "note": "The weight turns the drive shaft. Two more steps spin the brake disc 18 times as fast."
+  },
+  {
+   "name": "Magnet brake",
+   "parts": [
+    "brake_disc",
+    "holder_1",
+    "holder_2"
+   ],
+   "color": "purple",
+   "value": "No contact",
+   "zoom": true,
+   "look": [
+    -1,
+    -0.7,
+    0.3
+   ],
+   "note": "Magnets drag on the spinning aluminium, harder the faster it goes. Slide a holder out to run faster."
+  },
+  {
+   "name": "Ratchet",
+   "parts": [
+    "sprocket_wind",
+    "pawl_1",
+    "pawl_2"
+   ],
+   "color": "yellow",
+   "value": "2 pawls",
+   "zoom": true,
+   "look": [
+    -0.8,
+    -0.5,
+    0.3
+   ],
+   "hide": [
+    "plate_left",
+    "wheel_u",
+    "wheel_d",
+    "middle_gear",
+    "holder_1",
+    "holder_2",
+    "brake_disc",
+    "chain"
+   ],
+   "note": "Winding turns this sprocket only. The other keeps driving, so the strips never stop."
+  }
+ ],
+ "marks": [
+  {
+   "from": [
+    "-20 mm",
+    "-67.3775 mm",
+    "1004.8 mm"
+   ],
+   "to": [
+    "-20 mm",
+    "-67.3775 mm",
+    "950 mm - down"
+   ],
+   "color": "gray"
+  },
+  {
+   "from": [
+    "20 mm",
+    "-67.3775 mm",
+    "1004.8 mm"
+   ],
+   "to": [
+    "20 mm",
+    "-67.3775 mm",
+    "950 mm - down"
+   ],
+   "color": "gray"
+  },
+  {
+   "from": [
+    "-20 mm",
+    "-36.6225 mm",
+    "1004.8 mm"
+   ],
+   "to": [
+    "-20 mm",
+    "-36.6225 mm",
+    "290 mm + down"
+   ],
+   "color": "gray"
+  },
+  {
+   "from": [
+    "20 mm",
+    "-36.6225 mm",
+    "1004.8 mm"
+   ],
+   "to": [
+    "20 mm",
+    "-36.6225 mm",
+    "290 mm + down"
+   ],
+   "color": "gray"
+  }
+ ],
+ "note": "The lines show the chain. The case door is hidden."
+}
